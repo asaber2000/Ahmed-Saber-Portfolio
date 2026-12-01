@@ -329,7 +329,7 @@ for index, row in df.iterrows():
                 <h4 className="text-white font-bold text-sm mb-1">كيف تربط دالة Lambda أجزاء النظام ببعضها؟</h4>
                 <p className="text-zinc-400">
                   تعمل دالة Lambda كـ <strong className="text-white">حلقة وصل ذكية</strong> بين مخزن البيانات والتطبيق النهائي؛ حيث تم ربطها بـ{' '}
-                  <strong className="text-[#ff2e7e]">DynamoDB Stream Trigger</strong> لتستجيب لأي تغيير لحظة حدوثه.
+                  <strong className="text-[#4f46e5]">DynamoDB Stream Trigger</strong> لتستجيب لأي تغيير لحظة حدوثه.
                 </p>
               </div>
 
@@ -374,7 +374,7 @@ for index, row in df.iterrows():
                 <ul className="list-disc list-inside space-y-1 pr-2 text-zinc-300">
                   <li>
                     قمت بربط دور صلاحيات مخصص بدالة Lambda ومنحها سياسة{' '}
-                    <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 px-1.5 py-0.5 rounded font-mono text-xs">
+                    <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 px-1.5 py-0.5 rounded font-mono text-xs">
                       AmazonDynamoDBReadOnlyAccess
                     </code>{' '}
                     للسماح لها بقراءة البيانات من جدول{' '}
@@ -477,7 +477,7 @@ def lambda_handler(event, context):
                 <li>
                   <strong className="text-white">المراقبة اللحظية: </strong>
                   باستخدام مكتبة{' '}
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     watchdog
                   </code>{' '}
                   يراقب السكربت أي تعديل يطرأ على ملف{' '}
@@ -492,7 +492,7 @@ def lambda_handler(event, context):
                     Cloud-based SEO Dashboard.py
                   </code>{' '}
                   ) عبر{' '}
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     subprocess
                   </code>.
                 </li>
@@ -583,7 +583,7 @@ if __name__ == "__main__":
                   requirements.txt
                 </code>{' '}
                 ليعمل كدليل تشغيل للخادم السحابي؛ حيث يحدد المكتبات المطلوبة مثل{' '}
-                <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                   streamlit
                 </code>{' '}
                 و{' '}
@@ -667,7 +667,7 @@ if __name__ == "__main__":
             <li>
               <strong className="text-white">تحديث بضغطة حفظ: </strong>
               بمجرد تعديل ملف{' '}
-              <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+              <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                 backlinks.csv
               </code>{' '}
               والضغط على <strong className="text-white">Save</strong>، يلتقط السكربت التغيير فوراً.
@@ -830,7 +830,7 @@ if __name__ == "__main__":
               <ul className="list-disc list-inside space-y-3 pr-2 text-zinc-300">
                 <li>
                   <strong className="text-white">إنشاء أنواع بيانات مخصصة ( </strong>
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     TentType
                   </code>
                   <strong className="text-white"> ): </strong>
@@ -852,7 +852,7 @@ if __name__ == "__main__":
                         TentSize
                       </code>
                       {' '}باستخدام{' '}
-                      <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.AlphaNumeric
                       </code>{' '}
                       لالتقاط المقاسات والأبعاد.
@@ -862,7 +862,7 @@ if __name__ == "__main__":
                         Location
                       </code>
                       {' '}باستخدام{' '}
-                      <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.City
                       </code>{' '}
                       لتحديد الإمارة أو المدينة.
@@ -872,7 +872,7 @@ if __name__ == "__main__":
                         PhoneNumber
                       </code>
                       {' '}باستخدام{' '}
-                      <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.PhoneNumber
                       </code>{' '}
                       للتحقق من صحة رقم الهاتف للتواصل.
@@ -930,7 +930,7 @@ if __name__ == "__main__":
               <ul className="list-disc list-inside space-y-3 pr-2 text-zinc-300">
                 <li>
                   <strong className="text-white">تصميم مقصد الترحيب ( </strong>
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     GreetingIntent
                   </code>
                   <strong className="text-white"> ): </strong>
@@ -1036,7 +1036,7 @@ if __name__ == "__main__":
                 <li>
                   <strong className="text-white">استخراج نص رسالة العميل: </strong>
                   تلتقط الدالة متغير{' '}
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     inputTranscript
                   </code>{' '}
                   من حدث Lex للحصول على السؤال الفعلي الذي كتبه العميل.
@@ -1429,7 +1429,7 @@ def lambda_handler(event, context):
                 <li>
                   <strong className="text-white">إدارة الهوية والصلاحيات (IAM): </strong>
                   إعداد دور تنفيذ مخصص ({' '}
-                  <code dir="ltr" className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code dir="ltr" className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     SEO_Slack_Alert-role
                   </code>{' '}
                   ) بسياسات صلاحيات محددة للتفاعل الآمن مع S3 و Athena.
@@ -1636,7 +1636,7 @@ export default function ArabicCloudEngineeringPage() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
       style={{ fontFamily: 'var(--font-cairo), sans-serif' }}
     >
       <NavbarAr />
@@ -1658,11 +1658,11 @@ export default function ArabicCloudEngineeringPage() {
           transition={{ duration: 0.75, ease: luxuryEase }}
           className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
         >
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] text-xs font-semibold">
+              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
                 البنية التحتية السحابية والأتمتة
               </span>
               <span dir="ltr" className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
@@ -1708,7 +1708,7 @@ export default function ArabicCloudEngineeringPage() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850"
           >
             <div>
-              <div className="text-xs uppercase tracking-wider text-[#ff2e7e] font-semibold mb-1">
+              <div className="text-xs uppercase tracking-wider text-[#4f46e5] font-semibold mb-1">
                 التطبيقات الهندسية العملية
               </div>
               <h2 className="text-2xl md:text-4xl font-bold text-white">
@@ -1733,7 +1733,7 @@ export default function ArabicCloudEngineeringPage() {
                 {/* رأس البطاقة */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-850">
                   <div>
-                    <span className="text-xs font-semibold text-[#ff2e7e]">
+                    <span className="text-xs font-semibold text-[#4f46e5]">
                       {project.tag}
                     </span>
                     <h3 className="text-2xl md:text-3xl font-bold text-white mt-1.5">
@@ -1744,7 +1744,7 @@ export default function ArabicCloudEngineeringPage() {
 
                   <button
                     onClick={() => setSelectedProject(project)}
-                    className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-[#ff2e7e] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#ff2e7e] text-xs font-semibold transition-all self-start md:self-auto shrink-0 flex items-center gap-2"
+                    className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-[#4f46e5] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#4f46e5] text-xs font-semibold transition-all self-start md:self-auto shrink-0 flex items-center gap-2"
                   >
                     <span>قراءة التوثيق الهندسي الكامل</span>
                     <span>↖</span>
@@ -1825,20 +1825,20 @@ export default function ArabicCloudEngineeringPage() {
               exit={{ opacity: 0, scale: 0.97, y: 18 }}
               transition={{ duration: 0.45, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#ff2e7e] text-right"
+              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5] text-right"
             >
               {/* زر الإغلاق */}
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="إغلاق"
-                className="sticky top-0 float-left -mt-4 -ml-4 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 hover:border-[#ff2e7e] text-zinc-400 hover:text-white flex items-center justify-center text-sm font-mono transition-colors z-20"
+                className="sticky top-0 float-left -mt-4 -ml-4 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 hover:border-[#4f46e5] text-zinc-400 hover:text-white flex items-center justify-center text-sm font-mono transition-colors z-20"
               >
                 ✕
               </button>
 
               {/* رأس النافذة */}
               <div className="space-y-4 pb-8 border-b border-zinc-850">
-                <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] text-xs font-semibold">
+                <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
                   {selectedProject.tag}
                 </span>
                 <h2 className="text-3xl md:text-5xl font-black text-white mt-2 leading-tight">
@@ -1851,7 +1851,7 @@ export default function ArabicCloudEngineeringPage() {
 
               {/* نظرة عامة على البنية */}
               <div className="space-y-4">
-                <h3 className="text-xs font-bold text-[#ff2e7e]">
+                <h3 className="text-xs font-bold text-[#4f46e5]">
                   نظرة عامة على البنية المعمارية
                 </h3>
                 <p className="text-sm text-zinc-300 leading-relaxed font-normal">
@@ -1879,7 +1879,7 @@ export default function ArabicCloudEngineeringPage() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-900">
                       <span className="text-base font-bold text-white">{phase.name}</span>
-                      <span dir="ltr" className="text-xs font-mono text-[#ff2e7e]">{phase.tools}</span>
+                      <span dir="ltr" className="text-xs font-mono text-[#4f46e5]">{phase.tools}</span>
                     </div>
 
                     {phase.desc && (

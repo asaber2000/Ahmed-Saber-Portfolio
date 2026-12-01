@@ -69,7 +69,7 @@ export default function ArabicFooter() {
   return (
     <footer
       dir="rtl"
-      className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#ff2e7e] selection:text-white"
+      className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-5xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-start gap-12">
         
@@ -80,7 +80,7 @@ export default function ArabicFooter() {
           <div dir="ltr" className="flex items-center justify-end gap-2">
             <div className="relative w-4 h-4">
               <span className="absolute top-0 left-0 w-3 h-3 bg-zinc-600 rounded-sm"></span>
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#ff2e7e] rounded-sm"></span>
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#4f46e5] rounded-sm"></span>
             </div>
             <span className="text-lg md:text-xl font-bold tracking-tight text-white font-mono">
               ahmedsaber.dev/
@@ -98,7 +98,7 @@ export default function ArabicFooter() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="حساب LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@ export default function ArabicFooter() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="حساب GitHub"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -124,7 +124,7 @@ export default function ArabicFooter() {
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="حساب X"
             >
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -135,7 +135,7 @@ export default function ArabicFooter() {
             {/* Email */}
             <a
               href="mailto:contact@ahmedsaber.dev"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="البريد الإلكتروني"
             >
               <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ export default function ArabicFooter() {
             {winner && (
               <button
                 onClick={resetGame}
-                className="text-xs text-[#ff2e7e] underline underline-offset-2 mr-1 hover:text-white transition-colors"
+                className="text-xs text-[#4f46e5] underline underline-offset-2 mr-1 hover:text-white transition-colors"
               >
                 إعادة اللعب
               </button>
@@ -183,14 +183,14 @@ export default function ArabicFooter() {
                 aria-label={`خانة ${idx + 1}`}
                 className="w-full h-full flex items-center justify-center font-mono text-xl font-bold transition-colors hover:bg-zinc-950/40"
               >
-                {cell === 'X' && <span className="text-[#ff2e7e]">X</span>}
+                {cell === 'X' && <span className="text-[#4f46e5]">X</span>}
                 {cell === 'O' && <span className="text-zinc-200">O</span>}
               </button>
             ))}
           </div>
 
           {winner && (
-            <div className="mt-2.5 text-xs font-medium text-[#ff2e7e]">
+            <div className="mt-2.5 text-xs font-medium text-[#4f46e5]">
               {winner === 'Tie'
                 ? 'تعادل! جولة متكافئة 🤝'
                 : winner === 'X'
@@ -205,10 +205,10 @@ export default function ArabicFooter() {
       {/* زر الصعود لأعلى الصفحة */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 left-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#ff2e7e] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+        className="fixed bottom-8 left-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
         aria-label="العودة إلى الأعلى"
       >
-        <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#ff2e7e] transition-colors" />
+        <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#4f46e5] transition-colors" />
       </button>
     </footer>
   );

@@ -27,7 +27,7 @@ const experiences: ExperienceItem[] = [
     company: 'Bait Al Nokhada Tents',
     logo: '/logos/bait-al-nokhadaa.webp',
     badgeText: 'BN',
-    badgeColor: 'text-[#ff2e7e] border-[#ff2e7e]/30 bg-[#ff2e7e]/10',
+    badgeColor: 'text-[#4f46e5] border-[#4f46e5]/30 bg-[#4f46e5]/10',
     role: 'أخصائي السيو التقني وهندسة الويب (SEO & Web Engineering)',
     period: '2024 — الحاضر',
     location: 'دبي / أبوظبي، الإمارات العربية المتحدة',
@@ -88,7 +88,7 @@ export default function ArabicExperienceSection() {
     <section
       id="experience"
       dir="rtl"
-      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
         
@@ -101,7 +101,7 @@ export default function ArabicExperienceSection() {
           className="mb-20 text-right"
         >
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-            الخبرات العملية<span className="text-[#ff2e7e]">.</span>
+            الخبرات العملية<span className="text-[#4f46e5]">.</span>
           </h2>
         </motion.div>
 
@@ -114,7 +114,7 @@ export default function ArabicExperienceSection() {
           {/* شعاع التقدم المتحرك مع السكرول */}
           <motion.div
             style={{ height: lineHeight }}
-            className="absolute right-5 md:right-1/2 top-2 w-[1.5px] bg-gradient-to-b from-[#ff2e7e] via-white to-[#ff2e7e] md:translate-x-1/2 origin-top z-10"
+            className="absolute right-5 md:right-1/2 top-2 w-[1.5px] bg-gradient-to-b from-[#4f46e5] via-white to-[#4f46e5] md:translate-x-1/2 origin-top z-10"
           />
 
           <div className="space-y-16 md:space-y-24">
@@ -134,7 +134,7 @@ export default function ArabicExperienceSection() {
                 >
                   {/* نقطة الارتكاز على التايم لاين */}
                   <div className="absolute right-5 md:right-1/2 translate-x-1/2 top-6 z-20 flex items-center justify-center">
-                    <div className="w-3.5 h-3.5 rounded-full bg-black border-2 border-[#ff2e7e] shadow-[0_0_12px_rgba(255,46,126,0.75)]" />
+                    <div className="w-3.5 h-3.5 rounded-full bg-black border-2 border-[#4f46e5] shadow-[0_0_12px_rgba(255,46,126,0.75)]" />
                   </div>
 
                   {/* بطاقة المسمى الوظيفي والمسؤوليات */}
@@ -151,7 +151,7 @@ export default function ArabicExperienceSection() {
                       <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-zinc-400 leading-relaxed list-none">
                         {exp.highlights.map((point, pIdx) => (
                           <li key={pIdx} className="flex items-start gap-2.5">
-                            <span className="text-[#ff2e7e] mt-1.5 text-[10px] shrink-0">●</span>
+                            <span className="text-[#4f46e5] mt-1.5 text-[10px] shrink-0">●</span>
                             <span>{point}</span>
                           </li>
                         ))}
@@ -176,7 +176,7 @@ export default function ArabicExperienceSection() {
                               <Link
                                 key={lIdx}
                                 href={item.href}
-                                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-[#ff2e7e] transition-colors underline underline-offset-4"
+                                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-[#4f46e5] transition-colors underline underline-offset-4"
                               >
                                 <span>{item.label}</span>
                                 <span>↖</span>

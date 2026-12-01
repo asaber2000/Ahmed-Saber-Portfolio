@@ -190,7 +190,7 @@ export default function EducationSection() {
   return (
     <section
       id="education"
-      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
         
@@ -203,7 +203,7 @@ export default function EducationSection() {
           className="mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-            Education<span className="text-[#ff2e7e]">.</span>
+            Education<span className="text-[#4f46e5]">.</span>
           </h2>
           <p className="text-sm md:text-base text-zinc-400 mt-2 font-normal">
             Academic foundation, AWS & Google Cloud credentials, and search intelligence certifications.
@@ -220,7 +220,7 @@ export default function EducationSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] pb-3 border-b border-zinc-800 flex items-center justify-between"
+              className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between"
             >
               <span>01 / ACADEMIC, SEO & GEO INTELLIGENCE</span>
               <span className="text-zinc-500 font-normal">7 Credentials</span>

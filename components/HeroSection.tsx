@@ -55,7 +55,7 @@ export default function HeroSection() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[94vh] bg-black text-white flex flex-col justify-between px-6 md:px-16 pt-8 pb-12 overflow-hidden selection:bg-[#ff2e7e] selection:text-white"
+      className="relative w-full min-h-[94vh] bg-black text-white flex flex-col justify-between px-6 md:px-16 pt-8 pb-12 overflow-hidden selection:bg-[#4f46e5] selection:text-white"
     >
       {/* Subtle Ambient Starfield / Dust Particles */}
       <div
@@ -108,12 +108,12 @@ export default function HeroSection() {
             className="flex items-start gap-1"
           >
             <svg
-              className="w-3.5 h-3.5 text-[#ff2e7e] -mt-2 fill-current drop-shadow"
+              className="w-3.5 h-3.5 text-[#4f46e5] -mt-2 fill-current drop-shadow"
               viewBox="0 0 24 24"
             >
               <path d="M13.6 21.8L8.2 16.4l-4.2 4.2V2.8l17.8 8.6-6.6 2.4 4.8 5.6-6.4 2.4z" />
             </svg>
-            <span className="px-2.5 py-0.5 rounded bg-[#ff2e7e] text-white text-[11px] font-mono font-semibold tracking-wide shadow-lg shadow-[#ff2e7e]/30">
+            <span className="px-2.5 py-0.5 rounded bg-[#4f46e5] text-white text-[11px] font-mono font-semibold tracking-wide shadow-lg shadow-[#4f46e5]/30">
               Ahmed
             </span>
           </motion.div>
@@ -131,10 +131,10 @@ export default function HeroSection() {
             transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
             className="flex items-start gap-1"
           >
-            <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 24 24">
+            <svg className="w-3 h-3 text-[#4f46e5] -mt-1.5 fill-current" viewBox="0 0 24 24">
               <path d="M13.6 21.8L8.2 16.4l-4.2 4.2V2.8l17.8 8.6-6.6 2.4 4.8 5.6-6.4 2.4z" />
             </svg>
-            <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-mono font-semibold">
+            <span className="px-2 py-0.5 rounded bg-[#4f46e5] text-white text-[10px] font-mono font-semibold">
               Ahmed
             </span>
           </motion.div>
@@ -191,7 +191,7 @@ export default function HeroSection() {
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.72, ease: 'backOut' }}
-                className="inline-block text-[#ff2e7e]"
+                className="inline-block text-[#4f46e5]"
               >
                 .
               </motion.span>
@@ -218,14 +218,14 @@ export default function HeroSection() {
             href="https://www.linkedin.com/in/ahmedsaber-seo/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:text-[#ff2e7e] transition-colors underline underline-offset-4 font-medium"
+            className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
           >
             LinkedIn ↗
           </a>
           <span className="text-zinc-700">•</span>
           <a
             href="#seo"
-            className="text-white hover:text-[#ff2e7e] transition-colors underline underline-offset-4 font-medium"
+            className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
           >
             Explore Proof ↓
           </a>

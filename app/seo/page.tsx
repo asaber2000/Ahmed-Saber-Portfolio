@@ -39,7 +39,7 @@ function CinemaProofCard({
   const badgeStyles = {
     red: 'bg-red-500/10 border-red-500/30 text-red-400',
     emerald: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
-    pink: 'bg-[#ff2e7e]/10 border-[#ff2e7e]/30 text-[#ff2e7e]',
+    pink: 'bg-[#4f46e5]/10 border-[#4f46e5]/30 text-[#4f46e5]',
     amber: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
   };
 
@@ -47,7 +47,7 @@ function CinemaProofCard({
     badgeColor === 'red'
       ? 'border-zinc-800 hover:border-red-500/40'
       : badgeColor === 'pink'
-      ? 'border-zinc-800 hover:border-[#ff2e7e]/40'
+      ? 'border-zinc-800 hover:border-[#4f46e5]/40'
       : 'border-zinc-800 hover:border-emerald-500/40';
 
   return (
@@ -107,7 +107,7 @@ function CinemaProofCard({
         <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400 border-t border-zinc-900">
           <span>{footerLeft}</span>
           <span className="text-emerald-400 font-bold">{footerCenter}</span>
-          <span className="text-[#ff2e7e] font-bold">{footerRight}</span>
+          <span className="text-[#4f46e5] font-bold">{footerRight}</span>
         </div>
       )}
     </motion.div>
@@ -131,7 +131,7 @@ export default function SeoCaseStudies() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#ff2e7e] selection:text-white">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#4f46e5] selection:text-white">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-10 pb-28">
@@ -151,11 +151,11 @@ export default function SeoCaseStudies() {
           transition={{ duration: 0.7, ease: luxuryEase }}
           className="mb-10"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-2">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-2">
             Production Track Record • Full-Resolution Evidence
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white">
-            Search Intelligence & GEO<span className="text-[#ff2e7e]">.</span>
+            Search Intelligence & GEO<span className="text-[#4f46e5]">.</span>
           </h1>
           <p className="text-sm md:text-base text-zinc-400 mt-3 max-w-3xl">
             Full-screen technical audits, core speed engineering, organic traffic explosions, SERP #1 dominance, and generative AI search citations across UAE, KSA, and Egypt.
@@ -207,7 +207,7 @@ export default function SeoCaseStudies() {
             {/* Overview & 8 Executive KPIs (100% Verified by Screenshots) */}
             <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#0e0e12] to-[#08080a] border border-zinc-800 space-y-8">
               <div>
-                <span className="text-[11px] font-mono text-[#ff2e7e] uppercase tracking-wider">
+                <span className="text-[11px] font-mono text-[#4f46e5] uppercase tracking-wider">
                   Flagship Case Study • UAE Market Leader
                 </span>
                 <h2 className="text-2xl md:text-4xl font-bold text-white mt-1.5">
@@ -233,7 +233,7 @@ export default function SeoCaseStudies() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#ff2e7e]">Pos 21 → 8.5</div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">Pos 21 → 8.5</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Page 3 to Page 1</div>
                   <div className="text-[11px] text-zinc-500 font-mono mt-1">GSC Verified Avg Rank</div>
                 </div>
@@ -263,7 +263,7 @@ export default function SeoCaseStudies() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#ff2e7e]">#1 Cited</div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">#1 Cited</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Google AI Overviews</div>
                   <div className="text-[11px] text-zinc-500 font-mono mt-1">Arabic & English GEO</div>
                 </div>
@@ -322,7 +322,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-1">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
                   Phase 02 / Organic Traffic & Visibility Explosion
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -465,7 +465,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-1">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
                   Phase 04 / SERP Domination
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -536,7 +536,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-1">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
                   Phase 05 / Generative Engine Optimization (GEO & AIO)
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -610,13 +610,13 @@ export default function SeoCaseStudies() {
             <div className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-800/80 shadow-[0_0_50px_-15px_rgba(255,46,126,0.15)] overflow-hidden">
               
               {/* Background Ambient Glow */}
-              <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="space-y-6 max-w-4xl">
                 
                 {/* Meta Badge */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] font-mono text-xs font-semibold tracking-wider">
+                  <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold tracking-wider">
                     CASE STUDY 02 • GOOGLE SEARCH CONSOLE AUDIT
                   </span>
                   <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
@@ -662,7 +662,7 @@ export default function SeoCaseStudies() {
                     </span>
                     <span
                       onClick={() => openLightbox(getImgSrc('last 6th vs. previos 6th.jpg'))}
-                      className="text-[#ff2e7e] hover:underline cursor-pointer"
+                      className="text-[#4f46e5] hover:underline cursor-pointer"
                     >
                       Click image to inspect full report ↗
                     </span>
@@ -681,7 +681,7 @@ export default function SeoCaseStudies() {
                       <span className="text-xs font-mono text-zinc-300">
                         Clicks: 2.62K → 4.87K (+85.9%) • Impressions: 108K → 225K (+108.3%) • Avg Pos: 22.3 → 17.9
                       </span>
-                      <span className="text-xs font-mono text-[#ff2e7e]">Zoom HD ↗</span>
+                      <span className="text-xs font-mono text-[#4f46e5]">Zoom HD ↗</span>
                     </div>
                   </div>
                 </div>
@@ -694,7 +694,7 @@ export default function SeoCaseStudies() {
                     </span>
                     <span
                       onClick={() => openLightbox(getImgSrc('performance ( last period).jpg'))}
-                      className="text-[#ff2e7e] hover:underline cursor-pointer"
+                      className="text-[#4f46e5] hover:underline cursor-pointer"
                     >
                       Click image to inspect full report ↗
                     </span>
@@ -713,7 +713,7 @@ export default function SeoCaseStudies() {
                       <span className="text-xs font-mono text-zinc-300">
                         Performance Index: 17.83/100 (+413.93%) • Visibility Index: 5.39/100 (+232.43%)
                       </span>
-                      <span className="text-xs font-mono text-[#ff2e7e]">Zoom HD ↗</span>
+                      <span className="text-xs font-mono text-[#4f46e5]">Zoom HD ↗</span>
                     </div>
                   </div>
                 </div>
@@ -732,7 +732,7 @@ export default function SeoCaseStudies() {
                 viewport={{ once: true }}
                 className="space-y-4 pb-12 border-b border-zinc-900"
               >
-                <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e]">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5]">
                   01 / Enterprise Context
                 </div>
                 <h3 
@@ -833,7 +833,7 @@ export default function SeoCaseStudies() {
                   ].map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800/90 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#ff2e7e]/50 hover:bg-[#ff2e7e]/5 transition-all cursor-default"
+                      className="px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800/90 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#4f46e5]/50 hover:bg-[#4f46e5]/5 transition-all cursor-default"
                     >
                       {tag}
                     </span>
@@ -876,7 +876,7 @@ export default function SeoCaseStudies() {
                   </div>
 
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-                    <div className="text-4xl font-mono font-bold text-[#ff2e7e]">+85.9%</div>
+                    <div className="text-4xl font-mono font-bold text-[#4f46e5]">+85.9%</div>
                     <div className="text-xs text-zinc-400 font-mono mt-2">Organic Clicks Expansion</div>
                     <p className="text-[11px] text-zinc-500 mt-3 leading-relaxed">
                       Nearly doubled qualified organic clicks from 2.62K to 4.87K within a 6-month comparison window.
@@ -937,7 +937,7 @@ export default function SeoCaseStudies() {
 
             <button
               onClick={closeLightbox}
-              className="px-4 py-1.5 rounded-lg bg-[#ff2e7e] hover:bg-[#e0246d] text-white font-mono text-xs font-bold"
+              className="px-4 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-[#e0246d] text-white font-mono text-xs font-bold"
             >
               Close ✕
             </button>

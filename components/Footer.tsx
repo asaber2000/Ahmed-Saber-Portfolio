@@ -66,7 +66,7 @@ export default function Footer() {
 
   };
   return (
-    <footer className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#ff2e7e] selection:text-white">
+    <footer className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#4f46e5] selection:text-white">
       <div className="max-w-5xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-start gap-12">
         {/* Left Column: Brand, Socials, Visitor Counter */}
         <div className="flex-1 space-y-6">
@@ -74,7 +74,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <div className="relative w-4 h-4">
               <span className="absolute top-0 left-0 w-3 h-3 bg-zinc-600 rounded-sm"></span>
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#ff2e7e] rounded-sm"></span>
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#4f46e5] rounded-sm"></span>
             </div>
             <span className="text-lg md:text-xl font-bold tracking-tight text-white font-mono">
               ahmedsaber.dev/
@@ -90,7 +90,7 @@ export default function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -102,7 +102,7 @@ export default function Footer() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="GitHub"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -115,7 +115,7 @@ export default function Footer() {
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="X (Twitter)"
             >
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -125,7 +125,7 @@ export default function Footer() {
             {/* Email */}
             <a
               href="mailto:contact@ahmedsaber.dev"
-              className="hover:text-[#ff2e7e] transition-colors"
+              className="hover:text-[#4f46e5] transition-colors"
               aria-label="Email"
             >
               <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -152,7 +152,7 @@ export default function Footer() {
             {winner && (
               <button
                 onClick={resetGame}
-                className="text-[11px] font-mono text-[#ff2e7e] underline underline-offset-2 ml-1"
+                className="text-[11px] font-mono text-[#4f46e5] underline underline-offset-2 ml-1"
               >
                 Reset
 
@@ -173,14 +173,14 @@ export default function Footer() {
                 onClick={() => handleClick(idx)}
                 className="w-full h-full flex items-center justify-center font-mono text-xl font-bold transition-colors hover:bg-zinc-950/40"
               >
-                {cell === 'X' && <span className="text-[#ff2e7e]">X</span>}
+                {cell === 'X' && <span className="text-[#4f46e5]">X</span>}
                 {cell === 'O' && <span className="text-zinc-200">O</span>}
 
               </button>
             ))}
           </div>
           {winner && (
-            <div className="mt-2 text-[11px] font-mono text-[#ff2e7e]">
+            <div className="mt-2 text-[11px] font-mono text-[#4f46e5]">
 
               {winner === 'Tie' ? "It's a tie!" : `Winner: ${winner}!`}
 
@@ -193,10 +193,10 @@ export default function Footer() {
       {/* Scroll to Top Floating Button */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#ff2e7e] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+        className="fixed bottom-8 right-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
         aria-label="Scroll to top"
       >
-        <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#ff2e7e] transition-colors" />
+        <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#4f46e5] transition-colors" />
       </button>
     </footer>
   );

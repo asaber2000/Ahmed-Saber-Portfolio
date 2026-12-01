@@ -151,7 +151,7 @@ export default function WebEngineeringPage() {
 
   return (
     <div 
-      className="min-h-screen bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
       style={{ fontFamily: 'var(--font-body-en), Montserrat, sans-serif' }}
     >
       <Navbar />
@@ -173,11 +173,11 @@ export default function WebEngineeringPage() {
           transition={{ duration: 0.75, ease: luxuryEase }}
           className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
         >
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] font-mono text-xs font-semibold">
+              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold">
                 WEB DEVELOPMENT & SEO ENGINEERING
               </span>
               <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
@@ -204,7 +204,7 @@ export default function WebEngineeringPage() {
             {/* 3 Simple Pillars Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
               <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
-                <div className="text-xs font-mono text-[#ff2e7e] font-semibold">01 / MODERN STACK</div>
+                <div className="text-xs font-mono text-[#4f46e5] font-semibold">01 / MODERN STACK</div>
                 <div className="text-sm font-bold text-white">Next.js, React & Sanity CMS</div>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Full-stack, multi-language web platforms built with React, Next.js, Node.js, and Headless Sanity CMS, deployed on Vercel for instant global speed.
@@ -265,11 +265,11 @@ export default function WebEngineeringPage() {
                   <div className="lg:col-span-7 space-y-5">
                     {/* Tag & Status */}
                     <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                      <span className="text-[#ff2e7e] font-bold">
+                      <span className="text-[#4f46e5] font-bold">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="text-zinc-600">/</span>
-                      <span className="text-[#ff2e7e] font-medium">{project.tag}</span>
+                      <span className="text-[#4f46e5] font-medium">{project.tag}</span>
                       <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px]">
                         ● {project.status}
                       </span>
@@ -307,7 +307,7 @@ export default function WebEngineeringPage() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#ff2e7e] hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#4f46e5] hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5"
                         >
                           <span>Live Preview</span>
                           <span>↗</span>
@@ -356,7 +356,7 @@ export default function WebEngineeringPage() {
                     transition={{ duration: 0.45, ease: luxuryEase }}
                     className="mt-6 pt-6 border-t border-zinc-850"
                   >
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#ff2e7e] mb-3">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#4f46e5] mb-3">
                       Key Architecture & Migration Highlights
                     </div>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -365,7 +365,7 @@ export default function WebEngineeringPage() {
                           key={pIdx}
                           className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-900 text-xs text-zinc-300 leading-relaxed flex items-start gap-2.5"
                         >
-                          <span className="text-[#ff2e7e] font-bold">•</span>
+                          <span className="text-[#4f46e5] font-bold">•</span>
                           <span>{point}</span>
                         </li>
                       ))}

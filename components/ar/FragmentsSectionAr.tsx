@@ -213,7 +213,7 @@ export default function ArabicFragmentsSection() {
   return (
     <section
       dir="rtl"
-      className="w-full py-20 border-t border-zinc-900 bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="w-full py-20 border-t border-zinc-900 bg-black text-white selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         
@@ -221,7 +221,7 @@ export default function ArabicFragmentsSection() {
         <FadeIn>
           <div className="mb-12 text-right">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-              لمحات من أسلوب عملي<span className="text-[#ff2e7e]">.</span>
+              لمحات من أسلوب عملي<span className="text-[#4f46e5]">.</span>
             </h2>
           </div>
         </FadeIn>
@@ -422,7 +422,7 @@ export default function ArabicFragmentsSection() {
                       cx="88"
                       cy="62"
                       r={hoveredCity === 'cairo' ? '4' : '2.5'}
-                      fill={hoveredCity === 'cairo' ? '#ff2e7e' : '#a1a1aa'}
+                      fill={hoveredCity === 'cairo' ? '#4f46e5' : '#a1a1aa'}
                       className="transition-all duration-300"
                     />
                   </g>
@@ -434,7 +434,7 @@ export default function ArabicFragmentsSection() {
                       cx="136"
                       cy="76"
                       r={hoveredCity === 'gcc' ? '4' : '2.5'}
-                      fill={hoveredCity === 'gcc' ? '#ff2e7e' : '#a1a1aa'}
+                      fill={hoveredCity === 'gcc' ? '#4f46e5' : '#a1a1aa'}
                       className="transition-all duration-300"
                     />
                   </g>
@@ -453,7 +453,7 @@ export default function ArabicFragmentsSection() {
                       cx="168"
                       cy="72"
                       r={hoveredCity === 'dubai' ? '4.5' : '3'}
-                      fill="#ff2e7e"
+                      fill="#4f46e5"
                       className="transition-all duration-300"
                     />
                   </g>
@@ -465,7 +465,7 @@ export default function ArabicFragmentsSection() {
                     {hoveredCity === 'cairo' && 'القاهرة، مصر • مضاعفة الظهور +108%'}
                     {hoveredCity === 'gcc' && 'بنية سحابية إقليمية • استجابة أسرع من ثانية'}
                   </span>
-                  <span className="text-[#ff2e7e]">●</span>
+                  <span className="text-[#4f46e5]">●</span>
                 </div>
               </div>
 
@@ -496,7 +496,7 @@ export default function ArabicFragmentsSection() {
                   <motion.path
                     d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
                     fill="none"
-                    stroke="#ff2e7e"
+                    stroke="#4f46e5"
                     strokeWidth="1.75"
                     initial={{ pathLength: 0.25, pathOffset: 0 }}
                     animate={{ pathOffset: [0, 0.75, 0] }}
@@ -521,7 +521,7 @@ export default function ArabicFragmentsSection() {
                           cy={pt.y}
                           r={isSelected ? '6' : '4'}
                           fill="#09090b"
-                          stroke={isSelected ? '#ff2e7e' : '#71717a'}
+                          stroke={isSelected ? '#4f46e5' : '#71717a'}
                           strokeWidth="2"
                           className="transition-all duration-300"
                         />
@@ -545,10 +545,10 @@ export default function ArabicFragmentsSection() {
                   transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
                   className="absolute bottom-3.5 right-6 flex items-start gap-0.5 pointer-events-none"
                 >
-                  <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 16 16">
+                  <svg className="w-3 h-3 text-[#4f46e5] -mt-1.5 fill-current" viewBox="0 0 16 16">
                     <path d="M2 2l11 4.5-4.8 1.7L6.5 13 2 2z" />
                   </svg>
-                  <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-[#4f46e5] text-white text-[10px] font-semibold">
                     أحمد
                   </span>
                 </motion.div>

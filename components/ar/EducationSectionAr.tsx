@@ -193,7 +193,7 @@ export default function ArabicEducationSection() {
     <section
       id="education"
       dir="rtl"
-      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
         
@@ -206,7 +206,7 @@ export default function ArabicEducationSection() {
           className="mb-16 text-right"
         >
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-            التعليم والشهادات المعتمدة<span className="text-[#ff2e7e]">.</span>
+            التعليم والشهادات المعتمدة<span className="text-[#4f46e5]">.</span>
           </h2>
           <p className="text-sm md:text-base text-zinc-400 mt-3 font-normal leading-relaxed">
             التأهيل الأكاديمي، والشهادات المعتمدة في الحوسبة السحابية من AWS و Google Cloud، وتحسين محركات البحث.
@@ -222,7 +222,7 @@ export default function ArabicEducationSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-medium text-[#ff2e7e] pb-3 border-b border-zinc-800 flex items-center justify-between"
+              className="text-xs font-medium text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between"
             >
               <span>01 / التأهيل الأكاديمي، السيو و GEO</span>
               <span className="text-zinc-500 font-normal">7 شهادات</span>

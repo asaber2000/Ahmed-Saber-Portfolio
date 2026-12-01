@@ -310,7 +310,7 @@ for index, row in df.iterrows():
               <div>
                 <h4 className="text-white font-bold text-sm mb-1">How Lambda Connects the Whole Pipeline:</h4>
                 <p className="italic text-zinc-400">
-                  &quot;The real power of this Lambda function is that it acts as the <strong className="text-white">bridge</strong> between the data storage and the final application. I configured a <strong className="text-[#ff2e7e]">DynamoDB Stream Trigger</strong> for this function.&quot;
+                  &quot;The real power of this Lambda function is that it acts as the <strong className="text-white">bridge</strong> between the data storage and the final application. I configured a <strong className="text-[#4f46e5]">DynamoDB Stream Trigger</strong> for this function.&quot;
                 </p>
               </div>
 
@@ -339,7 +339,7 @@ for index, row in df.iterrows():
                 </ol>
               </div>
 
-              <p className="border-l-2 border-[#ff2e7e] pl-3 py-1 italic text-zinc-400">
+              <p className="border-l-2 border-[#4f46e5] pl-3 py-1 italic text-zinc-400">
                 &quot;Without Lambda, the system would just be a static database. With it, the entire pipeline—from the local CSV file to the cloud dashboard—becomes a <strong className="text-white">fully automated, living ecosystem</strong>.&quot;
               </p>
 
@@ -347,7 +347,7 @@ for index, row in df.iterrows():
                 <h5 className="text-white font-bold mb-2">Permissions &amp; IAM Roles:</h5>
                 <ul className="list-disc list-inside space-y-1 pl-2 text-zinc-300">
                   <li><strong className="text-white">What I did:</strong> I manually attached an IAM Role to this Lambda function.</li>
-                  <li><strong className="text-white">The Permission:</strong> I added a policy (like <code className="text-[#ff2e7e] bg-zinc-900 px-1.5 py-0.5 rounded">AmazonDynamoDBReadOnlyAccess</code>) that grants this specific Lambda function the &quot;right&quot; to read data from our <code className="text-amber-400 bg-zinc-900 px-1.5 py-0.5 rounded">Backlinks</code> table.</li>
+                  <li><strong className="text-white">The Permission:</strong> I added a policy (like <code className="text-[#4f46e5] bg-zinc-900 px-1.5 py-0.5 rounded">AmazonDynamoDBReadOnlyAccess</code>) that grants this specific Lambda function the &quot;right&quot; to read data from our <code className="text-amber-400 bg-zinc-900 px-1.5 py-0.5 rounded">Backlinks</code> table.</li>
                 </ul>
               </div>
             </div>
@@ -443,7 +443,7 @@ def lambda_handler(event, context):
                 <li>
                   <strong className="text-white">Real-time Monitoring: </strong>
                   Using the{' '}
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     watchdog
                   </code>{' '}
                   library, the script tracks the{' '}
@@ -459,7 +459,7 @@ def lambda_handler(event, context):
                     Cloud-based SEO Dashboard.py
                   </code>{' '}
                   ) via the{' '}
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     subprocess
                   </code>{' '}
                   module.
@@ -551,7 +551,7 @@ if __name__ == "__main__":
                   requirements.txt
                 </code>
                 . Think of it as a &quot;Manual&quot; for the server; it lists everything the project needs to run, like{' '}
-                <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                   streamlit
                 </code>{' '}
                 and{' '}
@@ -623,7 +623,7 @@ if __name__ == "__main__":
             <li>
               <strong className="text-white">One-Click Update: </strong>
               I don&apos;t need to open VS Code, Streamlit, or the AWS Console[cite: 25]. The moment I edit the local{' '}
-              <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+              <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                 backlinks.csv
               </code>{' '}
               and press <strong className="text-white">Save</strong>, the background automation script instantly detects the change[cite: 25].
@@ -774,7 +774,7 @@ if __name__ == "__main__":
               <ul className="list-disc list-inside space-y-3 pl-2 text-zinc-300">
                 <li>
                   <strong className="text-white">Custom Slot Type Engineering ( </strong>
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     TentType
                   </code>
                   <strong className="text-white"> ): </strong>
@@ -796,7 +796,7 @@ if __name__ == "__main__":
                         TentSize
                       </code>
                       {' '}: Using{' '}
-                      <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.AlphaNumeric
                       </code>{' '}
                       to capture dimensions.
@@ -806,7 +806,7 @@ if __name__ == "__main__":
                         Location
                       </code>
                       {' '}: Using{' '}
-                      <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.City
                       </code>{' '}
                       to identify the specific emirate or city.
@@ -816,7 +816,7 @@ if __name__ == "__main__":
                         PhoneNumber
                       </code>
                       {' '}: Using{' '}
-                      <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                      <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                         AMAZON.PhoneNumber
                       </code>{' '}
                       to ensure the contact data is in the correct format for follow-ups.
@@ -874,7 +874,7 @@ if __name__ == "__main__":
               <ul className="list-disc list-inside space-y-3 pl-2 text-zinc-300">
                 <li>
                   <strong className="text-white">Intent Design ( </strong>
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     GreetingIntent
                   </code>
                   <strong className="text-white"> ): </strong>
@@ -969,7 +969,7 @@ if __name__ == "__main__":
                 <li>
                   <strong className="text-white">Transcript Extraction: </strong>
                   The function dynamically extracts the{' '}
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     inputTranscript
                   </code>{' '}
                   from the Lex event, capturing the user&apos;s raw input for analysis.
@@ -1345,7 +1345,7 @@ The core of this solution lies in its automated ETL architecture: simply uploadi
                 <li>
                   <strong className="text-white">Identity &amp; Access Management (IAM): </strong>
                   I configured a specific Execution Role (e.g.,{' '}
-                  <code className="text-[#ff2e7e] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+                  <code className="text-[#4f46e5] bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
                     SEO_Slack_Alert-role
                   </code>{' '}
                   ) with tailored policies, allowing the function to securely interact with S3 and Athena services.
@@ -1551,7 +1551,7 @@ export default function CloudEngineeringPage() {
 
   return (
     <div
-      className="min-h-screen bg-black text-white selection:bg-[#ff2e7e] selection:text-white"
+      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
       style={{ fontFamily: 'var(--font-body-en), Montserrat, sans-serif' }}
     >
       <Navbar />
@@ -1573,11 +1573,11 @@ export default function CloudEngineeringPage() {
           transition={{ duration: 0.75, ease: luxuryEase }}
           className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
         >
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] font-mono text-xs font-semibold">
+              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold">
                 INFRASTRUCTURE & AUTOMATION
               </span>
               <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
@@ -1626,7 +1626,7 @@ export default function CloudEngineeringPage() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850"
           >
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-1">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
                 Engineering Implementations
               </div>
               <h2
@@ -1654,7 +1654,7 @@ export default function CloudEngineeringPage() {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-850">
                   <div>
-                    <span className="text-[11px] font-mono text-[#ff2e7e] uppercase tracking-wider">
+                    <span className="text-[11px] font-mono text-[#4f46e5] uppercase tracking-wider">
                       {project.tag}
                     </span>
                     <h3
@@ -1668,7 +1668,7 @@ export default function CloudEngineeringPage() {
 
                   <button
                     onClick={() => setSelectedProject(project)}
-                    className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-[#ff2e7e] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#ff2e7e] text-xs font-mono transition-all self-start md:self-auto shrink-0 flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-[#4f46e5] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#4f46e5] text-xs font-mono transition-all self-start md:self-auto shrink-0 flex items-center gap-1.5"
                   >
                     <span>Read Full Documentation</span>
                     <span>↗</span>
@@ -1748,19 +1748,19 @@ export default function CloudEngineeringPage() {
               exit={{ opacity: 0, scale: 0.97, y: 18 }}
               transition={{ duration: 0.45, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#ff2e7e]"
+              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5]"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="sticky top-0 float-right -mt-4 -mr-4 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 hover:border-[#ff2e7e] text-zinc-400 hover:text-white flex items-center justify-center text-sm font-mono transition-colors z-20"
+                className="sticky top-0 float-right -mt-4 -mr-4 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 hover:border-[#4f46e5] text-zinc-400 hover:text-white flex items-center justify-center text-sm font-mono transition-colors z-20"
               >
                 ✕
               </button>
 
               {/* Modal Header */}
               <div className="space-y-4 pb-8 border-b border-zinc-850">
-                <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] font-mono text-xs font-semibold">
+                <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold">
                   {selectedProject.tag}
                 </span>
                 <h2
@@ -1776,7 +1776,7 @@ export default function CloudEngineeringPage() {
 
               {/* Project Deep Dive Context */}
               <div className="space-y-4">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e]">
+                <h3 className="text-xs font-mono uppercase tracking-widest text-[#4f46e5]">
                   Architecture Overview
                 </h3>
                 <p className="text-sm text-zinc-300 leading-relaxed font-normal">
@@ -1803,7 +1803,7 @@ export default function CloudEngineeringPage() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-900">
                       <span className="text-base font-bold text-white">{phase.name}</span>
-                      <span className="text-xs font-mono text-[#ff2e7e]">{phase.tools}</span>
+                      <span className="text-xs font-mono text-[#4f46e5]">{phase.tools}</span>
                     </div>
 
 

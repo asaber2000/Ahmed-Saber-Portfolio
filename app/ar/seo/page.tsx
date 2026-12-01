@@ -42,7 +42,7 @@ function CinemaProofCardAr({
   const badgeStyles = {
     red: 'bg-red-500/10 border-red-500/30 text-red-400',
     emerald: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
-    pink: 'bg-[#ff2e7e]/10 border-[#ff2e7e]/30 text-[#ff2e7e]',
+    pink: 'bg-[#4f46e5]/10 border-[#4f46e5]/30 text-[#4f46e5]',
     amber: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
   };
 
@@ -50,7 +50,7 @@ function CinemaProofCardAr({
     badgeColor === 'red'
       ? 'border-zinc-800 hover:border-red-500/40'
       : badgeColor === 'pink'
-      ? 'border-zinc-800 hover:border-[#ff2e7e]/40'
+      ? 'border-zinc-800 hover:border-[#4f46e5]/40'
       : 'border-zinc-800 hover:border-emerald-500/40';
 
   return (
@@ -110,7 +110,7 @@ function CinemaProofCardAr({
         <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400 border-t border-zinc-900">
           <span>{footerLeft}</span>
           <span className="text-emerald-400 font-bold">{footerCenter}</span>
-          <span className="text-[#ff2e7e] font-bold">{footerRight}</span>
+          <span className="text-[#4f46e5] font-bold">{footerRight}</span>
         </div>
       )}  
     </motion.div>
@@ -136,7 +136,7 @@ export default function ArabicSeoCaseStudies() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-black text-white font-sans selection:bg-[#ff2e7e] selection:text-white"
+      className="min-h-screen bg-black text-white font-sans selection:bg-[#4f46e5] selection:text-white"
       style={{ fontFamily: 'var(--font-cairo), sans-serif' }}
     >
       <NavbarAr />
@@ -158,11 +158,11 @@ export default function ArabicSeoCaseStudies() {
           transition={{ duration: 0.7, ease: luxuryEase }}
           className="mb-10"
         >
-          <div className="text-xs font-semibold text-[#ff2e7e] mb-2">
+          <div className="text-xs font-semibold text-[#4f46e5] mb-2">
             نتائج موثقة بالأرقام • معاينة بالحجم الكامل
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white">
-            السيو التقني والظهور في محركات الذكاء الاصطناعي (GEO)<span className="text-[#ff2e7e]">.</span>
+            السيو التقني والظهور في محركات الذكاء الاصطناعي (GEO)<span className="text-[#4f46e5]">.</span>
           </h1>
           <p className="text-sm md:text-base text-zinc-400 mt-3 max-w-3xl leading-relaxed">
             تدقيق تقني شامل، تسريع الأداء، تصدر النتائج التجارية في الصفحات الأولى، وبناء حضور موثق في إجابات Google AI Overviews عبر أسواق الإمارات والسعودية ومصر.
@@ -212,7 +212,7 @@ export default function ArabicSeoCaseStudies() {
             {/* بطاقة نظرة عامة + المؤشرات الرئيسية */}
             <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#0e0e12] to-[#08080a] border border-zinc-800 space-y-8">
               <div>
-                <span className="text-xs font-semibold text-[#ff2e7e]">
+                <span className="text-xs font-semibold text-[#4f46e5]">
                   دراسة حالة رئيسية • ريادة السوق في الإمارات والسعودية
                 </span>
                 <h2 className="text-2xl md:text-4xl font-bold text-white mt-1.5">
@@ -246,7 +246,7 @@ export default function ArabicSeoCaseStudies() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div dir="ltr" className="text-2xl md:text-3xl font-mono font-bold text-[#ff2e7e] text-right">
+                  <div dir="ltr" className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5] text-right">
                     Pos 21 → 8.5
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">من الصفحة 3 إلى الصفحة 1</div>
@@ -288,7 +288,7 @@ export default function ArabicSeoCaseStudies() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div dir="ltr" className="text-2xl md:text-3xl font-mono font-bold text-[#ff2e7e] text-right">
+                  <div dir="ltr" className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5] text-right">
                     #1 Cited
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">Google AI Overviews</div>
@@ -349,7 +349,7 @@ export default function ArabicSeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-semibold text-[#ff2e7e] mb-1">
+                <div className="text-xs font-semibold text-[#4f46e5] mb-1">
                   المرحلة 02 / تضاعف الزيارات العضوية والظهور
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -492,7 +492,7 @@ export default function ArabicSeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-semibold text-[#ff2e7e] mb-1">
+                <div className="text-xs font-semibold text-[#4f46e5] mb-1">
                   المرحلة 04 / تصدر نتائج البحث (SERP)
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -563,7 +563,7 @@ export default function ArabicSeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-semibold text-[#ff2e7e] mb-1">
+                <div className="text-xs font-semibold text-[#4f46e5] mb-1">
                   المرحلة 05 / الظهور في محركات الذكاء الاصطناعي (GEO)
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -632,11 +632,11 @@ export default function ArabicSeoCaseStudies() {
           >
             {/* 1. القسم التمهيدي واستعراض الإثباتات */}
             <div className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-800/80 shadow-[0_0_50px_-15px_rgba(255,46,126,0.15)] overflow-hidden">
-              <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="space-y-6 max-w-4xl">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] text-xs font-semibold">
+                  <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
                     دراسة حالة 02 • تدقيق Google Search Console
                   </span>
                   <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs">
@@ -675,7 +675,7 @@ export default function ArabicSeoCaseStudies() {
                     </span>
                     <span
                       onClick={() => openLightbox(getImgSrc('last 6th vs. previos 6th.jpg'))}
-                      className="text-[#ff2e7e] hover:underline cursor-pointer font-bold"
+                      className="text-[#4f46e5] hover:underline cursor-pointer font-bold"
                     >
                       اضغط على الصورة لمعاينة التقرير الكامل ↖
                     </span>
@@ -694,7 +694,7 @@ export default function ArabicSeoCaseStudies() {
                       <span dir="ltr" className="text-xs font-mono text-zinc-300">
                         Clicks: 2.62K → 4.87K (+85.9%) • Impressions: 108K → 225K (+108.3%) • Avg Pos: 22.3 → 17.9
                       </span>
-                      <span className="text-xs font-bold text-[#ff2e7e]">تكبير HD ↖</span>
+                      <span className="text-xs font-bold text-[#4f46e5]">تكبير HD ↖</span>
                     </div>
                   </div>
                 </div>
@@ -707,7 +707,7 @@ export default function ArabicSeoCaseStudies() {
                     </span>
                     <span
                       onClick={() => openLightbox(getImgSrc('performance ( last period).webp'))}
-                      className="text-[#ff2e7e] hover:underline cursor-pointer font-bold"
+                      className="text-[#4f46e5] hover:underline cursor-pointer font-bold"
                     >
                       اضغط على الصورة لمعاينة التقرير الكامل ↖
                     </span>
@@ -726,7 +726,7 @@ export default function ArabicSeoCaseStudies() {
                       <span dir="ltr" className="text-xs font-mono text-zinc-300">
                         Performance Index: 17.83/100 (+413.93%) • Visibility Index: 5.39/100 (+232.43%)
                       </span>
-                      <span className="text-xs font-bold text-[#ff2e7e]">تكبير HD ↖</span>
+                      <span className="text-xs font-bold text-[#4f46e5]">تكبير HD ↖</span>
                     </div>
                   </div>
                 </div>
@@ -743,7 +743,7 @@ export default function ArabicSeoCaseStudies() {
                 viewport={{ once: true }}
                 className="space-y-4 pb-12 border-b border-zinc-900"
               >
-                <div className="text-xs font-semibold text-[#ff2e7e]">
+                <div className="text-xs font-semibold text-[#4f46e5]">
                   01 / طبيعة الشركة والسوق المستهدف
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-white">
@@ -835,7 +835,7 @@ export default function ArabicSeoCaseStudies() {
                   ].map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800/90 text-xs text-zinc-300 hover:text-white hover:border-[#ff2e7e]/50 hover:bg-[#ff2e7e]/5 transition-all cursor-default"
+                      className="px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800/90 text-xs text-zinc-300 hover:text-white hover:border-[#4f46e5]/50 hover:bg-[#4f46e5]/5 transition-all cursor-default"
                     >
                       {tag}
                     </span>
@@ -875,7 +875,7 @@ export default function ArabicSeoCaseStudies() {
                   </div>
 
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-                    <div dir="ltr" className="text-4xl font-mono font-bold text-[#ff2e7e] text-right">+85.9%</div>
+                    <div dir="ltr" className="text-4xl font-mono font-bold text-[#4f46e5] text-right">+85.9%</div>
                     <div className="text-xs text-zinc-400 mt-2">نمو النقرات العضوية المستهدفة</div>
                     <p className="text-xs text-zinc-500 mt-3 leading-relaxed">
                       تضاعف الزيارات المجانية من 2.62K إلى 4.87K نقرة خلال 6 أشهر من شركات المقاولات والمصانع الباحثة عن خدمات الفحص.
@@ -934,7 +934,7 @@ export default function ArabicSeoCaseStudies() {
 
             <button
               onClick={closeLightbox}
-              className="px-4 py-1.5 rounded-lg bg-[#ff2e7e] hover:bg-[#e0246d] text-white text-xs font-bold"
+              className="px-4 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-[#e0246d] text-white text-xs font-bold"
             >
               إغلاق ✕
             </button>
