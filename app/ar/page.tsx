@@ -2,8 +2,8 @@ import NavbarAr from "@/components/ar/NavbarAr";
 import HeroSectionAr from "@/components/ar/HeroSectionAr";
 import ProjectsSectionAr from "@/components/ar/ProjectsSectionAr";
 import FragmentsSectionAr from "@/components/ar/FragmentsSectionAr";
-import ExperienceSectionAr from "@/components/ar/ExperienceSectionAr";
 import EducationSectionAr from "@/components/ar/EducationSectionAr";
+import ExperienceSectionAr from "@/components/ar/ExperienceSectionAr";
 import FooterAr from "@/components/ar/FooterAr";
 
 export default function ArabicHome() {

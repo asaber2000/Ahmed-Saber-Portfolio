@@ -51,7 +51,11 @@ function CinemaProofCard({
       : 'border-zinc-800 hover:border-emerald-500/40';
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className={`p-5 sm:p-8 rounded-3xl bg-[#0a0a0c] border ${borderHighlight} shadow-2xl transition-colors space-y-5`}
     >
       {/* Top Info Bar */}
@@ -106,7 +110,7 @@ function CinemaProofCard({
           <span className="text-[#ff2e7e] font-bold">{footerRight}</span>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -114,6 +118,7 @@ export default function SeoCaseStudies() {
   const [activeTab, setActiveTab] = useState<'nokhada' | 'lloyds'>('nokhada');
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   const openLightbox = (src: string) => {
     setZoomLevel(1);
@@ -140,7 +145,12 @@ export default function SeoCaseStudies() {
         </Link>
 
         {/* Header */}
-        <div className="mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: luxuryEase }}
+          className="mb-10"
+        >
           <div className="text-xs font-mono uppercase tracking-widest text-[#ff2e7e] mb-2">
             Production Track Record • Full-Resolution Evidence
           </div>
@@ -150,10 +160,15 @@ export default function SeoCaseStudies() {
           <p className="text-sm md:text-base text-zinc-400 mt-3 max-w-3xl">
             Full-screen technical audits, core speed engineering, organic traffic explosions, SERP #1 dominance, and generative AI search citations across UAE, KSA, and Egypt.
           </p>
-        </div>
+        </motion.div>
 
         {/* 2 Main Companies Switcher */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0c0c0e] border border-zinc-900 mb-14 max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: luxuryEase }}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0c0c0e] border border-zinc-900 mb-14 max-w-2xl"
+        >
           <button
             onClick={() => setActiveTab('nokhada')}
             className={`py-3.5 px-5 rounded-xl text-xs font-mono font-medium transition-all ${
@@ -175,13 +190,19 @@ export default function SeoCaseStudies() {
           >
             02. Lloyds British (Egypt)
           </button>
-        </div>
+        </motion.div>
+        
 
         {/* ========================================================= */}
         {/* TAB 1: BAIT AL NOKHADA (FULL-WIDTH CINEMA CASE STUDY)     */}
         {/* ========================================================= */}
         {activeTab === 'nokhada' && (
-          <div className="space-y-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: luxuryEase }}
+            className="space-y-24"
+          >
 
             {/* Overview & 8 Executive KPIs (100% Verified by Screenshots) */}
             <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#0e0e12] to-[#08080a] border border-zinc-800 space-y-8">
@@ -570,7 +591,7 @@ export default function SeoCaseStudies() {
               </div>
             </section>
 
-          </div>
+          </motion.div>
         )}
 
         {/* ========================================================= */}
@@ -580,7 +601,7 @@ export default function SeoCaseStudies() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, ease: luxuryEase }}
             className="space-y-16"
             style={{ fontFamily: 'var(--font-body-en), Montserrat, sans-serif' }}
           >

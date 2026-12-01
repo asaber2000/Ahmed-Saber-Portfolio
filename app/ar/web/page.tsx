@@ -18,6 +18,7 @@ interface ProjectShowcase {
   title: string;
   category: string;
   status: string;
+  liveUrl?: string;
   description: string;
   architecturePoints: string[];
   stack: string[];
@@ -28,80 +29,128 @@ interface ProjectShowcase {
 const webProjects: ProjectShowcase[] = [
   {
     id: 'nokhada-rebuild',
-    tag: 'بنية الجيل الجديد (Next-Gen Architecture)',
-    title: 'منصة بيت النوخذة المؤسسية للويب',
-    category: 'بنية متكاملة منفصلة (Decoupled Full-Stack)',
-    status: 'قيد التطوير النشط',
+    tag: 'إعادة بناء شاملة وهجرة سحابية (Full-Stack Rebuild)',
+    title: 'منصة بيت النوخذة المؤسسية للويب (baitalnokhada.com)',
+    category: 'معمارية Next.js ثنائية اللغة، Sanity CMS وسحابة AWS',
+    status: 'يعمل في بيئة الإنتاج',
+    liveUrl: 'https://baitalnokhada.com',
     description:
-      'بعد رصد البطء التدريجي والتقادم المعماري في المنصة التقليدية القديمة، قمت بقيادة وهندسة إعادة بناء شاملة للموقع من الصفر. يجمع التصميم الجديد بين واجهة Next.js App Router ونظام إدارة محتوى مرن (Headless Sanity CMS)، مما يمنح فريق المحتوى مرونة كاملة في التعديل البصري مع ضمان استجابة فائقة السرعة عبر شبكة Vercel Edge في دول الخليج.',
+      'بنيت المنصة من الصفر باستخدام React و Next.js ونظام إدارة المحتوى المنفصل Sanity Headless CMS لاستبدال الموقع القديم البطيء بمنصة عصرية ثنائية اللغة (عربي / إنجليزي). نُشرت على شبكة Vercel مع توزيع الوسائط عبر AWS S3 و CloudFront، محققة أعلى سرعات GTmetrix مع نقل نطاق GoDaddy DNS من استضافة Kinsta دون فقدان أي ترتيب أو سلطة سيو ممتدة لأكثر من 25 عاماً.',
     architecturePoints: [
-      'الاعتماد على Next.js 15 App Router ومكونات الخادم (RSC) لتقليص حجم JavaScript المحمّل على المتصفح إلى الحد الأدنى.',
-      'ربط نظام Sanity CMS المنفصل مع التحديث الفوري التلقائي للصفحات (On-Demand ISR) عبر Webhooks.',
-      'النشر السحابي عبر Vercel Edge لضمان زمن استجابة أول بايت (TTFB) أقل من 150 مللي ثانية للزوار في دبي والرياض والقاهرة.',
-      'مولدات بيانات منظمة (Structured Metadata) مدمجة بالكامل للتوافق مع معايير Google Rich Results.'
+      'بنية برمجية ثنائية اللغة من الصفر: تقسيم نظيف للمجلدات (/app, /ar, /components) مع حركات انسيابية حديثة ومكونات واجهة مستخدم قابلة لإعادة الاستخدام.',
+      'توزيع سحابي هجين للوسائط (Hybrid Cloud & CDN): الاستضافة على Vercel Edge مع ربط AWS S3 و CloudFront CDN للفيديوهات والملفات الثابتة، إلى جانب Sanity CDN لصور المحتوى.',
+      'لوحة تحكم Sanity Headless CMS بدون كود (/Admin): بناء استوديو محتوى متكامل يتيح للفريق نشر وإدارة المقالات والمنتجات والحلول والمشاريع بالعربية والإنجليزية دون الحاجة لتعديل الكود.',
+      'نقل DNS وسيو صفري الخسائر (GoDaddy & Kinsta): ترحيل كامل البيانات وخرائط الموقع الديناميكية (Sitemaps) وإعادة التوجيهات، وتحويل سجلات GoDaddy DNS إلى Vercel مع الحفاظ على 25 عاماً من قوة النطاق.',
+      'سرعة فائقة على GTmetrix و Core Web Vitals: القضاء التام على بطء الخادم القديم وتحقيق تحميل شبه لحظي وتجربة تصفح سلسة على الهواتف وأجهزة الكمبيوتر.'
     ],
-    stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Sanity Studio', 'Vercel Edge', 'Node.js'],
-    imagePath: 'web-nokhada-preview.jpg',
-    imageCaption: 'بنية واجهة Next.js ولوحة التحكم المرئية في Sanity CMS'
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Sanity Headless CMS',
+      'Vercel',
+      'AWS S3 & CloudFront',
+      'Framer Motion',
+      'GoDaddy DNS'
+    ],
+    imagePath: 'ahmed/baitalnokhada-site.jpeg',
+    imageCaption: 'منصة بيت النوخذة ثنائية اللغة (baitalnokhada.com) ومعمارية Sanity CMS'
   },
   {
     id: 'high-velocity-landings',
-    tag: 'محركات الحملات التجارية السريعة',
-    title: 'صفحات هبوط تكتيكية فائقة السرعة بـ Next.js',
-    category: 'محركات استقطاب عملاء الفعاليات والمعارض',
-    status: 'مُطلقة في بيئة الإنتاج',
+    tag: 'محرك استقطاب عملاء B2B والحملات الإعلانية',
+    title: 'صفحة هبوط حلول بيت النوخذة (tents.baitalnokhada.com)',
+    category: 'تطبيق Next.js على نطاق فرعي، تتبع الإعلانات ومسار التحويل',
+    status: 'يعمل في بيئة الإنتاج',
+    liveUrl: 'https://tents.baitalnokhada.com',
     description:
-      'مع انطلاق المواسم التجارية الكبرى في الإمارات والسعودية، تصبح سرعة التنفيذ والأداء عاملاً حاسماً. طورت صفحات هبوط مستقلة وخفيفة الوزن مبنية بالكامل بـ React و Next.js دون أي أعباء من أنظمة إدارة المحتوى التقليدية، مما حقق سرعات تحميل شبه لحظية على الهواتف ومعدلات تحويل مرتفعة لطلبات التأجير.',
+      'طورت صفحة هبوط مستقلة وموجهة لرفع معدل التحويل على نطاق فرعي مخصص (tents.baitalnokhada.com) عبر ربط سجلات GoDaddy CNAME DNS بشبكة Vercel. بُنيت باستخدام Next.js App Router و TypeScript و Tailwind CSS، وتجمع بين شريط الحلول التفاعلي، واستعراض المشاريع الكبرى (جيتكس، جلفود، نتفليكس)، وقنوات تواصل متعددة (واتساب، اتصال مباشر، وواجهة برمجية لطلبات الأسعار) مع تتبع مخصص لإعلانات LinkedIn و OpenAI.',
     architecturePoints: [
-      'خلو تام من السكربتات الخارجية غير الضرورية، مما حقق تقييم +98 في مؤشرات Lighthouse للهواتف.',
-      'نماذج استقطاب عملاء مخصصة وسلسة مربوطة بإشعارات البريد الفورية وواجهة Google Sheets API.',
-      'توليد تلقائي لبطاقات المشاركة الاجتماعية (OpenGraph & Twitter Cards) لتعزيز التفاعل عبر الحملات الإعلانية.',
-      'تتبع دقيق للتحويلات عبر مستمعات أحداث مخصصة وخفيفة في Google Analytics 4.'
+      'عزل النطاق الفرعي وسجلات DNS: ضبط سجلات GoDaddy CNAME DNS لتوجيه tents.baitalnokhada.com إلى Vercel Edge، مما يفصل زيارات الحملات الإعلانية عن الموقع الرئيسي للشركة.',
+      'تتبع مخصص لمصادر الإعلانات (LinkedIn & OpenAI): برمجة مكونات تتبع مخصصة (LinkedInPageView و OpenAIPageView) لقياس تحويلات حملات B2B الإعلانية بدقة.',
+      'استقبال طلبات العملاء من الخادم (/app/api): تطوير مسارات Next.js API لتشغيل نموذج طلب عرض السعر المجاني جنباً إلى جنب مع زر واتساب الفوري والاتصال المباشر.',
+      'واجهة تفاعلية وعرض المشاريع العملاقة: بناء أشرطة حركة ناعمة بـ Framer Motion وعارض دراسات حالة تفاعلي يوضح المساحات المغطاة والمواقع ومعدلات التسليم.',
+      'جاهزية السيو التقني: تضمين ملفات sitemap.ts و robots.ts البرمجية، وتحسين الخطوط، وتحقيق سرعة تحميل أقل من ثانية على الهواتف.'
     ],
-    stack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Google Cloud API'],
-    imagePath: 'web-landing-preview.jpg',
-    imageCaption: 'واجهة صفحات الهبوط التكتيكية ومسار استقبال طلبات العملاء'
+    stack: [
+      'Next.js App Router',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Next.js API Routes',
+      'Vercel',
+      'GoDaddy CNAME DNS',
+      'LinkedIn & OpenAI Tracking',
+      'Framer Motion'
+    ],
+    imagePath: 'ahmed/tents-landing-page.jpeg',
+    imageCaption: 'صفحة هبوط حملات حلول بيت النوخذة (tents.baitalnokhada.com)'
   },
   {
-    id: 'real-estate-wordpress',
-    tag: 'هندسة أنظمة إدارة المحتوى المخصصة',
-    title: 'منصة تسويق عقاري مخصصة الأداء على WordPress',
-    category: 'هندسة PropTech مخصصة بدون إضافات ثقيلة',
-    status: 'تعمل في بيئة الإنتاج',
+    id: 'sales-centers-platform',
+    tag: 'تقنيات العقارات ومحرك استقطاب المطورين (PropTech)',
+    title: 'صفحة هبوط مراكز المبيعات العقارية (sales-centers.baitalnokhada.com)',
+    category: 'تطبيق Next.js على نطاق فرعي، معرض تفاعلي ومسار REST API',
+    status: 'يعمل في بيئة الإنتاج',
+    liveUrl: 'https://sales-centers.baitalnokhada.com',
     description:
-      'بنيت منصة متكاملة لعرض وتسويق العقارات من الصفر على نواة WordPress دون الاعتماد على أدوات بناء الصفحات البطيئة (Page Builders). قمت بتصميم أنواع منشورات وتصنيفات مخصصة بلغة PHP مع استعلامات قواعد بيانات محسّنة تتيح للزوار البحث والتصفية الفورية بين العقارات التجارية والسكنية بأقل وزن ممكن لهيكل الصفحة (DOM).',
+      'صممت وبرمجت صفحة هبوط B2B مخصصة تستهدف المطورين العقاريين ومراكز التجارة على النطاق الفرعي sales-centers.baitalnokhada.com عبر ربط GoDaddy CNAME DNS بشبكة Vercel. مبنية بـ Next.js App Router و TypeScript و Tailwind CSS، وتضم واجهة فيديو كاملة العرض، ومعارض مشاريع تفاعلية متعددة التبويبات (Amaal × Mansory، امتياز، المروان) مع المواصفات الفنية، ونظام REST API لاستقبال طلبات المخططات وعروض الأسعار.',
     architecturePoints: [
-      'تطوير قوالب PHP مخصصة بالكامل لتجنب تضخم الكود والاستعلامات الزائدة الناتجة عن الإضافات الجاهزة.',
-      'بناء تصنيفات وحقول بيانات مخصصة لأنواع العقارات، الفئات السعرية، والمواقع الجغرافية.',
-      'تحسين فهرسة جداول MySQL وتخزين الاستعلامات المؤقت (Query Caching) لعرض قوائم العقارات لحظياً.',
-      'خط معالجة آلي لتحويل الصور إلى صيغة WebP المتجاوبة مع تفعيل التحميل الكسول (Lazy-Loading).'
+      'معمارية النطاق الفرعي و DNS: ربط sales-centers.baitalnokhada.com بشبكة Vercel Edge عبر سجلات GoDaddy CNAME DNS لتوجيه حملات القطاع العقاري باستقلالية تامة.',
+      'تبويبات ومعارض مشاريع المطورين التفاعلية: بناء عروض مشاريع ديناميكية مع ألبومات صور متعددة والتنقل المصغر واستعراض المواصفات الهندسية الحية (المساحة، الواجهات الزجاجية، التكييف، والتشطيبات).',
+      'مسار استقبال الطلبات عبر REST API (/api/contact): تطوير مسار API مخصص لمعالجة استفسارات المطورين العقاريين وإرسال طلبات عروض الأسعار فوراً مع أزرار الاتصال المباشر وواتساب.',
+      'هيكلة مكونات نظيفة وتصيير الخادم (SSR): تنظيم مكونات React قابلة للصيانة مع توليد ملفات sitemap.ts و robots.ts برمجياً.'
     ],
-    stack: ['WordPress Core', 'PHP 8.2', 'MySQL Optimization', 'Tailwind CSS', 'JavaScript'],
-    imagePath: 'web-realestate-preview.jpg',
-    imageCaption: 'هيكلة عرض العقارات، نظام التصفية السريع، والواجهة المتجاوبة'
+    stack: [
+      'Next.js App Router',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'REST API (/api/contact)',
+      'Server-Side Rendering (SSR)',
+      'Vercel',
+      'GoDaddy CNAME DNS',
+      'Responsive Web Design'
+    ],
+    imagePath: 'ahmed/sales-centers-landing-page.png',
+    imageCaption: 'صفحة هبوط مراكز المبيعات العقارية (sales-centers.baitalnokhada.com)'
   },
   {
-    id: 'server-hardening',
-    tag: 'البنية التحتية والاعتمادية',
-    title: 'تحصين الخوادم الإنتاجية وسد الثغرات الأمنية',
-    category: 'أمن الخوادم وهندسة الوكيل العكسي (Reverse Proxy)',
-    status: 'معيار تشغيلي معتمد',
+    id: 'mirage-heights-wordpress',
+    tag: 'بوابة عقارية ثنائية اللغة على WordPress',
+    title: 'منصة ميراج هايتس العقارية (mirage-heights.com)',
+    category: 'تطوير WordPress مخصص، Elementor Template Kit وسيو Rank Math',
+    status: 'يعمل في بيئة الإنتاج',
+    liveUrl: 'https://mirage-heights.com',
     description:
-      'أثبتت الممارسة العملية في البنية التحتية السحابية أن إعدادات الخادم تؤثر مباشرة في كفاءة زحف محركات البحث واستقرار الموقع. قمت بضبط خوادم Nginx كوكيل عكسي محصّن، وعزل قواعد البيانات، وتطبيق سياسات تشفير SSL/TLS صارمة، مما رفع تقييم أمان النطاق إلى الدرجة B.',
+      'بنيت موقع وساطة عقارية متكاملاً ثنائي اللغة (العربية RTL والإنجليزية LTR) من الصفر لشركة Mirage Heights في دبي وأبوظبي. يعمل الموقع على استضافة Bluehost مع شهادة SSL/HTTPS وربط Google Workspace DNS، ويجمع بين قالب Astra خفيف الوزن و Elementor مع مجموعات قوالب احترافية، ونظام تعدد اللغات Polylang مع وسوم hreflang، وإعداد كامل للسيو والبيانات المنظمة عبر Rank Math.',
     architecturePoints: [
-      'تفعيل ترويسات Strict-Transport-Security (HSTS) و X-Content-Type-Options وقواعد الحماية من هجمات Clickjacking.',
-      'ضبط التخزين المؤقت الدقيق (Micro-Caching) في Nginx لحماية الخوادم الخلفية أثناء ذروة الزيارات المفاجئة.',
-      'حماية ميزانية الزحف عبر تقييد برامج السحب العشوائية (Bad Scrapers) ومنح الأولوية لعناكب البحث الموثوقة.',
-      'إغلاق المنافذ غير المستخدمة وتأمين الوصول إلى الخوادم عبر مفاتيح SSH المشفرة فقط.'
+      'التعريب الكامل وتعدد اللغات (Polylang + Hreflang): هندسة تجربة سلسة باللغتين العربية (RTL) والإنجليزية (LTR) مع وسوم hreflang التلقائية للأرشفة الإقليمية في الإمارات.',
+      'هيكلة قوائم وتفاصيل العقارات: تصميم أقسام مخصصة للعقارات المعروضة للبيع، للإيجار، والمشاريع قيد الإنشاء مع خرائط تفاعلية ومواصفات المساحات والتسليم والمرافق.',
+      'إعداد Rank Math SEO والبيانات المنظمة (Schema): تهيئة Rank Math مع مخططات Organization و Sitelinks Search Box، وروابط دائمة نظيفة، وتتبع Google Analytics عبر MonsterInsights.',
+      'البنية التحتية على Bluehost وقنوات التواصل: النشر على Bluehost مع تشفير Let’s Encrypt SSL، وتوثيق البريد SPF/DMARC، وتخصيصات CSS/JS مع زر واتساب عائم لاقتناص العملاء.'
     ],
-    stack: ['Nginx', 'Ubuntu Linux', 'SSL/TLS Cryptography', 'Cloudflare Edge', 'Bash Scripting'],
-    imagePath: 'web-server-preview.jpg',
-    imageCaption: 'فحص ترويسات استجابة HTTP ومؤشرات تحصين الخادم في بيئة الإنتاج'
+    stack: [
+      'WordPress',
+      'Astra Theme',
+      'Elementor & Envato Kit',
+      'Polylang (AR/EN)',
+      'Rank Math SEO',
+      'Schema Markup',
+      'Bluehost & SSL',
+      'MonsterInsights',
+      'WhatsApp Integration'
+    ],
+    imagePath: 'ahmed/mirage-heights-site.png',
+    imageCaption: 'منصة ميراج هايتس العقارية في الإمارات (mirage-heights.com)'
   }
 ];
 
 export default function ArabicWebEngineeringPage() {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   return (
     <div
@@ -112,6 +161,7 @@ export default function ArabicWebEngineeringPage() {
       <NavbarAr />
 
       <main className="max-w-5xl mx-auto px-6 md:px-8 pt-12 pb-28 text-right">
+        
         {/* رابط العودة */}
         <Link
           href="/ar"
@@ -121,159 +171,209 @@ export default function ArabicWebEngineeringPage() {
           <span>العودة إلى الرئيسية</span>
         </Link>
 
-        {/* 1. القسم التمهيدي (HERO) */}
-        <section className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-24 overflow-hidden">
+        {/* 1. القسم التمهيدي: تطوير الويب الواقعي وهندسة السيو */}
+        <motion.section
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: luxuryEase }}
+          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+        >
           <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-3.5 py-1 rounded-full bg-[#ff2e7e]/15 border border-[#ff2e7e]/30 text-[#ff2e7e] text-xs font-semibold">
-                تطوير الويب المتكامل والبرمجة
+                تطوير الويب وهندسة السيو التقني
               </span>
               <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs">
-                تعلم مستمر • تطبيق عملي في بيئات الإنتاج
+                متعدد اللغات • فائق السرعة • مصمم لرفع التحويلات
               </span>
             </div>
 
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              الهندسة البرمجية المستمرة ومعمارية الويب الحديثة
+              بناء المواقع العصرية وصفحات الهبوط عالية التحويل
             </h1>
 
-            <p className="text-sm md:text-base text-zinc-300 leading-relaxed font-normal max-w-3xl">
-              لم أتعامل يوماً مع تحسين محركات البحث كتخصص معزول عن البرمجة. بدافع الفضول الهندسي وساعات طويلة من الدراسة والتطبيق العملي، تعمقت في هندسة البرمجيات الحديثة—بناء تطبيقات ويب مخصصة، تطوير الخدمات الخلفية، وإدارة البنية التحتية للخوادم.
-            </p>
-
-            <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal max-w-3xl">
-              اليوم، تمنحني هذه الخبرة المزدوجة القدرة ليس فقط على تشخيص المشكلات واقتراح الحلول، بل على كتابة الكود البرمجي بنفسي، ربط أنظمة إدارة المحتوى المنفصلة (Headless CMS)، نشر الخدمات السحابية، وتأمين الخوادم.
-            </p>
-
-            {/* شريط المواصفات السريعة */}
-            <div className="pt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-400 border-t border-zinc-850">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span dir="ltr" className="font-mono">Next.js 15 & React 19</span>
-              </div>
-              <div>•</div>
-              <div dir="ltr" className="font-mono">Headless Sanity CMS</div>
-              <div>•</div>
-              <div>معمارية WordPress مخصصة</div>
-              <div>•</div>
-              <div className="text-[#ff2e7e] font-semibold">تحصين خوادم Linux و Nginx</div>
+            <div className="space-y-4 text-sm md:text-base text-zinc-300 leading-relaxed font-normal max-w-3xl">
+              <p>
+                بصفتي مهندس سيو يبني المنصات من الأساس، لا أكتفي بتحسين المواقع القائمة فحسب — بل أصممها وأبرمجها وأطلقها من الصفر. سواء كان المشروع يحتاج إلى تطبيق ويب حديث مبرمج بالكامل أو موقع WordPress سريع وقابل للتوسع، أتولى تنفيذ البناء كاملاً بكود نظيف، ودعم كامل للغتين العربية والإنجليزية، وجاهزية تامة لمحركات البحث منذ اليوم الأول.
+              </p>
+              <p className="text-zinc-400 text-xs md:text-sm">
+                تعتمد خبرتي العملية على مسارين رئيسيين حسب أهداف المشروع وسرعة الإطلاق: بناء منصات متكاملة باستخدام React و Next.js مربوطة بنظام Sanity Headless CMS ومنشورة على Vercel، أو تطوير مواقع WordPress احترافية متعددة اللغات باستخدام مجموعات القوالب والتخصيصات البرمجية مع ضبط سيو Rank Math بالكامل — إلى جانب تصميم صفحات هبوط عالية التأثير بكلتا التقنيتين.
+              </p>
             </div>
-          </div>
-        </section>
 
-        {/* 2. عرض مشاريع تطوير الويب */}
-        <section className="space-y-28">
-          {webProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="p-8 md:p-12 rounded-3xl bg-[#0a0a0c] border border-zinc-850 space-y-8 shadow-2xl relative"
-            >
-              {/* رأس المشروع */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-850">
-                <div>
-                  <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <span className="px-3 py-0.5 rounded-full bg-[#ff2e7e]/10 border border-[#ff2e7e]/20 text-[#ff2e7e] text-xs font-semibold">
-                      {project.tag}
-                    </span>
-                    <span className="text-zinc-500 text-xs">•</span>
-                    <span className="text-zinc-400 text-xs">{project.category}</span>
-                  </div>
-                  <h2 className="text-2xl md:text-4xl font-bold text-white mt-1.5">
-                    {project.title}
-                  </h2>
-                </div>
-
-                <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
-                  <span className="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-emerald-400 font-semibold">
-                    {project.status}
-                  </span>
-                </div>
-              </div>
-
-              {/* السياق الهندسي للمشروع */}
-              <div className="space-y-3">
-                <h3 className="text-xs font-bold text-zinc-400">
-                  السياق الهندسي وهدف التطوير
-                </h3>
-                <p className="text-sm md:text-base text-zinc-300 leading-relaxed font-normal">
-                  {project.description}
+            {/* 3 ركائز رئيسية */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
+                <div className="text-xs font-semibold text-[#ff2e7e]">01 / التقنيات الحديثة</div>
+                <div className="text-sm font-bold text-white">Next.js و React و Sanity CMS</div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  منصات ويب متكاملة ثنائية اللغة مبنية بـ React و Next.js و Node.js ونظام Sanity CMS المنفصل، ومنشورة على Vercel لسرعة عالمية فورية.
                 </p>
               </div>
 
-              {/* معاينة المشروع الكبيرة */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs text-zinc-400">
-                  <span className="text-zinc-300">{project.imageCaption}</span>
-                  <span
-                    onClick={() => setLightboxImg(getImgSrc(project.imagePath))}
-                    className="text-[#ff2e7e] hover:underline cursor-pointer"
-                  >
-                    اضغط على الصورة للتكبير ↖
-                  </span>
-                </div>
-
-                <motion.div
-                  whileHover={{ scale: 1.008 }}
-                  transition={{ duration: 0.3 }}
-                  onClick={() => setLightboxImg(getImgSrc(project.imagePath))}
-                  className="relative h-[360px] md:h-[480px] w-full rounded-2xl overflow-hidden border border-zinc-800 bg-[#070709] cursor-zoom-in group shadow-2xl flex items-center justify-center"
-                >
-                  <img
-                    src={getImgSrc(project.imagePath)}
-                    alt={project.title}
-                    className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-500"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = getImgSrc('vercel.jpg');
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                    <span className="text-xs text-white bg-black/85 px-3 py-1.5 rounded-lg border border-zinc-700">
-                      معاينة المخطط المعماري بدقة كاملة
-                    </span>
-                  </div>
-                </motion.div>
+              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
+                <div className="text-xs font-semibold text-emerald-400">02 / ووردبريس والسيو</div>
+                <div className="text-sm font-bold text-white">بناء مواقع WordPress مخصصة</div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  مواقع WordPress متكاملة متعددة اللغات مبنية بمجموعات القوالب وتعديلات CSS/JS/PHP مخصصة مع تهيئة Rank Math للسيو التقني.
+                </p>
               </div>
 
-              {/* المخرجات التقنية الرئيسية */}
-              <div className="space-y-4 pt-4 border-t border-zinc-850">
-                <h3 className="text-xs font-bold text-[#ff2e7e]">
-                  أبرز المخرجات والمواصفات التقنية
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {project.architecturePoints.map((point, pIdx) => (
-                    <div
-                      key={pIdx}
-                      className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-850 text-xs md:text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5"
-                    >
-                      <span className="text-[#ff2e7e] font-bold mt-0.5">◃</span>
-                      <span>{point}</span>
+              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
+                <div className="text-xs font-semibold text-amber-400">03 / محركات التحويل</div>
+                <div className="text-sm font-bold text-white">صفحات هبوط عالية التأثير</div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  صفحات هبوط سريعة وجذابة للحملات الإعلانية مبنية بـ Next.js أو WordPress لتعظيم عائد الإعلانات واستقطاب العملاء المحتملين.
+                </p>
+              </div>
+            </div>
+
+            {/* شريط التقنيات الأساسية */}
+            <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-zinc-400 border-t border-zinc-850">
+              <span className="text-zinc-500">التقنيات الأساسية:</span>
+              {['React & Next.js', 'Node.js', 'Sanity Headless CMS', 'Vercel', 'WordPress & Template Kits', 'Rank Math SEO', 'عربي / إنجليزي (AR/EN)'].map(
+                (item, i) => (
+                  <span
+                    key={i}
+                    className="px-2.5 py-1 rounded-md bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-[11px]"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* 2. معرض مشاريع تطوير الويب */}
+        <section className="space-y-12">
+          {webProjects.map((project, index) => {
+            const isExpanded = expandedId === project.id;
+
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.65, delay: index * 0.08, ease: luxuryEase }}
+                className="p-6 md:p-8 rounded-3xl bg-[#0a0a0c] border border-zinc-850 hover:border-zinc-700/80 transition-all shadow-xl"
+              >
+                {/* شبكة العرض الرئيسية من عمودين */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* اليمين: العنوان، الملخص، التقنيات والأزرار (7 أعمدة) */}
+                  <div className="lg:col-span-7 space-y-5">
+                    {/* التصنيف والحالة */}
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <span className="font-mono text-[#ff2e7e] font-bold">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-zinc-600">/</span>
+                      <span className="text-[#ff2e7e] font-semibold">{project.tag}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px]">
+                        ● {project.status}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
 
-              {/* التقنيات المستخدمة */}
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs text-zinc-500 ml-2">التقنيات المستخدمة:</span>
-                {project.stack.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    dir="ltr"
-                    className="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300"
+                    {/* العنوان */}
+                    <h2 className="text-2xl md:text-3xl font-bold text-white leading-snug">
+                      {project.title}
+                    </h2>
+
+                    {/* الوصف الموجز */}
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {/* التقنيات المستخدمة */}
+                    <div dir="ltr" className="flex flex-wrap justify-end gap-1.5 pt-1">
+                      {project.stack.map((tech, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800/80 text-[11px] font-mono text-zinc-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* أزرار المعاينة والتفاصيل */}
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#ff2e7e] hover:text-white text-xs font-bold transition-all inline-flex items-center gap-1.5"
+                        >
+                          <span>معاينة حية للموقع</span>
+                          <span>↖</span>
+                        </a>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(isExpanded ? null : project.id)}
+                        className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300 transition-colors"
+                      >
+                        {isExpanded ? 'إخفاء تفاصيل البنية المعمارية −' : 'تفاصيل البنية المعمارية والترحيل +'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* اليسار: صورة معاينة المشروع (5 أعمدة) */}
+                  <div className="lg:col-span-5">
+                    <div
+                      onClick={() => setLightboxImg(getImgSrc(project.imagePath))}
+                      className="group relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 cursor-zoom-in shadow-lg"
+                    >
+                      <img
+                        src={getImgSrc(project.imagePath)}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = getImgSrc('vercel.jpg');
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="px-3 py-1.5 rounded-full bg-black/85 border border-zinc-700 text-[11px] text-white">
+                          تكبير الصورة ⤢
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* تفاصيل البنية المعمارية القابلة للطي */}
+                {isExpanded && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    transition={{ duration: 0.45, ease: luxuryEase }}
+                    className="mt-6 pt-6 border-t border-zinc-850"
                   >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                    <div className="text-xs font-bold text-[#ff2e7e] mb-3">
+                      أبرز نقاط البنية المعمارية والترحيل السحابي
+                    </div>
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {project.architecturePoints.map((point, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-900 text-xs text-zinc-300 leading-relaxed flex items-start gap-2.5"
+                        >
+                          <span className="text-[#ff2e7e] font-bold">•</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                )}
+              </motion.article>
+            );
+          })}
         </section>
       </main>
 

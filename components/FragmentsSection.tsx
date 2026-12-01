@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import FadeIn from './FadeIn';
 
 export default function FragmentsSection() {
   // 1. Drawing Canvas State & High-DPI Resize
@@ -199,11 +200,13 @@ export default function FragmentsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         
         {/* Section Heading */}
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Fragments of me<span className="text-[#ff2e7e]">.</span>
-          </h2>
-        </div>
+        <FadeIn>
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
+              Fragments of me<span className="text-[#ff2e7e]">.</span>
+            </h2>
+          </div>
+        </FadeIn>
 
         {/* ============================================================ */}
         {/* ROW 1: ASYMMETRIC TOP BENTO (4 COLS + 5 COLS + 3 COLS)       */}
@@ -211,40 +214,41 @@ export default function FragmentsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           
           {/* LEFT COLUMN (4 cols): Vertical Timeline Stream + Experience Headline */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px]">
-            <div className="relative h-[275px] rounded-xl border border-zinc-900/90 bg-black/50 px-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]">
-              <div className="absolute top-0 bottom-0 left-7 w-px bg-zinc-800/80" />
+          <FadeIn delay={0.06} className="lg:col-span-4 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px]">
+              <div className="relative h-[275px] rounded-xl border border-zinc-900/90 bg-black/50 px-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]">
+                <div className="absolute top-0 bottom-0 left-7 w-px bg-zinc-800/80" />
 
-              <motion.div
-                animate={{ y: ['0%', '-50%'] }}
-                transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
-                className="space-y-3.5 py-2"
-              >
-                {[...achievements, ...achievements].map((item, idx) => (
-                  <div key={idx} className="relative flex items-center gap-4 pl-1">
-                    <span className="w-4 h-4 rounded-full bg-[#09090b] border border-zinc-700 shrink-0 z-10" />
-                    <div className="flex-1 p-3.5 rounded-lg bg-[#0d0d10] border border-zinc-800/70">
-                      <div className="text-sm font-semibold text-zinc-100">{item.title}</div>
-                      <div className="text-xs text-zinc-500 mt-0.5">{item.desc}</div>
+                <motion.div
+                  animate={{ y: ['0%', '-50%'] }}
+                  transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+                  className="space-y-3.5 py-2"
+                >
+                  {[...achievements, ...achievements].map((item, idx) => (
+                    <div key={idx} className="relative flex items-center gap-4 pl-1">
+                      <span className="w-4 h-4 rounded-full bg-[#09090b] border border-zinc-700 shrink-0 z-10" />
+                      <div className="flex-1 p-3.5 rounded-lg bg-[#0d0d10] border border-zinc-800/70">
+                        <div className="text-sm font-semibold text-zinc-100">{item.title}</div>
+                        <div className="text-xs text-zinc-500 mt-0.5">{item.desc}</div>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
+                  ))}
+                </motion.div>
+              </div>
 
-            <div className="pt-6">
-              <h3 className="text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
-                3+ years leading technical search in UAE
-              </h3>
-              <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
-                Scaling high-intent organic traffic, Core Web Vitals, and AI visibility across enterprise markets.
-              </p>
+              <div className="pt-6">
+                <h3 className="text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
+                  3+ years leading technical search in UAE
+                </h3>
+                <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
+                  Scaling high-intent organic traffic, Core Web Vitals, and AI visibility across enterprise markets.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* CENTER COLUMN (5 cols): Drawing Canvas + Bottom Split (Mindset + Audio) */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            
+          <FadeIn delay={0.14} className="lg:col-span-5 flex flex-col gap-5">
             {/* Top Card: Interactive Drawing Pad */}
             <div className="p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between flex-1 min-h-[265px]">
               <div
@@ -336,36 +340,38 @@ export default function FragmentsSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* RIGHT COLUMN (3 cols): Full-Height Terminal Window Card */}
-          <div className="lg:col-span-3 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px]">
-            <div className="rounded-xl bg-black/85 border border-zinc-900 overflow-hidden font-mono text-[11px] flex-1 flex flex-col">
-              {/* macOS Terminal Dots */}
-              <div className="px-3.5 py-2.5 border-b border-zinc-900 flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              </div>
-              <div className="p-4 space-y-2 text-zinc-400 leading-relaxed flex-1 flex flex-col justify-center">
-                <div className="text-zinc-300"> pnpm ahmed@skills init</div>
-                <div className="text-emerald-400">✓ Loaded technical-seo.exe</div>
-                <div className="text-emerald-400">✓ Built Next.js & Sanity CMS</div>
-                <div className="text-emerald-400">✓ Automated Python Indexing</div>
-                <div className="text-zinc-500">✓ Hardened HTTP Headers (A)</div>
-                <div className="text-zinc-200 pt-2">
-                  Success! Systems deployed<span className="animate-pulse">_</span>
+          <FadeIn delay={0.22} className="lg:col-span-3 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px]">
+              <div className="rounded-xl bg-black/85 border border-zinc-900 overflow-hidden font-mono text-[11px] flex-1 flex flex-col">
+                {/* macOS Terminal Dots */}
+                <div className="px-3.5 py-2.5 border-b border-zinc-900 flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                </div>
+                <div className="p-4 space-y-2 text-zinc-400 leading-relaxed flex-1 flex flex-col justify-center">
+                  <div className="text-zinc-300"> pnpm ahmed@skills init</div>
+                  <div className="text-emerald-400">✓ Loaded technical-seo.exe</div>
+                  <div className="text-emerald-400">✓ Built Next.js & Sanity CMS</div>
+                  <div className="text-emerald-400">✓ Automated Python Indexing</div>
+                  <div className="text-zinc-500">✓ Hardened HTTP Headers (A)</div>
+                  <div className="text-zinc-200 pt-2">
+                    Success! Systems deployed<span className="animate-pulse">_</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-5">
-              <div className="text-lg font-bold text-white">I used code</div>
-              <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                Replacing repetitive SEO tasks with Python scripts, Next.js apps & cloud automation.
-              </p>
+              <div className="pt-5">
+                <div className="text-lg font-bold text-white">I used code</div>
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                  Replacing repetitive SEO tasks with Python scripts, Next.js apps & cloud automation.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
 
@@ -375,178 +381,182 @@ export default function FragmentsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch mt-5">
           
           {/* BOTTOM LEFT (4 cols): Minimalist Dot-Matrix Regional Map */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px]">
-            <div className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center">
-              {/* Subtle Dotted Regional Silhouette SVG */}
-              <svg viewBox="0 0 260 140" className="w-full h-full opacity-90">
-                <defs>
-                  <pattern id="mapDots" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-                    <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,0.16)" />
-                  </pattern>
-                </defs>
-                {/* Abstract MENA Landmass Mask filled with crisp dots */}
-                <path
-                  d="M25,35 Q65,25 95,40 T155,35 Q195,45 225,75 T195,115 Q145,120 105,100 T45,95 Q20,70 25,35 Z"
-                  fill="url(#mapDots)"
-                />
-
-                {/* City 1: Cairo */}
-                <g
-                  onMouseEnter={() => setHoveredCity('cairo')}
-                  className="cursor-pointer"
-                >
-                  <circle cx="88" cy="62" r="10" fill="transparent" />
-                  <circle
-                    cx="88"
-                    cy="62"
-                    r={hoveredCity === 'cairo' ? '4' : '2.5'}
-                    fill={hoveredCity === 'cairo' ? '#ff2e7e' : '#a1a1aa'}
-                    className="transition-all duration-300"
+          <FadeIn delay={0.1} className="lg:col-span-4 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px]">
+              <div className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center">
+                {/* Subtle Dotted Regional Silhouette SVG */}
+                <svg viewBox="0 0 260 140" className="w-full h-full opacity-90">
+                  <defs>
+                    <pattern id="mapDots" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,0.16)" />
+                    </pattern>
+                  </defs>
+                  {/* Abstract MENA Landmass Mask filled with crisp dots */}
+                  <path
+                    d="M25,35 Q65,25 95,40 T155,35 Q195,45 225,75 T195,115 Q145,120 105,100 T45,95 Q20,70 25,35 Z"
+                    fill="url(#mapDots)"
                   />
-                </g>
 
-                {/* City 2: GCC / Riyadh */}
-                <g
-                  onMouseEnter={() => setHoveredCity('gcc')}
-                  className="cursor-pointer"
-                >
-                  <circle cx="136" cy="76" r="10" fill="transparent" />
-                  <circle
-                    cx="136"
-                    cy="76"
-                    r={hoveredCity === 'gcc' ? '4' : '2.5'}
-                    fill={hoveredCity === 'gcc' ? '#ff2e7e' : '#a1a1aa'}
-                    className="transition-all duration-300"
-                  />
-                </g>
+                  {/* City 1: Cairo */}
+                  <g
+                    onMouseEnter={() => setHoveredCity('cairo')}
+                    className="cursor-pointer"
+                  >
+                    <circle cx="88" cy="62" r="10" fill="transparent" />
+                    <circle
+                      cx="88"
+                      cy="62"
+                      r={hoveredCity === 'cairo' ? '4' : '2.5'}
+                      fill={hoveredCity === 'cairo' ? '#ff2e7e' : '#a1a1aa'}
+                      className="transition-all duration-300"
+                    />
+                  </g>
 
-                {/* City 3: Dubai (Primary Hub with soft pulse) */}
-                <g
-                  onMouseEnter={() => setHoveredCity('dubai')}
-                  className="cursor-pointer"
-                >
-                  <circle cx="168" cy="72" r="12" fill="transparent" />
-                  <circle
-                    cx="168"
-                    cy="72"
-                    r="8"
-                    fill="rgba(255, 46, 126, 0.18)"
-                    className="animate-ping"
-                  />
-                  <circle
-                    cx="168"
-                    cy="72"
-                    r={hoveredCity === 'dubai' ? '4.5' : '3'}
-                    fill="#ff2e7e"
-                    className="transition-all duration-300"
-                  />
-                </g>
-              </svg>
+                  {/* City 2: GCC / Riyadh */}
+                  <g
+                    onMouseEnter={() => setHoveredCity('gcc')}
+                    className="cursor-pointer"
+                  >
+                    <circle cx="136" cy="76" r="10" fill="transparent" />
+                    <circle
+                      cx="136"
+                      cy="76"
+                      r={hoveredCity === 'gcc' ? '4' : '2.5'}
+                      fill={hoveredCity === 'gcc' ? '#ff2e7e' : '#a1a1aa'}
+                      className="transition-all duration-300"
+                    />
+                  </g>
 
-              {/* Quiet Single-Line Readout at Bottom */}
-              <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                <span>
-                  {hoveredCity === 'dubai' && 'Dubai, UAE • #1 SERP & +595% GSC'}
-                  {hoveredCity === 'cairo' && 'Cairo, Egypt • +108% Search Scale'}
-                  {hoveredCity === 'gcc' && 'GCC Edge • Sub-second Cloud Delivery'}
-                </span>
-                <span className="text-[#ff2e7e]">●</span>
+                  {/* City 3: Dubai (Primary Hub with soft pulse) */}
+                  <g
+                    onMouseEnter={() => setHoveredCity('dubai')}
+                    className="cursor-pointer"
+                  >
+                    <circle cx="168" cy="72" r="12" fill="transparent" />
+                    <circle
+                      cx="168"
+                      cy="72"
+                      r="8"
+                      fill="rgba(255, 46, 126, 0.18)"
+                      className="animate-ping"
+                    />
+                    <circle
+                      cx="168"
+                      cy="72"
+                      r={hoveredCity === 'dubai' ? '4.5' : '3'}
+                      fill="#ff2e7e"
+                      className="transition-all duration-300"
+                    />
+                  </g>
+                </svg>
+
+                {/* Quiet Single-Line Readout at Bottom */}
+                <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                  <span>
+                    {hoveredCity === 'dubai' && 'Dubai, UAE • #1 SERP & +595% GSC'}
+                    {hoveredCity === 'cairo' && 'Cairo, Egypt • +108% Search Scale'}
+                    {hoveredCity === 'gcc' && 'GCC Edge • Sub-second Cloud Delivery'}
+                  </span>
+                  <span className="text-[#ff2e7e]">●</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <div className="text-base font-bold text-white">Scaled across UAE & Egypt</div>
+                <p className="text-xs text-zinc-500 mt-1">
+                  Driving regional organic growth & bilingual search authority across MENA.
+                </p>
               </div>
             </div>
-
-            <div className="pt-4">
-              <div className="text-base font-bold text-white">Scaled across UAE & Egypt</div>
-              <p className="text-xs text-zinc-500 mt-1">
-                Driving regional organic growth & bilingual search authority across MENA.
-              </p>
-            </div>
-          </div>
+          </FadeIn>
 
           {/* BOTTOM RIGHT (8 cols WIDE): Quiet, Sleek Interactive Curve & Node Canvas */}
-          <div className="lg:col-span-8 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px]">
-            <div
-              style={dotGridStyle}
-              className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center"
-            >
-              {/* Clean Minimalist Bezier Architecture Curve */}
-              <svg viewBox="0 0 600 160" className="w-full h-full">
-                {/* Smooth Subtle Connecting Curve */}
-                <path
-                  d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.14)"
-                  strokeWidth="1.5"
-                />
-                {/* Animated Pink Glow Beam traveling along curve */}
-                <motion.path
-                  d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
-                  fill="none"
-                  stroke="#ff2e7e"
-                  strokeWidth="1.75"
-                  initial={{ pathLength: 0.25, pathOffset: 0 }}
-                  animate={{ pathOffset: [0, 0.75, 0] }}
-                  transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
-                />
-
-                {/* 3 Quiet Interactive Anchor Points */}
-                {[
-                  { id: 0, x: 85, y: 115, label: 'Technical SEO & Schema' },
-                  { id: 1, x: 300, y: 45, label: 'Next.js & Headless CMS' },
-                  { id: 2, x: 515, y: 40, label: 'AWS Cloud & Python APIs' },
-                ].map((pt) => {
-                  const isSelected = activeNode === pt.id;
-                  return (
-                    <g
-                      key={pt.id}
-                      onMouseEnter={() => setActiveNode(pt.id)}
-                      className="cursor-pointer"
-                    >
-                      <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isSelected ? '6' : '4'}
-                        fill="#09090b"
-                        stroke={isSelected ? '#ff2e7e' : '#71717a'}
-                        strokeWidth="2"
-                        className="transition-all duration-300"
-                      />
-                      <text
-                        x={pt.x}
-                        y={pt.y + 22}
-                        textAnchor="middle"
-                        fill={isSelected ? '#ffffff' : '#71717a'}
-                        className="text-[10px] font-mono transition-colors duration-300 select-none"
-                      >
-                        {pt.label}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {/* Subtle Floating Cursor Tag ("Ahmed") like Diego's quiet signature */}
-              <motion.div
-                animate={{ x: [0, 14, -8, 0], y: [0, -8, 5, 0] }}
-                transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
-                className="absolute bottom-3.5 right-6 flex items-start gap-0.5 pointer-events-none"
+          <FadeIn delay={0.18} className="lg:col-span-8 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px]">
+              <div
+                style={dotGridStyle}
+                className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center"
               >
-                <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 16 16">
-                  <path d="M2 2l11 4.5-4.8 1.7L6.5 13 2 2z" />
-                </svg>
-                <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-semibold">
-                  Ahmed
-                </span>
-              </motion.div>
-            </div>
+                {/* Clean Minimalist Bezier Architecture Curve */}
+                <svg viewBox="0 0 600 160" className="w-full h-full">
+                  {/* Smooth Subtle Connecting Curve */}
+                  <path
+                    d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.14)"
+                    strokeWidth="1.5"
+                  />
+                  {/* Animated Pink Glow Beam traveling along curve */}
+                  <motion.path
+                    d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
+                    fill="none"
+                    stroke="#ff2e7e"
+                    strokeWidth="1.75"
+                    initial={{ pathLength: 0.25, pathOffset: 0 }}
+                    animate={{ pathOffset: [0, 0.75, 0] }}
+                    transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+                  />
 
-            <div className="pt-4">
-              <div className="text-base font-bold text-white">Hands-on systems builder</div>
-              <p className="text-xs text-zinc-500 mt-1">
-                I build by example—connecting search architecture, modern web apps, and cloud automation directly.
-              </p>
+                  {/* 3 Quiet Interactive Anchor Points */}
+                  {[
+                    { id: 0, x: 85, y: 115, label: 'Technical SEO & Schema' },
+                    { id: 1, x: 300, y: 45, label: 'Next.js & Headless CMS' },
+                    { id: 2, x: 515, y: 40, label: 'AWS Cloud & Python APIs' },
+                  ].map((pt) => {
+                    const isSelected = activeNode === pt.id;
+                    return (
+                      <g
+                        key={pt.id}
+                        onMouseEnter={() => setActiveNode(pt.id)}
+                        className="cursor-pointer"
+                      >
+                        <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={isSelected ? '6' : '4'}
+                          fill="#09090b"
+                          stroke={isSelected ? '#ff2e7e' : '#71717a'}
+                          strokeWidth="2"
+                          className="transition-all duration-300"
+                        />
+                        <text
+                          x={pt.x}
+                          y={pt.y + 22}
+                          textAnchor="middle"
+                          fill={isSelected ? '#ffffff' : '#71717a'}
+                          className="text-[10px] font-mono transition-colors duration-300 select-none"
+                        >
+                          {pt.label}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {/* Subtle Floating Cursor Tag ("Ahmed") like Diego's quiet signature */}
+                <motion.div
+                  animate={{ x: [0, 14, -8, 0], y: [0, -8, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
+                  className="absolute bottom-3.5 right-6 flex items-start gap-0.5 pointer-events-none"
+                >
+                  <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 16 16">
+                    <path d="M2 2l11 4.5-4.8 1.7L6.5 13 2 2z" />
+                  </svg>
+                  <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-semibold">
+                    Ahmed
+                  </span>
+                </motion.div>
+              </div>
+
+              <div className="pt-4">
+                <div className="text-base font-bold text-white">Hands-on systems builder</div>
+                <p className="text-xs text-zinc-500 mt-1">
+                  I build by example—connecting search architecture, modern web apps, and cloud automation directly.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
 

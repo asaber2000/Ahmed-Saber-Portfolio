@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import FadeIn from '../FadeIn';
 
 export default function ArabicFragmentsSection() {
   // 1. حالة لوحة الرسم وتوافقها مع الشاشات عالية الدقة
@@ -217,11 +218,13 @@ export default function ArabicFragmentsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         
         {/* عنوان القسم */}
-        <div className="mb-12 text-right">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            لمحات من أسلوب عملي<span className="text-[#ff2e7e]">.</span>
-          </h2>
-        </div>
+        <FadeIn>
+          <div className="mb-12 text-right">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
+              لمحات من أسلوب عملي<span className="text-[#ff2e7e]">.</span>
+            </h2>
+          </div>
+        </FadeIn>
 
         {/* ============================================================ */}
         {/* الصف الأول: الشبكة غير المتماثلة (4 أعمدة + 5 أعمدة + 3 أعمدة) */}
@@ -229,40 +232,42 @@ export default function ArabicFragmentsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           
           {/* العمود الأيمن (4 أعمدة): الخط الزمني للإنجازات + عنوان الخبرة */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px] text-right">
-            <div className="relative h-[275px] rounded-xl border border-zinc-900/90 bg-black/50 px-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]">
-              {/* خط زمني عمودي على اليمين */}
-              <div className="absolute top-0 bottom-0 right-7 w-px bg-zinc-800/80" />
+          <FadeIn delay={0.06} className="lg:col-span-4 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px] text-right">
+              <div className="relative h-[275px] rounded-xl border border-zinc-900/90 bg-black/50 px-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]">
+                {/* خط زمني عمودي على اليمين */}
+                <div className="absolute top-0 bottom-0 right-7 w-px bg-zinc-800/80" />
 
-              <motion.div
-                animate={{ y: ['0%', '-50%'] }}
-                transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
-                className="space-y-3.5 py-2"
-              >
-                {[...achievements, ...achievements].map((item, idx) => (
-                  <div key={idx} className="relative flex items-center gap-4 pr-1">
-                    <span className="w-4 h-4 rounded-full bg-[#09090b] border border-zinc-700 shrink-0 z-10" />
-                    <div className="flex-1 p-3.5 rounded-lg bg-[#0d0d10] border border-zinc-800/70">
-                      <div className="text-sm font-semibold text-zinc-100">{item.title}</div>
-                      <div className="text-xs text-zinc-500 mt-0.5">{item.desc}</div>
+                <motion.div
+                  animate={{ y: ['0%', '-50%'] }}
+                  transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+                  className="space-y-3.5 py-2"
+                >
+                  {[...achievements, ...achievements].map((item, idx) => (
+                    <div key={idx} className="relative flex items-center gap-4 pr-1">
+                      <span className="w-4 h-4 rounded-full bg-[#09090b] border border-zinc-700 shrink-0 z-10" />
+                      <div className="flex-1 p-3.5 rounded-lg bg-[#0d0d10] border border-zinc-800/70">
+                        <div className="text-sm font-semibold text-zinc-100">{item.title}</div>
+                        <div className="text-xs text-zinc-500 mt-0.5">{item.desc}</div>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
+                  ))}
+                </motion.div>
+              </div>
 
-            <div className="pt-6">
-              <h3 className="text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
-                +3 سنوات في قيادة السيو التقني داخل الإمارات
-              </h3>
-              <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
-                مضاعفة الزيارات العضوية المستهدفة، وتحسين مؤشرات الأداء والسرعة، والظهور في محركات الذكاء الاصطناعي.
-              </p>
+              <div className="pt-6">
+                <h3 className="text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
+                  +3 سنوات في قيادة السيو التقني داخل الإمارات
+                </h3>
+                <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
+                  مضاعفة الزيارات العضوية المستهدفة، وتحسين مؤشرات الأداء والسرعة، والظهور في محركات الذكاء الاصطناعي.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* العمود الأوسط (5 أعمدة): لوحة الرسم + الصف السفلي (المنهجية + الصوت) */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
+          <FadeIn delay={0.14} className="lg:col-span-5 flex flex-col gap-5">
             
             {/* البطاقة العلوية: لوحة الرسم التفاعلية */}
             <div className="p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between flex-1 min-h-[265px] text-right">
@@ -355,36 +360,38 @@ export default function ArabicFragmentsSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* العمود الأيسر (3 أعمدة): نافذة الطرفية البرمجية (Terminal) */}
-          <div className="lg:col-span-3 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px] text-right">
-            <div dir="ltr" className="rounded-xl bg-black/85 border border-zinc-900 overflow-hidden font-mono text-[11px] flex-1 flex flex-col text-left">
-              {/* أزرار نافذة macOS */}
-              <div className="px-3.5 py-2.5 border-b border-zinc-900 flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              </div>
-              <div className="p-4 space-y-2 text-zinc-400 leading-relaxed flex-1 flex flex-col justify-center">
-                <div className="text-zinc-300"> pnpm ahmed@skills init</div>
-                <div className="text-emerald-400">✓ Loaded technical-seo.exe</div>
-                <div className="text-emerald-400">✓ Built Next.js & Sanity CMS</div>
-                <div className="text-emerald-400">✓ Automated Python Indexing</div>
-                <div className="text-zinc-500">✓ Hardened HTTP Headers (A)</div>
-                <div className="text-zinc-200 pt-2">
-                  Success! Systems deployed<span className="animate-pulse">_</span>
+          <FadeIn delay={0.22} className="lg:col-span-3 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[450px] text-right">
+              <div dir="ltr" className="rounded-xl bg-black/85 border border-zinc-900 overflow-hidden font-mono text-[11px] flex-1 flex flex-col text-left">
+                {/* أزرار نافذة macOS */}
+                <div className="px-3.5 py-2.5 border-b border-zinc-900 flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                </div>
+                <div className="p-4 space-y-2 text-zinc-400 leading-relaxed flex-1 flex flex-col justify-center">
+                  <div className="text-zinc-300"> pnpm ahmed@skills init</div>
+                  <div className="text-emerald-400">✓ Loaded technical-seo.exe</div>
+                  <div className="text-emerald-400">✓ Built Next.js & Sanity CMS</div>
+                  <div className="text-emerald-400">✓ Automated Python Indexing</div>
+                  <div className="text-zinc-500">✓ Hardened HTTP Headers (A)</div>
+                  <div className="text-zinc-200 pt-2">
+                    Success! Systems deployed<span className="animate-pulse">_</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-5">
-              <div className="text-lg font-bold text-white">استخدمتُ البرمجة</div>
-              <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                استبدلتُ مهام السيو المتكررة بأدوات Python وتطبيقات Next.js وأتمتة السحابة.
-              </p>
+              <div className="pt-5">
+                <div className="text-lg font-bold text-white">استخدمتُ البرمجة</div>
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                  استبدلتُ مهام السيو المتكررة بأدوات Python وتطبيقات Next.js وأتمتة السحابة.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
 
@@ -394,163 +401,167 @@ export default function ArabicFragmentsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch mt-5">
           
           {/* أسفل اليمين (4 أعمدة): خريطة النبض الإقليمي النقطية */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px] text-right">
-            <div className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center">
-              <svg viewBox="0 0 260 140" className="w-full h-full opacity-90">
-                <defs>
-                  <pattern id="mapDotsAr" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-                    <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,0.16)" />
-                  </pattern>
-                </defs>
-                <path
-                  d="M25,35 Q65,25 95,40 T155,35 Q195,45 225,75 T195,115 Q145,120 105,100 T45,95 Q20,70 25,35 Z"
-                  fill="url(#mapDotsAr)"
-                />
-
-                {/* القاهرة */}
-                <g onMouseEnter={() => setHoveredCity('cairo')} className="cursor-pointer">
-                  <circle cx="88" cy="62" r="10" fill="transparent" />
-                  <circle
-                    cx="88"
-                    cy="62"
-                    r={hoveredCity === 'cairo' ? '4' : '2.5'}
-                    fill={hoveredCity === 'cairo' ? '#ff2e7e' : '#a1a1aa'}
-                    className="transition-all duration-300"
+          <FadeIn delay={0.1} className="lg:col-span-4 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px] text-right">
+              <div className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center">
+                <svg viewBox="0 0 260 140" className="w-full h-full opacity-90">
+                  <defs>
+                    <pattern id="mapDotsAr" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,0.16)" />
+                    </pattern>
+                  </defs>
+                  <path
+                    d="M25,35 Q65,25 95,40 T155,35 Q195,45 225,75 T195,115 Q145,120 105,100 T45,95 Q20,70 25,35 Z"
+                    fill="url(#mapDotsAr)"
                   />
-                </g>
 
-                {/* الخليج */}
-                <g onMouseEnter={() => setHoveredCity('gcc')} className="cursor-pointer">
-                  <circle cx="136" cy="76" r="10" fill="transparent" />
-                  <circle
-                    cx="136"
-                    cy="76"
-                    r={hoveredCity === 'gcc' ? '4' : '2.5'}
-                    fill={hoveredCity === 'gcc' ? '#ff2e7e' : '#a1a1aa'}
-                    className="transition-all duration-300"
-                  />
-                </g>
+                  {/* القاهرة */}
+                  <g onMouseEnter={() => setHoveredCity('cairo')} className="cursor-pointer">
+                    <circle cx="88" cy="62" r="10" fill="transparent" />
+                    <circle
+                      cx="88"
+                      cy="62"
+                      r={hoveredCity === 'cairo' ? '4' : '2.5'}
+                      fill={hoveredCity === 'cairo' ? '#ff2e7e' : '#a1a1aa'}
+                      className="transition-all duration-300"
+                    />
+                  </g>
 
-                {/* دبي */}
-                <g onMouseEnter={() => setHoveredCity('dubai')} className="cursor-pointer">
-                  <circle cx="168" cy="72" r="12" fill="transparent" />
-                  <circle
-                    cx="168"
-                    cy="72"
-                    r="8"
-                    fill="rgba(255, 46, 126, 0.18)"
-                    className="animate-ping"
-                  />
-                  <circle
-                    cx="168"
-                    cy="72"
-                    r={hoveredCity === 'dubai' ? '4.5' : '3'}
-                    fill="#ff2e7e"
-                    className="transition-all duration-300"
-                  />
-                </g>
-              </svg>
+                  {/* الخليج */}
+                  <g onMouseEnter={() => setHoveredCity('gcc')} className="cursor-pointer">
+                    <circle cx="136" cy="76" r="10" fill="transparent" />
+                    <circle
+                      cx="136"
+                      cy="76"
+                      r={hoveredCity === 'gcc' ? '4' : '2.5'}
+                      fill={hoveredCity === 'gcc' ? '#ff2e7e' : '#a1a1aa'}
+                      className="transition-all duration-300"
+                    />
+                  </g>
 
-              <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-zinc-400">
-                <span>
-                  {hoveredCity === 'dubai' && 'دبي، الإمارات • المركز الأول ونمو +595%'}
-                  {hoveredCity === 'cairo' && 'القاهرة، مصر • مضاعفة الظهور +108%'}
-                  {hoveredCity === 'gcc' && 'بنية سحابية إقليمية • استجابة أسرع من ثانية'}
-                </span>
-                <span className="text-[#ff2e7e]">●</span>
+                  {/* دبي */}
+                  <g onMouseEnter={() => setHoveredCity('dubai')} className="cursor-pointer">
+                    <circle cx="168" cy="72" r="12" fill="transparent" />
+                    <circle
+                      cx="168"
+                      cy="72"
+                      r="8"
+                      fill="rgba(255, 46, 126, 0.18)"
+                      className="animate-ping"
+                    />
+                    <circle
+                      cx="168"
+                      cy="72"
+                      r={hoveredCity === 'dubai' ? '4.5' : '3'}
+                      fill="#ff2e7e"
+                      className="transition-all duration-300"
+                    />
+                  </g>
+                </svg>
+
+                <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-zinc-400">
+                  <span>
+                    {hoveredCity === 'dubai' && 'دبي، الإمارات • المركز الأول ونمو +595%'}
+                    {hoveredCity === 'cairo' && 'القاهرة، مصر • مضاعفة الظهور +108%'}
+                    {hoveredCity === 'gcc' && 'بنية سحابية إقليمية • استجابة أسرع من ثانية'}
+                  </span>
+                  <span className="text-[#ff2e7e]">●</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <div className="text-base font-bold text-white">توسع إقليمي في الإمارات ومصر</div>
+                <p className="text-xs text-zinc-500 mt-1">
+                  قيادة النمو العضوي وبناء حضور بحثي ثنائي اللغة (عربي وإنجليزي) في أسواق المنطقة.
+                </p>
               </div>
             </div>
-
-            <div className="pt-4">
-              <div className="text-base font-bold text-white">توسع إقليمي في الإمارات ومصر</div>
-              <p className="text-xs text-zinc-500 mt-1">
-                قيادة النمو العضوي وبناء حضور بحثي ثنائي اللغة (عربي وإنجليزي) في أسواق المنطقة.
-              </p>
-            </div>
-          </div>
+          </FadeIn>
 
           {/* أسفل اليسار (8 أعمدة عريضة): منحنى ربط التخصصات التفاعلي */}
-          <div className="lg:col-span-8 p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px] text-right">
-            <div
-              dir="ltr"
-              style={dotGridStyle}
-              className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center"
-            >
-              <svg viewBox="0 0 600 160" className="w-full h-full">
-                <path
-                  d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.14)"
-                  strokeWidth="1.5"
-                />
-                <motion.path
-                  d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
-                  fill="none"
-                  stroke="#ff2e7e"
-                  strokeWidth="1.75"
-                  initial={{ pathLength: 0.25, pathOffset: 0 }}
-                  animate={{ pathOffset: [0, 0.75, 0] }}
-                  transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
-                />
-
-                {[
-                  { id: 0, x: 85, y: 115, label: 'Technical SEO & Schema' },
-                  { id: 1, x: 300, y: 45, label: 'Next.js & Headless CMS' },
-                  { id: 2, x: 515, y: 40, label: 'AWS Cloud & Python APIs' },
-                ].map((pt) => {
-                  const isSelected = activeNode === pt.id;
-                  return (
-                    <g
-                      key={pt.id}
-                      onMouseEnter={() => setActiveNode(pt.id)}
-                      className="cursor-pointer"
-                    >
-                      <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isSelected ? '6' : '4'}
-                        fill="#09090b"
-                        stroke={isSelected ? '#ff2e7e' : '#71717a'}
-                        strokeWidth="2"
-                        className="transition-all duration-300"
-                      />
-                      <text
-                        x={pt.x}
-                        y={pt.y + 22}
-                        textAnchor="middle"
-                        fill={isSelected ? '#ffffff' : '#71717a'}
-                        className="text-[10px] font-mono transition-colors duration-300 select-none"
-                      >
-                        {pt.label}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {/* مؤشر الاسم العائم */}
-              <motion.div
-                animate={{ x: [0, 14, -8, 0], y: [0, -8, 5, 0] }}
-                transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
-                className="absolute bottom-3.5 right-6 flex items-start gap-0.5 pointer-events-none"
+          <FadeIn delay={0.18} className="lg:col-span-8 flex">
+            <div className="w-full p-6 rounded-2xl bg-[#09090b] border border-zinc-900 flex flex-col justify-between min-h-[290px] text-right">
+              <div
+                dir="ltr"
+                style={dotGridStyle}
+                className="relative w-full h-[175px] rounded-xl bg-black/80 border border-zinc-900 overflow-hidden flex items-center justify-center"
               >
-                <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 16 16">
-                  <path d="M2 2l11 4.5-4.8 1.7L6.5 13 2 2z" />
-                </svg>
-                <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-semibold">
-                  أحمد
-                </span>
-              </motion.div>
-            </div>
+                <svg viewBox="0 0 600 160" className="w-full h-full">
+                  <path
+                    d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.14)"
+                    strokeWidth="1.5"
+                  />
+                  <motion.path
+                    d="M 85 115 C 180 115, 200 45, 300 45 C 400 45, 420 95, 515 40"
+                    fill="none"
+                    stroke="#ff2e7e"
+                    strokeWidth="1.75"
+                    initial={{ pathLength: 0.25, pathOffset: 0 }}
+                    animate={{ pathOffset: [0, 0.75, 0] }}
+                    transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+                  />
 
-            <div className="pt-4">
-              <div className="text-base font-bold text-white">تنفيذ تقني متكامل بيدي</div>
-              <p className="text-xs text-zinc-500 mt-1">
-                أبني المنظومة كاملة بنفسي — بدءاً من هيكلة البيانات والسيو، مروراً بتطوير المواقع، وحتى الأتمتة السحابية.
-              </p>
+                  {[
+                    { id: 0, x: 85, y: 115, label: 'Technical SEO & Schema' },
+                    { id: 1, x: 300, y: 45, label: 'Next.js & Headless CMS' },
+                    { id: 2, x: 515, y: 40, label: 'AWS Cloud & Python APIs' },
+                  ].map((pt) => {
+                    const isSelected = activeNode === pt.id;
+                    return (
+                      <g
+                        key={pt.id}
+                        onMouseEnter={() => setActiveNode(pt.id)}
+                        className="cursor-pointer"
+                      >
+                        <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={isSelected ? '6' : '4'}
+                          fill="#09090b"
+                          stroke={isSelected ? '#ff2e7e' : '#71717a'}
+                          strokeWidth="2"
+                          className="transition-all duration-300"
+                        />
+                        <text
+                          x={pt.x}
+                          y={pt.y + 22}
+                          textAnchor="middle"
+                          fill={isSelected ? '#ffffff' : '#71717a'}
+                          className="text-[10px] font-mono transition-colors duration-300 select-none"
+                        >
+                          {pt.label}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {/* مؤشر الاسم العائم */}
+                <motion.div
+                  animate={{ x: [0, 14, -8, 0], y: [0, -8, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
+                  className="absolute bottom-3.5 right-6 flex items-start gap-0.5 pointer-events-none"
+                >
+                  <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current" viewBox="0 0 16 16">
+                    <path d="M2 2l11 4.5-4.8 1.7L6.5 13 2 2z" />
+                  </svg>
+                  <span className="px-2 py-0.5 rounded bg-[#ff2e7e] text-white text-[10px] font-semibold">
+                    أحمد
+                  </span>
+                </motion.div>
+              </div>
+
+              <div className="pt-4">
+                <div className="text-base font-bold text-white">تنفيذ تقني متكامل بيدي</div>
+                <p className="text-xs text-zinc-500 mt-1">
+                  أبني المنظومة كاملة بنفسي — بدءاً من هيكلة البيانات والسيو، مروراً بتطوير المواقع، وحتى الأتمتة السحابية.
+                </p>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
 

@@ -54,7 +54,11 @@ function CinemaProofCardAr({
       : 'border-zinc-800 hover:border-emerald-500/40';
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className={`p-5 sm:p-8 rounded-3xl bg-[#0a0a0c] border ${borderHighlight} shadow-2xl transition-colors space-y-5 text-right`}
     >
       {/* شريط المعلومات العلوي */}
@@ -108,8 +112,8 @@ function CinemaProofCardAr({
           <span className="text-emerald-400 font-bold">{footerCenter}</span>
           <span className="text-[#ff2e7e] font-bold">{footerRight}</span>
         </div>
-      )}
-    </div>
+      )}  
+    </motion.div>
   );
 }
 
@@ -117,6 +121,7 @@ export default function ArabicSeoCaseStudies() {
   const [activeTab, setActiveTab] = useState<'nokhada' | 'lloyds'>('nokhada');
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   const openLightbox = (src: string) => {
     setZoomLevel(1);
@@ -147,7 +152,12 @@ export default function ArabicSeoCaseStudies() {
         </Link>
 
         {/* العنوان الرئيسي */}
-        <div className="mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: luxuryEase }}
+          className="mb-10"
+        >
           <div className="text-xs font-semibold text-[#ff2e7e] mb-2">
             نتائج موثقة بالأرقام • معاينة بالحجم الكامل
           </div>
@@ -157,10 +167,15 @@ export default function ArabicSeoCaseStudies() {
           <p className="text-sm md:text-base text-zinc-400 mt-3 max-w-3xl leading-relaxed">
             تدقيق تقني شامل، تسريع الأداء، تصدر النتائج التجارية في الصفحات الأولى، وبناء حضور موثق في إجابات Google AI Overviews عبر أسواق الإمارات والسعودية ومصر.
           </p>
-        </div>
+        </motion.div>
 
         {/* أزرار التبديل بين دراسات الحالة */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0c0c0e] border border-zinc-900 mb-14 max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: luxuryEase }}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0c0c0e] border border-zinc-900 mb-14 max-w-2xl"
+        >
           <button
             onClick={() => setActiveTab('nokhada')}
             className={`py-3.5 px-5 rounded-xl text-xs font-semibold transition-all ${
@@ -182,13 +197,18 @@ export default function ArabicSeoCaseStudies() {
           >
             02. لويدز بريتش للفحوصات الهندسية (مصر)
           </button>
-        </div>
+        </motion.div>
 
         {/* ========================================================= */}
         {/* التبويب الأول: بيت النوخذة للخيام والمظلات                 */}
         {/* ========================================================= */}
         {activeTab === 'nokhada' && (
-          <div className="space-y-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: luxuryEase }}
+            className="space-y-24"
+          >
             {/* بطاقة نظرة عامة + المؤشرات الرئيسية */}
             <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#0e0e12] to-[#08080a] border border-zinc-800 space-y-8">
               <div>
@@ -597,7 +617,7 @@ export default function ArabicSeoCaseStudies() {
                 />
               </div>
             </section>
-          </div>
+          </motion.div>
         )}
 
         {/* ========================================================= */}
@@ -607,7 +627,7 @@ export default function ArabicSeoCaseStudies() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, ease: luxuryEase }}
             className="space-y-16"
           >
             {/* 1. القسم التمهيدي واستعراض الإثباتات */}

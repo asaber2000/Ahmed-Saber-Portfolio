@@ -1,9 +1,34 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export default function ArabicHeroSection() {
   const [time, setTime] = useState<string>('');
+
+  // قيم حركة البارالاكس الناعمة مع الماوس
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 55, damping: 22 });
+  const smoothY = useSpring(mouseY, { stiffness: 55, damping: 22 });
+
+  const imageX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const imageY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
+  const orbitX = useTransform(smoothX, [-0.5, 0.5], [16, -16]);
+  const orbitY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(xPct);
+    mouseY.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   // توقيت دبي المباشر
   useEffect(() => {
@@ -23,29 +48,32 @@ export default function ArabicHeroSection() {
     return () => clearInterval(interval);
   }, []);
 
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
   return (
     <section
       id="home"
       dir="rtl"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative w-full min-h-[94vh] bg-black text-white flex flex-col justify-between px-6 md:px-16 pt-8 pb-12 overflow-hidden selection:bg-[#ff2e7e] selection:text-white"
     >
-      {/* حركة الشارة العائمة */}
-      <style jsx global>{`
-        @keyframes subtleFloat {
-          0%, 100% {
-            transform: translate(0px, 0px);
-          }
-          50% {
-            transform: translate(-6px, -8px);
-          }
-        }
-        .animate-subtle-float {
-          animation: subtleFloat 3.8s ease-in-out infinite;
-        }
-      `}</style>
+      {/* إضاءة نجمية خافتة في الخلفية */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-35"
+        style={{
+          backgroundImage:
+            'radial-gradient(1px 1px at 18% 24%, rgba(255,255,255,0.45) 0, transparent 100%), radial-gradient(1px 1px at 78% 18%, rgba(255,255,255,0.35) 0, transparent 100%), radial-gradient(1px 1px at 84% 62%, rgba(255,255,255,0.3) 0, transparent 100%), radial-gradient(1px 1px at 26% 74%, rgba(255,255,255,0.25) 0, transparent 100%), radial-gradient(1.5px 1.5px at 62% 32%, rgba(255,255,255,0.25) 0, transparent 100%)',
+        }}
+      />
 
       {/* الشريط العلوي: الموقع والتوقيت المحلي */}
-      <div className="w-full flex justify-between items-center z-20 text-xs md:text-sm text-zinc-400">
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.75, ease: luxuryEase }}
+        className="w-full flex justify-between items-center z-20 text-xs md:text-sm text-zinc-400"
+      >
         <div dir="ltr" className="font-mono tracking-tight">
           <span className="text-zinc-600">portfolio /</span> ahmedsaber.dev
         </div>
@@ -54,59 +82,138 @@ export default function ArabicHeroSection() {
           <span className="text-zinc-600">•</span>
           <span className="text-zinc-200 font-mono">{time || '11:21 ص'}</span>
         </div>
-      </div>
+      </motion.div>
 
-      {/* المنتصف: الصورة الشخصية + الشارة العائمة + العنوان الرئيسي */}
-      <div className="relative my-auto flex flex-col items-center justify-center text-center select-none pt-24 pb-8">
+      {/* المنتصف: الصورة الشخصية + قوس الشارة العائمة + العنوان الرئيسي */}
+      <div className="relative my-auto w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center select-none pt-16 pb-8">
         
-        {/* حاوية الصورة والشارة */}
-        <div className="relative w-64 md:w-80 h-72 md:h-96 -mb-28 md:-mb-36 z-0">
-          
-          {/* الصورة الشخصية */}
-          <div className="w-full h-full filter grayscale contrast-125 opacity-90">
+        {/* شارة الاسم العائمة في قوس ناعم حول الجانب الأيسر للصورة (متوافق مع RTL) */}
+        <motion.div
+          style={{ x: orbitX, y: orbitY }}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.55, ease: luxuryEase }}
+          className="hidden sm:block absolute top-0 left-[26%] md:left-[30%] pointer-events-none z-30"
+        >
+          {/* مسار القوس المنحني من أعلى الرأس لليسار ثم الأسفل والعودة */}
+          <motion.div
+            animate={{
+              x: [25, -45, -78, -52, -78, -45, 25],
+              y: [-10, 28, 95, 165, 95, 28, -10],
+            }}
+            transition={{
+              repeat: Infinity,
+              duration: 11,
+              ease: 'easeInOut',
+            }}
+            className="flex items-start gap-1"
+          >
+            <svg
+              className="w-3.5 h-3.5 text-[#ff2e7e] -mt-2 fill-current -scale-x-100 drop-shadow"
+              viewBox="0 0 24 24"
+            >
+              <path d="M13.6 21.8L8.2 16.4l-4.2 4.2V2.8l17.8 8.6-6.6 2.4 4.8 5.6-6.4 2.4z" />
+            </svg>
+            <span className="px-3 py-0.5 rounded bg-[#ff2e7e] text-white text-xs font-medium shadow-lg shadow-[#ff2e7e]/30">
+              أحمد صابر
+            </span>
+          </motion.div>
+        </motion.div>
+
+        {/* شارة الموبايل العائمة */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.65, ease: luxuryEase }}
+          className="sm:hidden absolute top-4 left-6 z-30"
+        >
+          <motion.div
+            animate={{ x: [0, -8, 0], y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
+            className="flex items-start gap-1"
+          >
+            <svg className="w-3 h-3 text-[#ff2e7e] -mt-1.5 fill-current -scale-x-100" viewBox="0 0 24 24">
+              <path d="M13.6 21.8L8.2 16.4l-4.2 4.2V2.8l17.8 8.6-6.6 2.4 4.8 5.6-6.4 2.4z" />
+            </svg>
+            <span className="px-2.5 py-0.5 rounded bg-[#ff2e7e] text-white text-[11px] font-medium">
+              أحمد صابر
+            </span>
+          </motion.div>
+        </motion.div>
+
+        {/* حاوية الصورة الشخصية مع الذوبان الدائري في العتمة */}
+        <div className="relative w-72 sm:w-80 md:w-96 h-80 sm:h-96 md:h-[420px] -mb-32 sm:-mb-36 md:-mb-44 z-0 flex items-center justify-center">
+          <div className="absolute inset-4 rounded-full bg-zinc-900/25 blur-3xl pointer-events-none" />
+
+          <motion.div
+            style={{ x: imageX, y: imageY }}
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 0.95, scale: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.05, ease: luxuryEase }}
+            className="w-full h-full filter grayscale contrast-[1.28] brightness-[0.95]"
+          >
             <img
-              src="ahmed/Ahmed-Saber-Engineer.png"
-              alt="أحمد صابر - مطور ويب وخبير سيو وحوسبة سحابية"
+              src="/ahmed/Ahmed-Saber-Engineer.png"
+              alt="أحمد صابر - مهندس السيو التقني وتطوير الويب والحوسبة السحابية"
               className="w-full h-full object-cover object-top pointer-events-none"
               style={{
-                maskImage: 'linear-gradient(to bottom, black 70%, transparent 98%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 98%)',
+                maskImage:
+                  'radial-gradient(ellipse 56% 58% at 50% 42%, black 42%, rgba(0,0,0,0.65) 64%, transparent 86%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 56% 58% at 50% 42%, black 42%, rgba(0,0,0,0.65) 64%, transparent 86%)',
               }}
             />
-          </div>
-
-          {/* شارة الاسم العائمة */}
-          <div className="absolute top-8 left-2 md:top-10 md:-left-4 z-30 animate-subtle-float">
-            <div className="relative flex items-center gap-1.5 px-3 py-1 rounded bg-[#ff2e7e] text-white text-xs font-medium shadow-lg shadow-[#ff2e7e]/20">
-              <svg className="w-3 h-3 fill-current -scale-x-100" viewBox="0 0 24 24">
-                <path d="M13.6 21.8L8.2 16.4l-4.2 4.2V2.8l17.8 8.6-6.6 2.4 4.8 5.6-6.4 2.4z" />
-              </svg>
-              أحمد صابر
-            </div>
-          </div>
-
+          </motion.div>
         </div>
 
-        {/* العنوان الرئيسي الضخم */}
-        <h1 className="relative z-10 flex flex-col items-center mt-2">
-          <span className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 drop-shadow-2xl">
-            أهلاً بك،
-          </span>
-          <span className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-tight text-white mt-1 md:mt-2 drop-shadow-2xl">
-            أنا أحمد صابر<span className="text-[#ff2e7e]">.</span>
-          </span>
-        </h1>
+        {/* ظهور العنوان الرئيسي المتدرج */}
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="overflow-hidden pb-2">
+            <motion.h1
+              initial={{ opacity: 0, y: 45 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.2, ease: luxuryEase }}
+              className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 drop-shadow-2xl"
+            >
+              أهلاً بك،
+            </motion.h1>
+          </div>
+
+          <div className="overflow-hidden pb-3 mt-1 md:mt-2">
+            <motion.h1
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.38, ease: luxuryEase }}
+              className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-tight text-white drop-shadow-2xl"
+            >
+              أنا أحمد صابر
+              <motion.span
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.72, ease: 'backOut' }}
+                className="inline-block text-[#ff2e7e]"
+              >
+                .
+              </motion.span>
+            </motion.h1>
+          </div>
+        </div>
 
       </div>
 
       {/* الشريط السفلي: الخبرة والتخصص */}
-      <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 z-20 pt-8 border-t border-zinc-900/80 text-xs md:text-sm text-zinc-400">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.82, ease: luxuryEase }}
+        className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 z-20 pt-8 border-t border-zinc-900/80 text-xs md:text-sm text-zinc-400"
+      >
         <div>
           أبني الأنظمة الرقمية وأضاعف الظهور في محركات البحث منذ{' '}
           <span className="text-zinc-200 font-mono">2023</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <span>خبير السيو التقني (SEO) ومطور تطبيقات الويب والسحابة</span>
+          <span>مهندس السيو التقني (SEO) وتطوير الويب والسحابة</span>
           <span className="text-zinc-700">•</span>
           <a
             href="https://www.linkedin.com/in/ahmedsaber-seo/"
@@ -124,7 +231,7 @@ export default function ArabicHeroSection() {
             استعرض النتائج والمشاريع ↓
           </a>
         </div>
-      </div>
+      </motion.div>
 
     </section>
   );

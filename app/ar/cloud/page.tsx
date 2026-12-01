@@ -1631,6 +1631,7 @@ def lambda_handler(event, context):
 export default function ArabicCloudEngineeringPage() {
   const [selectedProject, setSelectedProject] = useState<CloudProject | null>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   return (
     <div
@@ -1651,7 +1652,12 @@ export default function ArabicCloudEngineeringPage() {
         </Link>
 
         {/* 1. القسم التمهيدي (HERO) */}
-        <section className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden">
+        <motion.section
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: luxuryEase }}
+          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+        >
           <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
@@ -1690,11 +1696,17 @@ export default function ArabicCloudEngineeringPage() {
               )}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 2. عرض المشاريع السحابية */}
         <section className="space-y-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.65, ease: luxuryEase }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850"
+          >
             <div>
               <div className="text-xs uppercase tracking-wider text-[#ff2e7e] font-semibold mb-1">
                 التطبيقات الهندسية العملية
@@ -1706,16 +1718,16 @@ export default function ArabicCloudEngineeringPage() {
             <p className="text-xs text-zinc-500">
               اضغط على أي مشروع لاستعراض التوثيق التقني الكامل ومراحل التنفيذ ↖
             </p>
-          </div>
+          </motion.div>
 
           <div className="space-y-16">
             {cloudProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.65, delay: idx * 0.08, ease: luxuryEase }}
                 className="p-8 md:p-12 rounded-3xl bg-[#0a0a0c] border border-zinc-850 shadow-2xl space-y-8 group hover:border-zinc-700 transition-colors"
               >
                 {/* رأس البطاقة */}
@@ -1808,10 +1820,10 @@ export default function ArabicCloudEngineeringPage() {
           >
             <motion.div
               dir="rtl"
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.97, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, scale: 0.97, y: 18 }}
+              transition={{ duration: 0.45, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#ff2e7e] text-right"
             >

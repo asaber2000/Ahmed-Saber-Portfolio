@@ -147,6 +147,7 @@ const webProjects: ProjectShowcase[] = [
 export default function WebEngineeringPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);  
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   return (
     <div 
@@ -166,7 +167,12 @@ export default function WebEngineeringPage() {
         </Link>
 
         {/* 1. HERO SECTION: REAL-WORLD WEB DEVELOPMENT */}
-        <section className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden">
+        <motion.section
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: luxuryEase }}
+          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+        >
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#ff2e7e]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-6 max-w-4xl">
@@ -237,7 +243,7 @@ export default function WebEngineeringPage() {
               )}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 2. THE SHOWCASE OF WEB PROJECTS (CLEAN, MINIMAL & SCANNABLE) */}
         <section className="space-y-12">
@@ -247,10 +253,10 @@ export default function WebEngineeringPage() {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.65, delay: index * 0.08, ease: luxuryEase }}
                 className="p-6 md:p-8 rounded-3xl bg-[#0a0a0c] border border-zinc-850 hover:border-zinc-700/80 transition-all shadow-xl"
               >
                 {/* MAIN 2-COLUMN CLEAN GRID */}
@@ -347,6 +353,7 @@ export default function WebEngineeringPage() {
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
+                    transition={{ duration: 0.45, ease: luxuryEase }}
                     className="mt-6 pt-6 border-t border-zinc-850"
                   >
                     <div className="text-xs font-mono uppercase tracking-wider text-[#ff2e7e] mb-3">
