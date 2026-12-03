@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Maximize2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import NavbarAr from '@/components/ar/NavbarAr';
 import FooterAr from '@/components/ar/FooterAr';
@@ -30,7 +31,7 @@ const webProjects: ProjectShowcase[] = [
   {
     id: 'nokhada-rebuild',
     tag: 'إعادة بناء شاملة وهجرة سحابية (Full-Stack Rebuild)',
-    title: 'منصة بيت النوخذة المؤسسية للويب (baitalnokhada.com)',
+    title: 'موقع بيت النوخذة',
     category: 'معمارية Next.js ثنائية اللغة، Sanity CMS وسحابة AWS',
     status: 'يعمل في بيئة الإنتاج',
     liveUrl: 'https://baitalnokhada.com',
@@ -54,13 +55,13 @@ const webProjects: ProjectShowcase[] = [
       'Framer Motion',
       'GoDaddy DNS'
     ],
-    imagePath: 'ahmed/baitalnokhada-site.jpeg',
+    imagePath: 'ahmed-webp/Bait-al-nokhada-site-ar.webp',
     imageCaption: 'منصة بيت النوخذة ثنائية اللغة (baitalnokhada.com) ومعمارية Sanity CMS'
   },
   {
     id: 'high-velocity-landings',
     tag: 'محرك استقطاب عملاء B2B والحملات الإعلانية',
-    title: 'صفحة هبوط حلول بيت النوخذة (tents.baitalnokhada.com)',
+    title: 'صفحة هبوط حلول بيت النوخذة',
     category: 'تطبيق Next.js على نطاق فرعي، تتبع الإعلانات ومسار التحويل',
     status: 'يعمل في بيئة الإنتاج',
     liveUrl: 'https://tents.baitalnokhada.com',
@@ -84,13 +85,13 @@ const webProjects: ProjectShowcase[] = [
       'LinkedIn & OpenAI Tracking',
       'Framer Motion'
     ],
-    imagePath: 'ahmed/tents-landing-page.jpeg',
-    imageCaption: 'صفحة هبوط حملات حلول بيت النوخذة (tents.baitalnokhada.com)'
+    imagePath: 'ahmed-webp/tents-landing-page.webp',
+    imageCaption: 'صفحة هبوط حملات حلول بيت النوخذة '
   },
   {
     id: 'sales-centers-platform',
     tag: 'تقنيات العقارات ومحرك استقطاب المطورين (PropTech)',
-    title: 'صفحة هبوط مراكز المبيعات العقارية (sales-centers.baitalnokhada.com)',
+    title: 'صفحة هبوط مراكز المبيعات العقارية ',
     category: 'تطبيق Next.js على نطاق فرعي، معرض تفاعلي ومسار REST API',
     status: 'يعمل في بيئة الإنتاج',
     liveUrl: 'https://sales-centers.baitalnokhada.com',
@@ -113,13 +114,13 @@ const webProjects: ProjectShowcase[] = [
       'GoDaddy CNAME DNS',
       'Responsive Web Design'
     ],
-    imagePath: 'ahmed/sales-centers-landing-page.png',
-    imageCaption: 'صفحة هبوط مراكز المبيعات العقارية (sales-centers.baitalnokhada.com)'
+    imagePath: 'ahmed-webp/sales-centers-landing-page.webp',
+    imageCaption: 'صفحة هبوط مراكز المبيعات العقارية '
   },
   {
     id: 'mirage-heights-wordpress',
     tag: 'بوابة عقارية ثنائية اللغة على WordPress',
-    title: 'منصة ميراج هايتس العقارية (mirage-heights.com)',
+    title: 'منصة ميراج هايتس العقارية ',
     category: 'تطوير WordPress مخصص، Elementor Template Kit وسيو Rank Math',
     status: 'يعمل في بيئة الإنتاج',
     liveUrl: 'https://mirage-heights.com',
@@ -142,9 +143,38 @@ const webProjects: ProjectShowcase[] = [
       'MonsterInsights',
       'WhatsApp Integration'
     ],
-    imagePath: 'ahmed/mirage-heights-site.png',
-    imageCaption: 'منصة ميراج هايتس العقارية في الإمارات (mirage-heights.com)'
-  }
+    imagePath: 'ahmed-webp/mirage-heights-site.webp',
+    imageCaption: 'منصة ميراج هايتس العقارية في الإمارات'
+  },
+  {
+    id: 'personal-portfolio-platform',
+    tag: 'بورتفوليو تفاعلي وهوية رقمية شخصية',
+    title: 'منصة أحمد صابر الشخصية (Bilingual Engineering Portfolio)',
+    category: 'Next.js App Router، واجهات تفاعلية فيزيائية و Web Audio API',
+    status: 'يعمل في بيئة الإنتاج',
+    liveUrl: '/ar',
+    description:
+      'صممت وبرمجت موقعي الشخصي ثنائي اللغة (العربية RTL والإنجليزية LTR) من الصفر باستخدام Next.js App Router و TypeScript و Tailwind CSS و Framer Motion. صُمم الموقع بهوية أحادية اللون داكنة تجمع بين دراسات حالة السيو والذكاء الاصطناعي (GEO)، وهندسة الويب المتكاملة، والبنية السحابية على AWS مع تجارب تفاعلية مبرمجة خصيصاً.',
+    architecturePoints: [
+      'معمارية ثنائية اللغة بالكامل (EN / AR RTL): هندسة مسارات متوازية في App Router (/ و /ar) بتخطيطات متطابقة، وخطوط موحدة (Inter و IBM Plex Sans Arabic)، ومكونات تتكيف مع اتجاه الصفحة.',
+      'فيزياء تفاعلية ومولّد صوتي بـ Web Audio API: برمجة لوحة معمارية قابلة للسحب (Fragments) ومولّد موسيقى بيانو هادئة يعمل مباشرة عبر متصفح الويب بدون أي ملفات صوتية خارجية.',
+      'لعبة Minimax الذكية ومعارض التكبير عالية الدقة: تطوير لعبة X-O في الفوتر بخوارزمية Minimax الذكية، إلى جانب عارض صور تفاعلي بدقة كاملة لمعاينة تقارير السيو والسحابة.',
+      'مركز متكامل لدراسات الحالة: تنظيم صفحات متخصصة لاستعراض نتائج السيو والذكاء الاصطناعي (/seo)، وتطوير الويب (/web)، وهندسة سحابة AWS (/cloud) بأداء فائق على Vercel.'
+    ],
+    stack: [
+      'Next.js App Router',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Web Audio API',
+      'Minimax AI',
+      'Bilingual RTL/LTR',
+      'Vercel'
+    ],
+    imagePath: 'ahmed-webp/Ahmed-Saber-dev-ar.webp',
+    imageCaption: 'منصة أحمد صابر الشخصية لهندسة السيو والويب والسحابة'
+  },
 ];
 
 export default function ArabicWebEngineeringPage() {
@@ -155,8 +185,7 @@ export default function ArabicWebEngineeringPage() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
-      style={{ fontFamily: 'var(--font-cairo), sans-serif' }}
+      className="min-h-screen bg-black text-white font-sans selection:bg-[#4f46e5] selection:text-white"
     >
       <NavbarAr />
 
@@ -171,73 +200,82 @@ export default function ArabicWebEngineeringPage() {
           <span>العودة إلى الرئيسية</span>
         </Link>
 
-        {/* 1. القسم التمهيدي: تطوير الويب الواقعي وهندسة السيو */}
+        {/* 1. COMPACT & VISUAL HERO SECTION */}
         <motion.section
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: luxuryEase }}
-          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+          className="relative p-6 sm:p-8 md:p-11 rounded-3xl bg-gradient-to-b from-[#121218] via-[#0a0a0d] to-[#070709] border border-zinc-800/90 shadow-[0_0_50px_-20px_rgba(79,70,229,0.22)] mb-14 md:mb-16 overflow-hidden"
         >
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
+          {/* لمسة إضاءة علوية خفيفة */}
+          <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-[#4f46e5]/60 to-transparent" />
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="space-y-6 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
+          <div className="relative space-y-6">
+            {/* Top Status Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4f46e5]/10 border border-[#4f46e5]/25 text-indigo-300 text-[11px] sm:text-xs font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4f46e5]" />
                 تطوير الويب وهندسة السيو التقني
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs">
-                متعدد اللغات • فائق السرعة • مصمم لرفع التحويلات
+              <span className="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-medium">
+                مواقع ثنائية اللغة (AR / EN)
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              بناء المواقع العصرية وصفحات الهبوط عالية التحويل
-            </h1>
-
-            <div className="space-y-4 text-sm md:text-base text-zinc-300 leading-relaxed font-normal max-w-3xl">
-              <p>
-                بصفتي مهندس سيو يبني المنصات من الأساس، لا أكتفي بتحسين المواقع القائمة فحسب — بل أصممها وأبرمجها وأطلقها من الصفر. سواء كان المشروع يحتاج إلى تطبيق ويب حديث مبرمج بالكامل أو موقع WordPress سريع وقابل للتوسع، أتولى تنفيذ البناء كاملاً بكود نظيف، ودعم كامل للغتين العربية والإنجليزية، وجاهزية تامة لمحركات البحث منذ اليوم الأول.
-              </p>
-              <p className="text-zinc-400 text-xs md:text-sm">
-                تعتمد خبرتي العملية على مسارين رئيسيين حسب أهداف المشروع وسرعة الإطلاق: بناء منصات متكاملة باستخدام React و Next.js مربوطة بنظام Sanity Headless CMS ومنشورة على Vercel، أو تطوير مواقع WordPress احترافية متعددة اللغات باستخدام مجموعات القوالب والتخصيصات البرمجية مع ضبط سيو Rank Math بالكامل — إلى جانب تصميم صفحات هبوط عالية التأثير بكلتا التقنيتين.
+            {/* Concise Headline & 2-Line Summary */}
+            <div className="max-w-3xl space-y-3">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-normal text-white leading-tight">
+                منصات ويب وصفحات هبوط صممتها وبرمجتها من الصفر<span className="text-[#4f46e5]">.</span>
+              </h1>
+              <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed">
+                من منصات <span className="text-white font-medium">Next.js و Sanity CMS</span> المتكاملة إلى مواقع <span className="text-white font-medium">WordPress</span> المخصصة — مبنية من الصفر لسرعة تحميل فائقة، وأرشفة ثنائية اللغة، وتحويل الزوار إلى عملاء.
               </p>
             </div>
 
-            {/* 3 ركائز رئيسية */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
-                <div className="text-xs font-semibold text-[#4f46e5]">01 / التقنيات الحديثة</div>
-                <div className="text-sm font-bold text-white">Next.js و React و Sanity CMS</div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
-                  منصات ويب متكاملة ثنائية اللغة مبنية بـ React و Next.js و Node.js ونظام Sanity CMS المنفصل، ومنشورة على Vercel لسرعة عالمية فورية.
+            {/* 3 Compact Capability Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-1">
+              <div className="p-4 rounded-2xl bg-black/50 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] font-medium text-indigo-300">01 / تطوير متكامل</span>
+                  <span dir="ltr" className="text-[10px] text-zinc-400">Vercel Edge</span>
+                </div>
+                <div className="text-sm font-medium text-white">Next.js و React و Sanity</div>
+                <p className="text-[11px] text-zinc-300/90 mt-1 leading-relaxed">
+                  منصات مخصصة ثنائية اللغة مع لوحة تحكم منفصلة وتوزيع سحابي CDN.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
-                <div className="text-xs font-semibold text-emerald-400">02 / ووردبريس والسيو</div>
-                <div className="text-sm font-bold text-white">بناء مواقع WordPress مخصصة</div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
-                  مواقع WordPress متكاملة متعددة اللغات مبنية بمجموعات القوالب وتعديلات CSS/JS/PHP مخصصة مع تهيئة Rank Math للسيو التقني.
+              <div className="p-4 rounded-2xl bg-black/50 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] font-medium text-emerald-400">02 / إدارة محتوى وسيو</span>
+                  <span dir="ltr" className="text-[10px] text-zinc-400">Rank Math</span>
+                </div>
+                <div className="text-sm font-medium text-white">مواقع WordPress مخصصة</div>
+                <p className="text-[11px] text-zinc-300/90 mt-1 leading-relaxed">
+                  بناء متعدد اللغات بتخصيصات برمجية نظيفة وهيكلة Schema والسيو التقني.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 space-y-1.5">
-                <div className="text-xs font-semibold text-amber-400">03 / محركات التحويل</div>
-                <div className="text-sm font-bold text-white">صفحات هبوط عالية التأثير</div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
-                  صفحات هبوط سريعة وجذابة للحملات الإعلانية مبنية بـ Next.js أو WordPress لتعظيم عائد الإعلانات واستقطاب العملاء المحتملين.
+              <div className="p-4 rounded-2xl bg-black/50 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] font-medium text-zinc-300">03 / حملات إعلانية</span>
+                  <span dir="ltr" className="text-[10px] text-zinc-400">Ad Funnels</span>
+                </div>
+                <div className="text-sm font-medium text-white">صفحات هبوط عالية التحويل</div>
+                <p className="text-[11px] text-zinc-300/90 mt-1 leading-relaxed">
+                  صفحات مستقلة سريعة مع تتبع دقيق لمصادر الإعلانات ونماذج API.
                 </p>
               </div>
             </div>
 
-            {/* شريط التقنيات الأساسية */}
-            <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-zinc-400 border-t border-zinc-850">
-              <span className="text-zinc-400">التقنيات الأساسية:</span>
-              {['React & Next.js', 'Node.js', 'Sanity Headless CMS', 'Vercel', 'WordPress & Template Kits', 'Rank Math SEO', 'عربي / إنجليزي (AR/EN)'].map(
+            {/* Compact Tech Strip */}
+            <div dir="ltr" className="pt-3 flex flex-wrap justify-end items-center gap-1.5 border-t border-zinc-800/80">
+              {['Next.js', 'React', 'TypeScript', 'Sanity CMS', 'WordPress', 'Vercel', 'AWS S3 & CloudFront'].map(
                 (item, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-md bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-[11px]"
+                    className="px-2.5 py-1 rounded-md bg-zinc-900/80 border border-zinc-800/90 text-zinc-300 text-[11px] font-medium"
                   >
                     {item}
                   </span>
@@ -259,31 +297,31 @@ export default function ArabicWebEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.65, delay: index * 0.08, ease: luxuryEase }}
-                className="p-6 md:p-8 rounded-3xl bg-[#0a0a0c] border border-zinc-850 hover:border-zinc-700/80 transition-all shadow-xl"
+                className="p-5 sm:p-7 md:p-8 rounded-3xl bg-[#0a0a0c] border border-zinc-800/90 hover:border-zinc-700 transition-all shadow-xl"
               >
                 {/* شبكة العرض الرئيسية من عمودين */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   {/* اليمين: العنوان، الملخص، التقنيات والأزرار (7 أعمدة) */}
-                  <div className="lg:col-span-7 space-y-5">
+                  <div className="lg:col-span-7 space-y-4">
                     {/* التصنيف والحالة */}
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                      <span className="font-mono text-[#4f46e5] font-bold">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                      <span className="text-indigo-300">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="text-zinc-600">/</span>
-                      <span className="text-[#4f46e5] font-semibold">{project.tag}</span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px]">
+                      <span className="text-zinc-300 tracking-normal">{project.tag}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px]">
                         ● {project.status}
                       </span>
                     </div>
 
                     {/* العنوان */}
-                    <h2 className="text-2xl md:text-3xl font-bold text-white leading-snug">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-normal text-white leading-snug">
                       {project.title}
                     </h2>
 
                     {/* الوصف الموجز */}
-                    <p className="text-sm text-zinc-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {project.description}
                     </p>
 
@@ -292,7 +330,7 @@ export default function ArabicWebEngineeringPage() {
                       {project.stack.map((tech, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800/80 text-[11px] font-mono text-zinc-300"
+                          className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-200"
                         >
                           {tech}
                         </span>
@@ -306,7 +344,7 @@ export default function ArabicWebEngineeringPage() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#4f46e5] hover:text-white text-xs font-bold transition-all inline-flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#4f46e5] hover:text-white text-xs font-medium tracking-normal transition-all inline-flex items-center gap-1.5"
                         >
                           <span>معاينة حية للموقع</span>
                           <span>↖</span>
@@ -316,7 +354,7 @@ export default function ArabicWebEngineeringPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                        className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300 transition-colors"
+                        className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium tracking-normal text-zinc-200 hover:text-white transition-colors"
                       >
                         {isExpanded ? 'إخفاء تفاصيل البنية المعمارية −' : 'تفاصيل البنية المعمارية والترحيل +'}
                       </button>
@@ -329,6 +367,13 @@ export default function ArabicWebEngineeringPage() {
                       onClick={() => setLightboxImg(getImgSrc(project.imagePath))}
                       className="group relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 cursor-zoom-in shadow-lg"
                     >
+                      <span
+                        title="تكبير الصورة"
+                        className="absolute bottom-2.5 left-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover:text-white group-hover:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+
                       <img
                         src={getImgSrc(project.imagePath)}
                         alt={project.title}
@@ -338,11 +383,6 @@ export default function ArabicWebEngineeringPage() {
                           target.src = getImgSrc('vercel.jpg');
                         }}
                       />
-                      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="px-3 py-1.5 rounded-full bg-black/85 border border-zinc-700 text-[11px] text-white">
-                          تكبير الصورة ⤢
-                        </span>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -353,18 +393,18 @@ export default function ArabicWebEngineeringPage() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     transition={{ duration: 0.45, ease: luxuryEase }}
-                    className="mt-6 pt-6 border-t border-zinc-850"
+                    className="mt-6 pt-6 border-t border-zinc-800/80"
                   >
-                    <div className="text-xs font-bold text-[#4f46e5] mb-3">
+                    <div className="text-xs font-medium text-zinc-400 mb-3">
                       أبرز نقاط البنية المعمارية والترحيل السحابي
                     </div>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {project.architecturePoints.map((point, pIdx) => (
                         <li
                           key={pIdx}
-                          className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-900 text-xs text-zinc-300 leading-relaxed flex items-start gap-2.5"
+                          className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800/80 text-xs text-zinc-300 leading-relaxed flex items-start gap-2.5"
                         >
-                          <span className="text-[#4f46e5] font-bold">•</span>
+                          <span className="text-indigo-400 font-medium">•</span>
                           <span>{point}</span>
                         </li>
                       ))}
