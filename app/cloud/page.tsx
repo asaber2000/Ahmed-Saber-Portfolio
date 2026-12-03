@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -125,19 +126,19 @@ const cloudProjects: CloudProject[] = [
         <ul className="list-disc list-inside space-y-3 pl-2 text-zinc-300">
           <li>
             <strong className="text-white">Scalability: </strong>
-            The system architecture is built to scale automatically[cite: 20]. Whether it&apos;s 100 or 1,000,000 records, the serverless components handle the load without any manual intervention[cite: 20].
+            The system architecture is built to scale automatically. Whether it&apos;s 100 or 1,000,000 records, the serverless components handle the load without any manual intervention.
           </li>
           <li>
             <strong className="text-white">Cost-Efficiency (FinOps): </strong>
-            By leveraging a 100% serverless approach, I ensured a &quot;Pay-as-you-go&quot; model[cite: 20]. Costs are only incurred during active data processing, eliminating wasted budget on idle servers[cite: 20].
+            By leveraging a 100% serverless approach, I ensured a &quot;Pay-as-you-go&quot; model. Costs are only incurred during active data processing, eliminating wasted budget on idle servers.
           </li>
           <li>
             <strong className="text-white">End-to-End Automation: </strong>
-            The entire data journey—from a raw website click to a visual insight on a dashboard—is fully automated, ensuring real-time data availability for decision-makers[cite: 20].
+            The entire data journey—from a raw website click to a visual insight on a dashboard—is fully automated, ensuring real-time data availability for decision-makers.
           </li>
           <li>
             <strong className="text-white">Cloud Best Practices: </strong>
-            Implemented industry standards, including date-based partitioning in S3 and automated schema discovery via Glue, ensuring the Data Lake is both high-performing and organized[cite: 20].
+            Implemented industry standards, including date-based partitioning in S3 and automated schema discovery via Glue, ensuring the Data Lake is both high-performing and organized.
           </li>
         </ul>
       </div>
@@ -1484,10 +1485,10 @@ def lambda_handler(event, context):
             Conclusion &amp; Key Takeaways
           </h3>
           <p className="mb-3">
-            The AWS-Powered SEO Data Lake represents a paradigm shift in how digital marketing data is handled[cite: 20]. By moving away from static spreadsheets and embracing a <strong className="text-white">Cloud-Native, Serverless architecture</strong>, I have built a system that not only analyzes the past but provides a foundation for real-time strategic action[cite: 20].
+            The AWS-Powered SEO Data Lake represents a paradigm shift in how digital marketing data is handled. By moving away from static spreadsheets and embracing a <strong className="text-white">Cloud-Native, Serverless architecture</strong>, I have built a system that not only analyzes the past but provides a foundation for real-time strategic action.
           </p>
           <p>
-            This project proves that the synergy between <strong className="text-white">SEO expertise</strong> and <strong className="text-white">Cloud Engineering</strong> can drastically reduce operational overhead while increasing data accuracy and accessibility[cite: 20].
+            This project proves that the synergy between <strong className="text-white">SEO expertise</strong> and <strong className="text-white">Cloud Engineering</strong> can drastically reduce operational overhead while increasing data accuracy and accessibility.
           </p>
         </div>
 
@@ -1498,19 +1499,19 @@ def lambda_handler(event, context):
           <ul className="list-disc list-inside space-y-2 pl-2 text-zinc-300">
             <li>
               <strong className="text-white">Infrastructure as a Solution: </strong>
-              Built a fully scalable data repository using Amazon S3 and Glue, capable of handling years of search data with near-zero maintenance[cite: 20].
+              Built a fully scalable data repository using Amazon S3 and Glue, capable of handling years of search data with near-zero maintenance.
             </li>
             <li>
               <strong className="text-white">Actionable Intelligence: </strong>
-              Automated the transformation of raw GSC exports into meaningful SQL-driven insights via Amazon Athena[cite: 20].
+              Automated the transformation of raw GSC exports into meaningful SQL-driven insights via Amazon Athena.
             </li>
             <li>
               <strong className="text-white">Zero-Latency Reporting: </strong>
-              Eliminated the &quot;reporting lag&quot; by implementing a serverless Python orchestrator that delivers results directly to the team&apos;s communication hub (Slack)[cite: 20].
+              Eliminated the &quot;reporting lag&quot; by implementing a serverless Python orchestrator that delivers results directly to the team&apos;s communication hub (Slack).
             </li>
             <li>
               <strong className="text-white">Cost Optimization: </strong>
-              Leveraged the AWS Pay-as-you-go model, ensuring that the entire analytics suite costs only a few cents per month[cite: 20].
+              Leveraged the AWS Pay-as-you-go model, ensuring that the entire analytics suite costs only a few cents per month.
             </li>
           </ul>
         </div>
@@ -1522,19 +1523,19 @@ def lambda_handler(event, context):
           <ol className="list-decimal list-inside space-y-2 pl-2 text-zinc-300">
             <li>
               <strong className="text-white">Multi-Source Integration: </strong>
-              Expanding the Data Lake to ingest data from Google Ads, SEMrush, and Screaming Frog for a 360-degree digital marketing view[cite: 20].
+              Expanding the Data Lake to ingest data from Google Ads, SEMrush, and Screaming Frog for a 360-degree digital marketing view.
             </li>
             <li>
               <strong className="text-white">Machine Learning Forecaster: </strong>
-              Implementing Amazon SageMaker to predict future traffic trends based on historical search patterns and seasonality[cite: 20].
+              Implementing Amazon SageMaker to predict future traffic trends based on historical search patterns and seasonality.
             </li>
             <li>
               <strong className="text-white">Automated On-Page Suggestions: </strong>
-              Enhancing the Lambda function to not only report drops in ranking but also suggest specific on-page optimizations via AI[cite: 20].
+              Enhancing the Lambda function to not only report drops in ranking but also suggest specific on-page optimizations via AI.
             </li>
             <li>
               <strong className="text-white">Executive Dashboards: </strong>
-              Connecting the Athena data source to <strong className="text-white">Amazon QuickSight</strong> for interactive, high-level visual reporting for stakeholders[cite: 20].
+              Connecting the Athena data source to <strong className="text-white">Amazon QuickSight</strong> for interactive, high-level visual reporting for stakeholders.
             </li>
           </ol>
         </div>
@@ -1550,63 +1551,55 @@ export default function CloudEngineeringPage() {
   const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   return (
-    <div
-      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
-      style={{ fontFamily: 'var(--font-body-en), Montserrat, sans-serif' }}
-    >
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#4f46e5] selection:text-white">
       <Navbar />
 
-      <main className="max-w-5xl mx-auto px-6 md:px-8 pt-12 pb-28">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-10 pb-28">
 
         {/* Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors mb-8"
         >
           ← BACK TO HOME
         </Link>
 
-        {/* 1. HERO: THE CAUSE & EFFECT */}
+        {/* 1. COMPACT & VISUAL HERO */}
         <motion.section
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: luxuryEase }}
-          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+          className="relative p-6 sm:p-8 md:p-11 rounded-3xl bg-gradient-to-b from-[#121218] via-[#0a0a0d] to-[#070709] border border-zinc-800/90 shadow-[0_0_50px_-20px_rgba(79,70,229,0.22)] mb-14 md:mb-16 overflow-hidden"
         >
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-[#4f46e5]/60 to-transparent" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="space-y-6 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold">
-                INFRASTRUCTURE & AUTOMATION
+          <div className="relative space-y-5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4f46e5]/10 border border-[#4f46e5]/25 text-indigo-300 text-[11px] sm:text-xs font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4f46e5]" />
+                Infrastructure & Automation
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
-                AWS Certified • Cloud Solutions Architecture
+              <span className="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-medium">
+                AWS Certified • Serverless Architecture
               </span>
             </div>
 
-            <h1
-              className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight"
-              style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-            >
-              Cloud Architecture & Search Intelligence Pipelines
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-normal text-white leading-tight">
+              Cloud Architecture & Search Pipelines I Built on AWS<span className="text-[#4f46e5]">.</span>
             </h1>
 
-            <p className="text-sm md:text-base text-zinc-300 leading-relaxed font-normal max-w-3xl">
-              My transition into AWS was born out of real-world necessity. Managing high-volume search data, tracking hundreds of live backlinks, and converting search traffic into automated client bookings exposed the limits of static spreadsheets and manual reporting.
-            </p>
-
-            <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal max-w-3xl">
-              I turned to Amazon Web Services to build robust, serverless data pipelines, event-driven databases, and Arabic NLU conversational bots—bridging the gap between raw search algorithms and autonomous cloud infrastructure.
+            <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed">
+              I design and deploy <span className="text-white font-medium">serverless ETL pipelines</span>, real-time <span className="text-white font-medium">DynamoDB & Lambda</span> sync engines, and Arabic NLU WhatsApp agents—automating SEO intelligence with zero idle server overhead.
             </p>
 
             {/* Tech Badges Row */}
-            <div className="pt-4 flex flex-wrap items-center gap-3 border-t border-zinc-850">
+            <div className="pt-3 flex flex-wrap items-center gap-1.5 border-t border-zinc-800/80">
               {['AWS Lambda', 'Amazon S3', 'DynamoDB', 'AWS Glue', 'Amazon Athena', 'Amazon Lex', 'Python Boto3', 'Aurora RDS', 'CloudWatch'].map(
                 (skill, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300"
+                    className="px-2.5 py-1 rounded-md bg-zinc-900/80 border border-zinc-800/90 text-zinc-300 text-[11px] font-medium"
                   >
                     {skill}
                   </span>
@@ -1616,32 +1609,29 @@ export default function CloudEngineeringPage() {
           </div>
         </motion.section>
 
-        {/* 2. FEATURED PROJECTS SHOWCASE (4 CARDS) */}
-        <section className="space-y-16">
+        {/* 2. FEATURED PROJECTS SHOWCASE */}
+        <section className="space-y-10 md:space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.65, ease: luxuryEase }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-4 border-b border-zinc-800/80"
           >
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
+              <div className="text-xs font-medium text-zinc-400 mb-1">
                 Engineering Implementations
               </div>
-              <h2
-                className="text-2xl md:text-4xl font-bold text-white tracking-wide"
-                style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-              >
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-normal text-white">
                 Featured Cloud Architecture Projects
               </h2>
             </div>
-            <p className="text-xs font-mono text-zinc-400">
-              Click any project card to inspect full technical documentation & stages ↗
+            <p className="text-xs text-zinc-400">
+              Select any project to inspect full execution stages ↗
             </p>
           </motion.div>
 
-          <div className="space-y-16">
+          <div className="space-y-10 md:space-y-12">
             {cloudProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
@@ -1649,26 +1639,26 @@ export default function CloudEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: luxuryEase }}
-                className="p-8 md:p-12 rounded-3xl bg-[#0a0a0c] border border-zinc-850 shadow-2xl space-y-8 group hover:border-zinc-700 transition-colors"
+                className="p-5 sm:p-8 md:p-10 rounded-3xl bg-[#0a0a0c] border border-zinc-800/90 shadow-2xl space-y-6 group hover:border-zinc-700 transition-colors"
               >
                 {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-850">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
                   <div>
-                    <span className="text-[11px] font-mono text-[#4f46e5] uppercase tracking-wider">
-                      {project.tag}
-                    </span>
-                    <h3
-                      className="text-2xl md:text-3xl font-bold text-white tracking-wide mt-1"
-                      style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                    >
+                    <div className="flex items-center gap-2 text-xs font-medium">
+                      <span className="text-indigo-300">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="text-zinc-600">/</span>
+                      <span className="text-zinc-300">{project.tag}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-normal text-white mt-1.5 leading-snug">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 font-mono mt-1">{project.subtitle}</p>
+                    <p className="text-xs sm:text-sm text-zinc-300/90 mt-1">{project.subtitle}</p>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-[#4f46e5] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#4f46e5] text-xs font-mono transition-all self-start md:self-auto shrink-0 flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#4f46e5] hover:text-white text-xs font-medium tracking-normal transition-all self-start md:self-auto shrink-0 inline-flex items-center gap-1.5"
                   >
                     <span>Read Full Documentation</span>
                     <span>↗</span>
@@ -1676,21 +1666,21 @@ export default function CloudEngineeringPage() {
                 </div>
 
                 {/* Summary & Why AWS Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium text-zinc-400">
                       Project Objective
                     </div>
-                    <p className="text-xs md:text-sm text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium text-emerald-400">
                       Why AWS & The SEO Connection
                     </div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {project.whyAws}
                     </p>
                   </div>
@@ -1699,30 +1689,32 @@ export default function CloudEngineeringPage() {
                 {/* Cover Image / Diagram Preview */}
                 <div
                   onClick={() => setSelectedProject(project)}
-                  className="relative h-64 md:h-84 w-full rounded-2xl overflow-hidden border border-zinc-800 bg-[#070709] cursor-pointer group/img flex items-center justify-center"
+                  className="relative h-56 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-zinc-800 bg-[#070709] cursor-pointer group/img flex items-center justify-center"
                 >
+                  <span
+                    title="Inspect Full Architecture"
+                    className="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover/img:text-white group-hover/img:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+
                   <img
                     src={getImgSrc(project.coverImage)}
                     alt={project.title}
-                    className="w-full h-full object-contain group-hover/img:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover/img:scale-[1.01] transition-transform duration-500"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/Website audit.jpg';
                     }}
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-4 py-2 rounded-xl bg-black/90 border border-zinc-700 text-xs font-mono text-white">
-                      Inspect Architectural Blueprint & Execution Stages
-                    </span>
-                  </div>
                 </div>
 
                 {/* Tech Badges */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-850">
-                  <span className="text-xs font-mono text-zinc-400 mr-2">Built with:</span>
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-zinc-800/80">
+                  <span className="text-xs font-medium text-zinc-400 mr-1.5">Built with:</span>
                   {project.techStack.map((tech, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-3 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300"
+                      className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-200"
                     >
                       {tech}
                     </span>
@@ -1748,7 +1740,7 @@ export default function CloudEngineeringPage() {
               exit={{ opacity: 0, scale: 0.97, y: 18 }}
               transition={{ duration: 0.45, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5]"
+              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-5 sm:p-8 md:p-12 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5]"
             >
               {/* Close Button */}
               <button
@@ -1765,7 +1757,6 @@ export default function CloudEngineeringPage() {
                 </span>
                 <h2
                   className="text-3xl md:text-5xl font-black text-white tracking-wide mt-2"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
                 >
                   {selectedProject.title}
                 </h2>
@@ -1799,7 +1790,7 @@ export default function CloudEngineeringPage() {
                 {selectedProject.phases.map((phase, pIdx) => (
                   <div
                     key={pIdx}
-                    className="p-6 md:p-8 rounded-2xl bg-zinc-950 border border-zinc-850 space-y-4"
+                    className="p-4 sm:p-6 md:p-7 rounded-2xl bg-zinc-950 border border-zinc-850 space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-900">
                       <span className="text-base font-bold text-white">{phase.name}</span>
@@ -1914,11 +1905,13 @@ export default function CloudEngineeringPage() {
                                     (e.target as HTMLImageElement).src = '/Website audit.jpg';
                                   }}
                                 />
-                                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                  <span className="text-xs font-mono text-white bg-black/80 px-3 py-1.5 rounded-lg border border-zinc-700">
-                                    Click to inspect screenshot ↗
-                                  </span>
-                                </div>
+
+                                <span
+                                  title="Enlarge Screenshot"
+                                  className="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover:text-white group-hover:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+                                >
+                                  <Maximize2 className="w-3.5 h-3.5" />
+                                </span>
                               </div>
 
                             ))}

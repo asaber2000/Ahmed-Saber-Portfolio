@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import NavbarAr from '@/components/ar/NavbarAr';
 import FooterAr from '@/components/ar/FooterAr';
@@ -1636,59 +1637,56 @@ export default function ArabicCloudEngineeringPage() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-black text-white selection:bg-[#4f46e5] selection:text-white"
-      style={{ fontFamily: 'var(--font-cairo), sans-serif' }}
+      className="min-h-screen bg-black text-white font-sans selection:bg-[#4f46e5] selection:text-white"
     >
       <NavbarAr />
 
-      <main className="max-w-5xl mx-auto px-6 md:px-8 pt-12 pb-28 text-right">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-10 pb-28 text-right">
         {/* رابط العودة */}
         <Link
           href="/ar"
-          className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors mb-8"
         >
           <span>→</span>
           <span>العودة إلى الرئيسية</span>
         </Link>
 
-        {/* 1. القسم التمهيدي (HERO) */}
+        {/* 1. القسم التمهيدي المختصر والأنيق (HERO) */}
         <motion.section
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: luxuryEase }}
-          className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-850 shadow-2xl mb-20 overflow-hidden"
+          className="relative p-6 sm:p-8 md:p-11 rounded-3xl bg-gradient-to-b from-[#121218] via-[#0a0a0d] to-[#070709] border border-zinc-800/90 shadow-[0_0_50px_-20px_rgba(79,70,229,0.22)] mb-14 md:mb-16 overflow-hidden"
         >
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-[#4f46e5]/60 to-transparent" />
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="space-y-6 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
+          <div className="relative space-y-5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4f46e5]/10 border border-[#4f46e5]/25 text-indigo-300 text-[11px] sm:text-xs font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4f46e5]" />
                 البنية التحتية السحابية والأتمتة
               </span>
-              <span dir="ltr" className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
-                AWS Certified • Cloud Solutions Architecture
+              <span dir="ltr" className="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-medium">
+                AWS Certified • Serverless Architecture
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              هندسة السحابة وخطوط أنابيب بيانات السيو الذكية
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-normal text-white leading-tight">
+              هندسة السحابة وخطوط بيانات السيو التي بنيتها على AWS<span className="text-[#4f46e5]">.</span>
             </h1>
 
-            <p className="text-sm md:text-base text-zinc-300 leading-relaxed font-normal max-w-3xl">
-              انطلقت رحلتي في هندسة السحابة على <strong className="text-white">AWS</strong> من حاجة عملية حقيقية؛ فإدارة أحجام ضخمة من بيانات محركات البحث، وتتبع مئات الروابط الخلفية لحظياً، وتحويل استفسارات العملاء إلى حجوزات آلية، كشفت بوضوح حدود الجداول التقليدية والتقارير اليدوية.
-            </p>
-
-            <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal max-w-3xl">
-              اعتمدت على خدمات أمازون السحابية لبناء خطوط أنابيب بيانات تعمل بدون خوادم (Serverless)، وقواعد بيانات مستجيبة للأحداث، ومساعدات محادثة ذكية باللغة العربية—لربط خوارزميات البحث ببنية سحابية مؤتمتة بالكامل.
+            <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed">
+              أصمم وأنشر <span className="text-white font-medium">خطوط بيانات بدون خوادم (Serverless ETL)</span>، وأنظمة مزامنة لحظية بـ <span className="text-white font-medium">DynamoDB و Lambda</span>، ومساعدات محادثة عربية عبر واتساب — لأتمتة تحليلات السيو بأقل تكلفة تشغيلية.
             </p>
 
             {/* شريط التقنيات */}
-            <div dir="ltr" className="pt-4 flex flex-wrap items-center justify-end gap-3 border-t border-zinc-850">
+            <div dir="ltr" className="pt-3 flex flex-wrap items-center justify-end gap-1.5 border-t border-zinc-800/80">
               {['AWS Lambda', 'Amazon S3', 'DynamoDB', 'AWS Glue', 'Amazon Athena', 'Amazon Lex', 'Python Boto3', 'Aurora RDS', 'CloudWatch'].map(
                 (skill, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300"
+                    className="px-2.5 py-1 rounded-md bg-zinc-900/80 border border-zinc-800/90 text-zinc-300 text-[11px] font-medium"
                   >
                     {skill}
                   </span>
@@ -1699,19 +1697,19 @@ export default function ArabicCloudEngineeringPage() {
         </motion.section>
 
         {/* 2. عرض المشاريع السحابية */}
-        <section className="space-y-16">
+        <section className="space-y-10 md:space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.65, ease: luxuryEase }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-zinc-850"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-4 border-b border-zinc-800/80"
           >
             <div>
-              <div className="text-xs uppercase tracking-wider text-[#4f46e5] font-semibold mb-1">
+              <div className="text-xs font-medium text-zinc-400 mb-1">
                 التطبيقات الهندسية العملية
               </div>
-              <h2 className="text-2xl md:text-4xl font-bold text-white">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-normal text-white">
                 أبرز مشاريع البنية السحابية على AWS
               </h2>
             </div>
@@ -1720,7 +1718,7 @@ export default function ArabicCloudEngineeringPage() {
             </p>
           </motion.div>
 
-          <div className="space-y-16">
+          <div className="space-y-10 md:space-y-12">
             {cloudProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
@@ -1728,23 +1726,26 @@ export default function ArabicCloudEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: luxuryEase }}
-                className="p-8 md:p-12 rounded-3xl bg-[#0a0a0c] border border-zinc-850 shadow-2xl space-y-8 group hover:border-zinc-700 transition-colors"
+                className="p-5 sm:p-8 md:p-10 rounded-3xl bg-[#0a0a0c] border border-zinc-800/90 shadow-2xl space-y-6 group hover:border-zinc-700 transition-colors"
               >
                 {/* رأس البطاقة */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-850">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
                   <div>
-                    <span className="text-xs font-semibold text-[#4f46e5]">
-                      {project.tag}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-bold text-white mt-1.5">
+                    <div className="flex items-center gap-2 text-xs font-medium">
+                      <span className="text-indigo-300">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="text-zinc-600">/</span>
+                      <span className="text-zinc-300">{project.tag}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-normal text-white mt-1.5 leading-snug">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-1.5">{project.subtitle}</p>
+                    <p className="text-xs sm:text-sm text-zinc-300/90 mt-1">{project.subtitle}</p>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-[#4f46e5] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#4f46e5] text-xs font-semibold transition-all self-start md:self-auto shrink-0 flex items-center gap-2"
+                    className="px-4 py-2 rounded-xl bg-white text-black hover:bg-[#4f46e5] hover:text-white text-xs font-medium tracking-normal transition-all self-start md:self-auto shrink-0 inline-flex items-center gap-1.5"
                   >
                     <span>قراءة التوثيق الهندسي الكامل</span>
                     <span>↖</span>
@@ -1752,21 +1753,21 @@ export default function ArabicCloudEngineeringPage() {
                 </div>
 
                 {/* ملخص المشروع ولماذا AWS */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-2">
-                    <div className="text-xs font-bold text-zinc-400">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium text-zinc-400">
                       هدف المشروع
                     </div>
-                    <p className="text-xs md:text-sm text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="text-xs font-bold text-amber-400">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium text-emerald-400">
                       لماذا AWS وكيف تخدم السيو؟
                     </div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {project.whyAws}
                     </p>
                   </div>
@@ -1775,31 +1776,33 @@ export default function ArabicCloudEngineeringPage() {
                 {/* صورة الغلاف / المخطط */}
                 <div
                   onClick={() => setSelectedProject(project)}
-                  className="relative h-64 md:h-84 w-full rounded-2xl overflow-hidden border border-zinc-800 bg-[#070709] cursor-pointer group/img flex items-center justify-center"
+                  className="relative h-56 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-zinc-800 bg-[#070709] cursor-pointer group/img flex items-center justify-center"
                 >
+                  <span
+                    title="استعراض المخطط المعماري"
+                    className="absolute bottom-2.5 left-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover/img:text-white group-hover/img:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+
                   <img
                     src={getImgSrc(project.coverImage)}
                     alt={project.title}
-                    className="w-full h-full object-contain group-hover/img:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover/img:scale-[1.01] transition-transform duration-500"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/Website audit.jpg';
                     }}
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-4 py-2 rounded-xl bg-black/90 border border-zinc-700 text-xs text-white">
-                      استعراض المخطط المعماري ومراحل التنفيذ
-                    </span>
-                  </div>
                 </div>
 
                 {/* التقنيات المستخدمة */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-850">
-                  <span className="text-xs text-zinc-400 ml-2">التقنيات المستخدمة:</span>
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-zinc-800/80">
+                  <span className="text-xs font-medium text-zinc-400 ml-2">التقنيات المستخدمة:</span>
                   {project.techStack.map((tech, tIdx) => (
                     <span
                       key={tIdx}
                       dir="ltr"
-                      className="px-3 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300"
+                      className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-200"
                     >
                       {tech}
                     </span>
@@ -1825,7 +1828,7 @@ export default function ArabicCloudEngineeringPage() {
               exit={{ opacity: 0, scale: 0.97, y: 18 }}
               transition={{ duration: 0.45, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-8 md:p-14 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5] text-right"
+              className="relative max-w-4xl w-full max-h-[92vh] bg-[#0c0c0e] border border-zinc-800 rounded-3xl p-5 sm:p-8 md:p-12 overflow-y-auto cursor-default space-y-12 shadow-2xl selection:bg-[#4f46e5] text-right"
             >
               {/* زر الإغلاق */}
               <button
@@ -1841,7 +1844,7 @@ export default function ArabicCloudEngineeringPage() {
                 <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] text-xs font-semibold">
                   {selectedProject.tag}
                 </span>
-                <h2 className="text-3xl md:text-5xl font-black text-white mt-2 leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white mt-2 leading-tight">
                   {selectedProject.title}
                 </h2>
                 <p className="text-xs md:text-sm text-zinc-400">
@@ -1988,11 +1991,12 @@ export default function ArabicCloudEngineeringPage() {
                                     (e.target as HTMLImageElement).src = '/Website audit.jpg';
                                   }}
                                 />
-                                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                  <span className="text-xs text-white bg-black/80 px-3 py-1.5 rounded-lg border border-zinc-700">
-                                    اضغط لتكبير الصورة ↖
-                                  </span>
-                                </div>
+                                <span
+                                  title="تكبير الصورة"
+                                  className="absolute bottom-2.5 left-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover:text-white group-hover:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+                                >
+                                  <Maximize2 className="w-3.5 h-3.5" />
+                                </span>
                               </div>
                             ))}
                           </div>
