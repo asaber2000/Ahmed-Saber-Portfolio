@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Maximize2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -37,79 +38,80 @@ function CinemaProofCard({
   onOpenZoom,
 }: ProofBlockProps) {
   const badgeStyles = {
-    red: 'bg-red-500/10 border-red-500/30 text-red-400',
-    emerald: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
-    pink: 'bg-[#4f46e5]/10 border-[#4f46e5]/30 text-[#4f46e5]',
-    amber: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
+    red: 'bg-red-500/10 border-red-500/20 text-red-400/90',
+    emerald: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400/90',
+    pink: 'bg-[#4f46e5]/10 border-[#4f46e5]/25 text-indigo-300',
+    amber: 'bg-zinc-800/80 border-zinc-700/80 text-zinc-300',
   };
 
-  const borderHighlight =
-    badgeColor === 'red'
-      ? 'border-zinc-800 hover:border-red-500/40'
-      : badgeColor === 'pink'
-      ? 'border-zinc-800 hover:border-[#4f46e5]/40'
-      : 'border-zinc-800 hover:border-emerald-500/40';
-
+  const borderHighlight = 'border-zinc-800/80 hover:border-zinc-700';
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className={`p-5 sm:p-8 rounded-3xl bg-[#0a0a0c] border ${borderHighlight} shadow-2xl transition-colors space-y-5`}
+      className={`p-5 sm:p-7 rounded-3xl bg-[#0a0a0c] border ${borderHighlight} shadow-2xl transition-colors space-y-4`}
     >
-      {/* Top Info Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              className={`px-3 py-1 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider ${badgeStyles[badgeColor]}`}
-            >
-              {badge}
+      {/* Top Info Bar (Clean Title & Subtitle without interruption) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span
+            className={`px-3 py-1 rounded-full border text-[11px] font-medium tracking-normal ${badgeStyles[badgeColor]}`}
+          >
+            {badge}
+          </span>
+          {metricRight && (
+            <span className="text-xs font-medium text-zinc-300">
+              {metricRight}
             </span>
-            {metricRight && (
-              <span className="text-xs font-mono font-bold text-zinc-300">
-                {metricRight}
-              </span>
-            )}
-          </div>
-          <h4 className="text-xl md:text-2xl font-bold text-white">{title}</h4>
-          {subtitle && (
-            <p className="text-xs md:text-sm text-zinc-400 max-w-4xl leading-relaxed">
-              {subtitle}
-            </p>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => onOpenZoom(getImgSrc(imgName))}
-          className="self-start md:self-center shrink-0 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono text-zinc-200 hover:text-white transition"
-        >
-          Inspect Full HD ↗
-        </button>
+        <h4 className="text-lg sm:text-xl md:text-2xl font-medium tracking-normal text-white leading-snug">
+          {title}
+        </h4>
+
+        {subtitle && (
+          <p className="text-xs md:text-sm text-zinc-300 max-w-4xl leading-relaxed">
+            {subtitle}
+          </p>
+        )}
       </div>
 
-      {/* FULL-WIDTH UNCONSTRAINED SCREENSHOT */}
+      {/* FULL-WIDTH SCREENSHOT WITH ZOOM ICON INSIDE IMAGE & BOTTOM CAPTION */}
       <div
         onClick={() => onOpenZoom(getImgSrc(imgName))}
-        className="w-full rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 cursor-zoom-in group shadow-inner"
+        className="w-full rounded-2xl overflow-hidden border border-zinc-800/90 bg-zinc-950 cursor-zoom-in group shadow-xl"
       >
-        <img
-          src={getImgSrc(imgName)}
-          alt={alt}
-          className="w-full h-auto block object-contain group-hover:scale-[1.005] transition-transform duration-300"
-        />
-      </div>
+        {/* حاوية الصورة فقط عشان الأيقونة تفضل جوه الصورة */}
+        <div className="relative">
+          <span
+            title="Inspect Full HD"
+            className="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/75 backdrop-blur-sm border border-zinc-700/70 text-zinc-200 group-hover:text-white group-hover:border-[#4f46e5] flex items-center justify-center transition-colors shadow-md"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+          </span>
 
-      {/* Optional Bottom Metrics Strip */}
-      {(footerLeft || footerCenter || footerRight) && (
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400 border-t border-zinc-900">
-          <span>{footerLeft}</span>
-          <span className="text-emerald-400 font-bold">{footerCenter}</span>
-          <span className="text-[#4f46e5] font-bold">{footerRight}</span>
+          <img
+            src={getImgSrc(imgName)}
+            alt={alt}
+            className="w-full h-auto block object-contain group-hover:scale-[1.005] transition-transform duration-300"
+          />
         </div>
-      )}
+
+        {(footerLeft || footerCenter || footerRight) && (
+          <div className="px-4 sm:px-5 py-3 bg-zinc-950 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs text-zinc-200">
+            {footerLeft && <span>{footerLeft}</span>}
+            {footerCenter && (
+              <span className="text-emerald-400 font-medium">{footerCenter}</span>
+            )}
+            {footerRight && (
+              <span className="text-zinc-300 font-medium">{footerRight}</span>
+            )}
+          </div>
+        )}
+      </div>
     </motion.div>
   );
 }
@@ -135,11 +137,11 @@ export default function SeoCaseStudies() {
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-10 pb-28">
-        
+
         {/* Back Button */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 hover:text-white transition-colors mb-8"
         >
           ← BACK TO HOME
         </Link>
@@ -151,14 +153,11 @@ export default function SeoCaseStudies() {
           transition={{ duration: 0.7, ease: luxuryEase }}
           className="mb-10"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-2">
-            Production Track Record • Full-Resolution Evidence
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-normal text-white">
             Search Intelligence & GEO<span className="text-[#4f46e5]">.</span>
           </h1>
-          <p className="text-sm md:text-base text-zinc-400 mt-3 max-w-3xl">
-            Full-screen technical audits, core speed engineering, organic traffic explosions, SERP #1 dominance, and generative AI search citations across UAE, KSA, and Egypt.
+          <p className="text-sm md:text-base text-zinc-300/90 mt-3 max-w-2xl leading-relaxed">
+            Verified technical audits, sub-second speed engineering, #1 UAE commercial rankings, and AI Overview citations.
           </p>
         </motion.div>
 
@@ -171,27 +170,25 @@ export default function SeoCaseStudies() {
         >
           <button
             onClick={() => setActiveTab('nokhada')}
-            className={`py-3.5 px-5 rounded-xl text-xs font-mono font-medium transition-all ${
-              activeTab === 'nokhada'
-                ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-400 hover:text-zinc-300'
-            }`}
+            className={`py-3 px-5 rounded-xl text-xs sm:text-sm font-medium tracking-normal transition-all ${activeTab === 'nokhada'
+                ? 'bg-zinc-900 text-white border border-zinc-700/80 shadow-lg'
+                : 'text-zinc-300 hover:text-zinc-200'
+              }`}
           >
             01. Bait Al Nokhada (UAE & KSA)
           </button>
 
           <button
             onClick={() => setActiveTab('lloyds')}
-            className={`py-3.5 px-5 rounded-xl text-xs font-mono font-medium transition-all ${
-              activeTab === 'lloyds'
-                ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-400 hover:text-zinc-300'
-            }`}
+            className={`py-3 px-5 rounded-xl text-xs sm:text-sm font-medium tracking-normal transition-all ${activeTab === 'lloyds'
+                ? 'bg-zinc-900 text-white border border-zinc-700/80 shadow-lg'
+                : 'text-zinc-300 hover:text-zinc-200'
+              }`}
           >
             02. Lloyds British (Egypt)
           </button>
         </motion.div>
-        
+
 
         {/* ========================================================= */}
         {/* TAB 1: BAIT AL NOKHADA (FULL-WIDTH CINEMA CASE STUDY)     */}
@@ -204,68 +201,96 @@ export default function SeoCaseStudies() {
             className="space-y-24"
           >
 
-            {/* Overview & 8 Executive KPIs (100% Verified by Screenshots) */}
-            <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#0e0e12] to-[#08080a] border border-zinc-800 space-y-8">
+            {/* Overview & 8 Executive KPIs */}
+            <div className="relative p-6 sm:p-8 md:p-10 rounded-3xl bg-gradient-to-b from-[#111116] via-[#0a0a0d] to-[#070709] border border-zinc-800/90 shadow-[0_0_50px_-20px_rgba(79,70,229,0.22)] space-y-7 overflow-hidden">
+              {/* لمسة إضاءة علوية خفيفة */}
+              <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-[#4f46e5]/50 to-transparent" />
+
               <div>
-                <span className="text-[11px] font-mono text-[#4f46e5] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-indigo-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4f46e5]" />
                   Flagship Case Study • UAE Market Leader
                 </span>
-                <h2 className="text-2xl md:text-4xl font-bold text-white mt-1.5">
+                <h2 className="text-2xl md:text-3xl font-medium tracking-normal text-white mt-2">
                   Bait Al Nokhada Tents & Fabric Shades
                 </h2>
-                <p className="text-sm md:text-base text-zinc-400 mt-3 leading-relaxed max-w-4xl">
-                  One of the Middle East's largest manufacturing powerhouses with 26+ years of heritage. Complete Core Web Vitals speed overhaul, Google Search Console traffic scale, HTTP security hardening, and generative AI search authority across the UAE.
+                <p className="text-sm text-zinc-300/85 mt-2 leading-relaxed max-w-3xl">
+                  30+ years manufacturing leader in the UAE. Full Core Web Vitals speed overhaul, 6x GSC organic growth, HTTP security hardening, and #1 AI search citations.
                 </p>
               </div>
 
-              {/* 8 Headline KPIs (2 Rows x 4 Columns) */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-emerald-400">4.9s → 889ms</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">LCP Speed (-82% Faster)</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Grade E (36%) → Grade A (93%)</div>
+              {/* 8 Clean Monochrome KPIs with Subtle Accent Pills */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 pt-2">
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">LCP Speed</span>
+                    <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">-82%</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">4.9s → 889ms</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">Grade E (36%) → Grade A (93%)</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-white">+595%</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">Monthly Impressions</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">17.3K → 103K / Month</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">Impressions</span>
+                    <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">6x</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">+595%</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">17.3K → 103K / Month</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">Pos 21 → 8.5</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">Page 3 to Page 1</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">GSC Verified Avg Rank</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">Avg Position</span>
+                    <span className="text-[11px] font-medium text-indigo-300 bg-[#4f46e5]/15 px-2 py-0.5 rounded-md">Page 1</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">21 → 8.5</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">GSC Verified Avg Rank</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-400">Grade D → A</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">HTTP Security Headers</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">All 6 Headers Hardened</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">HTTP Security</span>
+                    <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">Hardened</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">Grade D → A</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">All 6 Headers Secured</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-emerald-400">+239%</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">GA4 Active Users</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">9.3K Users • Beat Median</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">GA4 Users</span>
+                    <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">Active</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">+239%</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">9.3K Users • Beat Median</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-white">+374.6%</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">Backlinks Growth</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">503 Active • Mangools Verified</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">Backlinks</span>
+                    <span className="text-[11px] font-medium text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded-md">503 Links</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">+374.6%</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">Mangools Verified Growth</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-400">Rank #1</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">UAE Commercial SERPs</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Google.ae & Bing Sitelinks</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">UAE SERPs</span>
+                    <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">Top Spot</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">Rank #1</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">Google.ae & Bing Sitelinks</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
-                  <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">#1 Cited</div>
-                  <div className="text-xs text-zinc-300 mt-1.5">Google AI Overviews</div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Arabic & English GEO</div>
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-medium text-zinc-300">AI Overviews</span>
+                    <span className="text-[11px] font-medium text-indigo-300 bg-[#4f46e5]/15 px-2 py-0.5 rounded-md">GEO</span>
+                  </div>
+                  <div className="text-lg sm:text-2xl font-semibold tracking-tight text-white">#1 Cited</div>
+                  <div className="text-[11px] text-zinc-300 mt-1.5">Arabic & English Answers</div>
                 </div>
               </div>
             </div>
@@ -275,14 +300,14 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                   Phase 01 / Core Web Vitals & Speed Engineering
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
-                  Speed Transformation: Cutting Load Time from 4.9s to 2.4s
+                  Speed Transformation: Cutting Load Time from 4.9s to 889ms
                 </h3>
-                <p className="text-xs md:text-sm text-zinc-400 mt-2 max-w-3xl">
-                  Eliminated render-blocking assets, optimized critical CSS, and compressed heavy media payloads to rescue mobile user experience and crawl efficiency.
+                <p className="text-xs md:text-sm text-zinc-300 mt-2 max-w-3xl">
+                  Eliminated render-blocking scripts and optimized critical CSS for sub-second mobile loading.
                 </p>
               </div>
 
@@ -322,14 +347,14 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                   Phase 02 / Organic Traffic & Visibility Explosion
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
                   6x Search Growth: Google Search Console, GA4 & SEMrush Proof
                 </h3>
-                <p className="text-xs md:text-sm text-zinc-400 mt-2 max-w-3xl">
-                  Full-resolution telemetry showing the journey from a stagnant Page 3 baseline in June 2024 to 103,000+ monthly impressions, 9.3K active GA4 users, and +1845% expansion in Saudi Arabia.
+                <p className="text-xs md:text-sm text-zinc-300 mt-2 max-w-3xl">
+                  Verified growth from Page 3 baseline in June 2024 to 103K+ monthly impressions and 9.3K active GA4 users.
                 </p>
               </div>
 
@@ -427,7 +452,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                   Phase 03 / Technical Security Hardening
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -465,7 +490,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                   Phase 04 / SERP Domination
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -536,7 +561,7 @@ export default function SeoCaseStudies() {
             {/* ===================================================== */}
             <section className="space-y-8">
               <div className="border-b border-zinc-800 pb-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                   Phase 05 / Generative Engine Optimization (GEO & AIO)
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold text-white">
@@ -594,126 +619,122 @@ export default function SeoCaseStudies() {
           </motion.div>
         )}
 
-        {/* ========================================================= */}
-        {/* TAB 2: LLOYDS BRITISH EGYPT (PREMIUM CINZEL/MONTSERRAT)    */}
+       {/* ========================================================= */}
+        {/* TAB 2: LLOYDS BRITISH EGYPT                               */}
         {/* ========================================================= */}
         {activeTab === 'lloyds' && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: luxuryEase }}
-            className="space-y-16"
-            style={{ fontFamily: 'var(--font-body-en), Montserrat, sans-serif' }}
+            transition={{ duration: 0.6, ease: luxuryEase }}
+            className="space-y-12 md:space-y-16"
           >
             
-            {/* 1. TOP HERO SECTION: WIDE & BREATHING LAYOUT WITH GSC FOCUS */}
-            <div className="relative p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0e0e12] via-[#09090b] to-black border border-zinc-800/80 shadow-[0_0_50px_-15px_rgba(255,46,126,0.15)] overflow-hidden">
+            {/* 1. TOP HERO SECTION */}
+            <div className="relative p-6 sm:p-8 md:p-12 rounded-3xl bg-gradient-to-b from-[#111116] via-[#09090b] to-[#070709] border border-zinc-800/90 shadow-[0_0_50px_-20px_rgba(79,70,229,0.2)] overflow-hidden">
               
-              {/* Background Ambient Glow */}
-              <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#4f46e5]/10 rounded-full blur-3xl pointer-events-none" />
+              {/* لمسة إضاءة علوية خفيفة */}
+              <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-[#4f46e5]/50 to-transparent" />
 
-              <div className="space-y-6 max-w-4xl">
+              <div className="space-y-5 max-w-4xl">
                 
-                {/* Meta Badge */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3.5 py-1 rounded-full bg-[#4f46e5]/15 border border-[#4f46e5]/30 text-[#4f46e5] font-mono text-xs font-semibold tracking-wider">
-                    CASE STUDY 02 • GOOGLE SEARCH CONSOLE AUDIT
+                {/* Meta Badges */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-full bg-[#4f46e5]/10 border border-[#4f46e5]/25 text-indigo-300 text-[11px] sm:text-xs font-medium tracking-normal">
+                    Case Study 02 • Google Search Console Audit
                   </span>
-                  <span className="px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs">
+                  <span className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-medium tracking-normal">
                     Industrial B2B Lifting Safety
                   </span>
                 </div>
 
-                {/* Main Heading using Cinzel */}
-                <h2 
-                  className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                >
+                {/* Main Heading */}
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white leading-snug">
                   Statutory Lifting Equipment Inspection & Organic Search Revival
                 </h2>
 
-                {/* Subtitle using Montserrat */}
-                <p className="text-sm md:text-base text-zinc-400 leading-relaxed font-normal max-w-3xl">
+                {/* Subtitle */}
+                <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed max-w-3xl">
                   Re-engineering search discoverability for Egypt's leading accredited lifting inspection body. Resolving technical crawl debt, index bloat, and capturing enterprise RFPs via Google Search Console optimization.
                 </p>
 
                 {/* Live Quick KPI Pills */}
-                <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-mono text-zinc-400">
+                <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-300">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <span>Google Search Console Verified</span>
                   </div>
-                  <div>•</div>
-                  <div>Coverage: Greater Cairo & Suez Canal Ports</div>
-                  <div>•</div>
-                  <div className="text-emerald-400 font-bold">100% Crawl Sanitization</div>
+                  <span className="hidden sm:inline text-zinc-600">•</span>
+                  <span>Coverage: Greater Cairo & Suez Canal Ports</span>
+                  <span className="hidden sm:inline text-zinc-600">•</span>
+                  <span className="text-emerald-400 font-medium">100% Crawl Sanitization</span>
                 </div>
 
               </div>
 
-              {/* ALL 3 FULL-WIDTH SCREENSHOTS STACKED */}
-              <div className="mt-12 space-y-12">
+              {/* ALL FULL-WIDTH SCREENSHOTS STACKED */}
+              <div className="mt-10 md:mt-12 space-y-10 md:space-y-12">
 
                 {/* Image 1: Google Search Console 6-Month Growth */}
                 <div>
-                  <div className="flex items-center justify-between pb-3 text-xs font-mono text-zinc-400 border-b border-zinc-800">
-                    <span className="flex items-center gap-2 text-zinc-300">
-                      <span>Google Search Console: 6-Month Organic Clicks & Impressions Surge (+108% Impressions)</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 text-xs text-zinc-300 border-b border-zinc-800">
+                    <span>
+                      Google Search Console: 6-Month Organic Clicks & Impressions Surge (+108% Impressions)
                     </span>
-                    <span
+                    <button
+                      type="button"
                       onClick={() => openLightbox(getImgSrc('last 6th vs. previos 6th.jpg'))}
-                      className="text-[#4f46e5] hover:underline cursor-pointer"
+                      className="self-start sm:self-auto text-indigo-300 hover:text-white underline underline-offset-4 transition-colors shrink-0"
                     >
-                      Click image to inspect full report ↗
-                    </span>
+                      Inspect Full HD ↗
+                    </button>
                   </div>
 
                   <div
                     onClick={() => openLightbox(getImgSrc('last 6th vs. previos 6th.jpg'))}
-                    className="w-full mt-4 rounded-2xl overflow-hidden border border-zinc-800/90 bg-zinc-950 cursor-zoom-in group shadow-2xl"
+                    className="w-full mt-4 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 cursor-zoom-in group shadow-2xl"
                   >
                     <img
                       src={getImgSrc('last 6th vs. previos 6th.jpg')}
                       alt="Lloyds British Google Search Console 6-Month Comparison"
                       className="w-full h-auto block object-contain group-hover:scale-[1.005] transition-transform duration-500"
                     />
-                    <div className="px-5 py-3 bg-zinc-950/95 border-t border-zinc-800 flex flex-wrap justify-between items-center gap-2">
-                      <span className="text-xs font-mono text-zinc-300">
+                    <div className="px-4 sm:px-5 py-3 bg-zinc-950 border-t border-zinc-800 flex flex-wrap justify-between items-center gap-2">
+                      <span className="text-xs text-zinc-200 leading-relaxed">
                         Clicks: 2.62K → 4.87K (+85.9%) • Impressions: 108K → 225K (+108.3%) • Avg Pos: 22.3 → 17.9
                       </span>
-                      <span className="text-xs font-mono text-[#4f46e5]">Zoom HD ↗</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Image 2: Performance Index & Visibility Index */}
                 <div>
-                  <div className="flex items-center justify-between pb-3 text-xs font-mono text-zinc-400 border-b border-zinc-800">
-                    <span className="flex items-center gap-2 text-zinc-300">
-                      <span>SERP Visibility & Performance Index Trajectory (+413.93% Performance Growth)</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 text-xs text-zinc-300 border-b border-zinc-800">
+                    <span>
+                      SERP Visibility & Performance Index Trajectory (+413.93% Performance Growth)
                     </span>
-                    <span
-                      onClick={() => openLightbox(getImgSrc('performance ( last period).jpg'))}
-                      className="text-[#4f46e5] hover:underline cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(getImgSrc('performance ( last period).webp'))}
+                      className="self-start sm:self-auto text-indigo-300 hover:text-white underline underline-offset-4 transition-colors shrink-0"
                     >
-                      Click image to inspect full report ↗
-                    </span>
+                      Inspect Full HD ↗
+                    </button>
                   </div>
 
                   <div
                     onClick={() => openLightbox(getImgSrc('performance ( last period).webp'))}
-                    className="w-full mt-4 rounded-2xl overflow-hidden border border-zinc-800/90 bg-zinc-950 cursor-zoom-in group shadow-2xl"
+                    className="w-full mt-4 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 cursor-zoom-in group shadow-2xl"
                   >
                     <img
                       src={getImgSrc('performance ( last period).webp')}
                       alt="Lloyds British Performance Index and Visibility"
                       className="w-full h-auto block object-contain group-hover:scale-[1.005] transition-transform duration-500"
                     />
-                    <div className="px-5 py-3 bg-zinc-950/95 border-t border-zinc-800 flex flex-wrap justify-between items-center gap-2">
-                      <span className="text-xs font-mono text-zinc-300">
+                    <div className="px-4 sm:px-5 py-3 bg-zinc-950 border-t border-zinc-800 flex flex-wrap justify-between items-center gap-2">
+                      <span className="text-xs text-zinc-200 leading-relaxed">
                         Performance Index: 17.83/100 (+413.93%) • Visibility Index: 5.39/100 (+232.43%)
                       </span>
-                      <span className="text-xs font-mono text-[#4f46e5]">Zoom HD ↗</span>
                     </div>
                   </div>
                 </div>
@@ -722,93 +743,84 @@ export default function SeoCaseStudies() {
 
             </div>
 
-            {/* 2. THE 4 DETAILED EDITORIAL SECTIONS (OPEN & BEAUTIFUL TYPOGRAPHY) */}
-            <div className="p-8 md:p-14 rounded-3xl bg-[#0a0a0c] border border-zinc-900 space-y-14">
+            {/* 2. THE 5 EDITORIAL SECTIONS */}
+            <div className="p-6 sm:p-8 md:p-12 rounded-3xl bg-[#09090b] border border-zinc-800/80 space-y-10 md:space-y-12">
               
               {/* SECTION 1: ABOUT */}
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="space-y-4 pb-12 border-b border-zinc-900"
+                className="space-y-3 pb-10 border-b border-zinc-900"
               >
-                <div className="text-xs font-mono uppercase tracking-widest text-[#4f46e5]">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   01 / Enterprise Context
                 </div>
-                <h3 
-                  className="text-2xl md:text-3xl font-bold text-white tracking-wide"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                >
+                <h3 className="text-xl sm:text-2xl font-medium tracking-normal text-white">
                   Statutory Engineering & NDT Testing Authority
                 </h3>
-                <p className="text-sm md:text-base text-zinc-400 leading-relaxed font-normal max-w-4xl">
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-4xl">
                   Lloyds British Egypt operates as an accredited engineering authority providing proof-load testing, offshore container certification, nondestructive testing (NDT), and specialized safety training. The company relies fundamentally on Google Search Console to capture enterprise procurement leads from multinational petroleum companies, maritime shipyards, and heavy manufacturing hubs.
                 </p>
               </motion.div>
 
               {/* SECTION 2: THE CHALLENGE */}
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="space-y-4 pb-12 border-b border-zinc-900"
+                className="space-y-3 pb-10 border-b border-zinc-900"
               >
-                <div className="text-xs font-mono uppercase tracking-widest text-red-400">
+                <div className="text-xs font-medium uppercase tracking-wider text-red-400/90">
                   02 / The Challenge & Baseline
                 </div>
-                <h3 
-                  className="text-2xl md:text-3xl font-bold text-white tracking-wide"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                >
+                <h3 className="text-xl sm:text-2xl font-medium tracking-normal text-white">
                   Low Page-1 Visibility for Core Commercial Inspection Services
                 </h3>
-                <p className="text-sm md:text-base text-zinc-400 leading-relaxed font-normal max-w-4xl">
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-4xl">
                   Initial Google Search Console and Mangools reports showed the site sitting at an average position of 22.3 (Page 3 on Google). Core commercial service pages—such as heavy lifting equipment testing, crane inspections, and safety certifications—were hidden from procurement managers due to duplicate page titles, weak internal linking between service categories, and poorly aligned search terms.
                 </p>
               </motion.div>
 
               {/* SECTION 3: WORK PILLARS */}
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="space-y-6 pb-12 border-b border-zinc-900"
+                className="space-y-5 pb-10 border-b border-zinc-900"
               >
-                <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   03 / Action Plan & Technical Execution
                 </div>
-                <h3 
-                  className="text-2xl md:text-3xl font-bold text-white tracking-wide"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                >
+                <h3 className="text-xl sm:text-2xl font-medium tracking-normal text-white">
                   Index Cleanup, Page Optimization & Internal Link Architecture
                 </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                  <div className="p-6 rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-zinc-700 transition-colors">
-                    <div className="text-base font-bold text-white mb-2">1. Duplicate URL & Index Cleanup</div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 pt-2">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                    <div className="text-sm sm:text-base font-medium text-white mb-2">1. Duplicate URL & Index Cleanup</div>
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       Consolidated duplicate URL parameters using strict canonical tags, cleaned up broken links, and submitted a streamlined XML sitemap to Google Search Console.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-zinc-700 transition-colors">
-                    <div className="text-base font-bold text-white mb-2">2. Service Page Titles & Meta Alignment</div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                    <div className="text-sm sm:text-base font-medium text-white mb-2">2. Service Page Titles & Meta Alignment</div>
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       Rewrote page titles (Titles & H1s) and meta descriptions across core inspection pages to match the exact commercial queries used by B2B buyers and factory managers.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-zinc-700 transition-colors">
-                    <div className="text-base font-bold text-white mb-2">3. Structured Data (Schema Markup)</div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                    <div className="text-sm sm:text-base font-medium text-white mb-2">3. Structured Data (Schema Markup)</div>
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       Implemented clean JSON-LD schema markup defining the company's accredited inspection services, safety standards, and testing branches for search engines.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-zinc-700 transition-colors">
-                    <div className="text-base font-bold text-white mb-2">4. Internal Linking & Industrial Hub Targeting</div>
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed font-normal">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90 hover:border-zinc-700 transition-colors">
+                    <div className="text-sm sm:text-base font-medium text-white mb-2">4. Internal Linking & Industrial Hub Targeting</div>
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       Built structured internal links to pass authority to high-value service pages while strengthening regional search relevance across 10th of Ramadan, Sadat City, Alexandria, and Suez.
                     </p>
                   </div>
@@ -816,11 +828,11 @@ export default function SeoCaseStudies() {
               </motion.div>
 
               {/* SECTION 4: APPLIED MODULES TAGS */}
-              <div className="space-y-4 pb-12 border-b border-zinc-900">
-                <div className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+              <div className="space-y-4 pb-10 border-b border-zinc-900">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   04 / Technical Stack & Frameworks
                 </div>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {[
                     'Google Search Console Audit',
                     'Crawl Budget Optimization',
@@ -829,11 +841,11 @@ export default function SeoCaseStudies() {
                     'JSON-LD Schema Markup',
                     'Core Web Vitals Engineering',
                     'Industrial Query Optimization',
-                    'Internal Equity Flow'
+                    'Internal Equity Flow',
                   ].map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800/90 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#4f46e5]/50 hover:bg-[#4f46e5]/5 transition-all cursor-default"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#0d0d10] border border-zinc-800 text-xs font-medium text-zinc-200 hover:border-zinc-600 transition-colors"
                     >
                       {tag}
                     </span>
@@ -843,49 +855,55 @@ export default function SeoCaseStudies() {
 
               {/* SECTION 5: PERFORMANCE IMPACT & GSC METRICS */}
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="space-y-6"
+                className="space-y-5"
               >
-                <div className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   05 / Validated Outcomes & Metrics
                 </div>
-                <h3 
-                  className="text-2xl md:text-3xl font-bold text-white tracking-wide"
-                  style={{ fontFamily: 'var(--font-heading-en), Cinzel, serif' }}
-                >
+                <h3 className="text-xl sm:text-2xl font-medium tracking-normal text-white">
                   Measurable Traffic Quality & Indexing Authority
                 </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-                  <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-                    <div className="text-4xl font-mono font-bold text-white">+108.3%</div>
-                    <div className="text-xs text-zinc-400 font-mono mt-2">6-Month Impressions Surge</div>
-                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-2">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-medium text-zinc-300">6-Month Impressions</span>
+                      <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">2x Surge</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">+108.3%</div>
+                    <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                       Expanded search impressions from 108K to 225K while improving average position from 22.3 to 17.9.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-                    <div className="text-4xl font-mono font-bold text-emerald-400">+413.9%</div>
-                    <div className="text-xs text-zinc-400 font-mono mt-2">Performance Index Growth</div>
-                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-medium text-zinc-300">Performance Index</span>
+                      <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">Verified</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">+413.9%</div>
+                    <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                       Verified climb in Mangools Performance Index (17.83/100) and Visibility Index (+232.4%) across B2B inspection terms.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-                    <div className="text-4xl font-mono font-bold text-[#4f46e5]">+85.9%</div>
-                    <div className="text-xs text-zinc-400 font-mono mt-2">Organic Clicks Expansion</div>
-                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0d10] border border-zinc-800/90">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-medium text-zinc-300">Organic Clicks</span>
+                      <span className="text-[11px] font-medium text-indigo-300 bg-[#4f46e5]/15 border border-[#4f46e5]/25 px-2 py-0.5 rounded-md">B2B Leads</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">+85.9%</div>
+                    <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                       Nearly doubled qualified organic clicks from 2.62K to 4.87K within a 6-month comparison window.
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 text-xs font-mono text-zinc-600">
-                  - Performance verified via Google Search Console impressions tracking and technical audit crawl diagnostic records.
+                <div className="pt-2 text-xs text-zinc-400">
+                  Performance verified via Google Search Console impressions tracking and technical audit crawl diagnostic records.
                 </div>
               </motion.div>
 
@@ -894,7 +912,7 @@ export default function SeoCaseStudies() {
           </motion.div>
         )}
 
-        </main>
+      </main>
 
       {/* INTERACTIVE ZOOM LIGHTBOX MODAL */}
       {lightboxImg && (
