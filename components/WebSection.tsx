@@ -20,7 +20,7 @@ export default function WebSection() {
             <div>
               <div className="flex items-center justify-between mb-3 text-xs font-mono text-amber-400">
                 <span>Headless Architecture</span>
-                <span className="text-zinc-500">Live on Vercel</span>
+                <span className="text-zinc-400">Live on Vercel</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Pavilia — B2B Modular Architecture</h3>
               <p className="text-xs text-zinc-400 leading-relaxed mb-6">
@@ -40,7 +40,7 @@ export default function WebSection() {
             <div>
               <div className="flex items-center justify-between mb-3 text-xs font-mono text-amber-400">
                 <span>Enterprise Real Estate</span>
-                <span className="text-zinc-500">Production</span>
+                <span className="text-zinc-400">Production</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Turnkey Sales Centers Platform</h3>
               <p className="text-xs text-zinc-400 leading-relaxed mb-6">

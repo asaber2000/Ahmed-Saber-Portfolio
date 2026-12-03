@@ -165,7 +165,7 @@ export default function ArabicWebEngineeringPage() {
         {/* رابط العودة */}
         <Link
           href="/ar"
-          className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors mb-10"
         >
           <span>→</span>
           <span>العودة إلى الرئيسية</span>
@@ -232,7 +232,7 @@ export default function ArabicWebEngineeringPage() {
 
             {/* شريط التقنيات الأساسية */}
             <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-zinc-400 border-t border-zinc-850">
-              <span className="text-zinc-500">التقنيات الأساسية:</span>
+              <span className="text-zinc-400">التقنيات الأساسية:</span>
               {['React & Next.js', 'Node.js', 'Sanity Headless CMS', 'Vercel', 'WordPress & Template Kits', 'Rank Math SEO', 'عربي / إنجليزي (AR/EN)'].map(
                 (item, i) => (
                   <span

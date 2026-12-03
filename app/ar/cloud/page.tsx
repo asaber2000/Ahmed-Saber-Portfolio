@@ -259,7 +259,7 @@ const cloudProjects: CloudProject[] = [
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   Cloud-based SEO Dashboard.py
                 </span>
-                <span className="text-zinc-500 text-[11px]">Python 3.x</span>
+                <span className="text-zinc-400 text-[11px]">Python 3.x</span>
               </div>
 
               <pre className="font-mono text-[11px] md:text-xs leading-relaxed text-zinc-200 overflow-x-auto scrollbar-thin max-h-[380px]">
@@ -408,7 +408,7 @@ for index, row in df.iterrows():
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   lambda_function.py
                 </span>
-                <span className="text-zinc-500 text-[11px]">Python 3.x</span>
+                <span className="text-zinc-400 text-[11px]">Python 3.x</span>
               </div>
 
               <pre className="font-mono text-[11px] md:text-xs leading-relaxed text-zinc-200 overflow-x-auto scrollbar-thin max-h-[420px]">
@@ -510,7 +510,7 @@ def lambda_handler(event, context):
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   auto_uploader.py
                 </span>
-                <span className="text-zinc-500 text-[11px]">Python 3.x</span>
+                <span className="text-zinc-400 text-[11px]">Python 3.x</span>
               </div>
 
               <pre className="font-mono text-[11px] md:text-xs leading-relaxed text-zinc-200 overflow-x-auto scrollbar-thin max-h-[380px]">
@@ -1089,7 +1089,7 @@ if __name__ == "__main__":
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   lambda_function.py
                 </span>
-                <span className="text-zinc-500 text-[11px]">Python 3.x</span>
+                <span className="text-zinc-400 text-[11px]">Python 3.x</span>
               </div>
 
               <pre className="font-mono text-[11px] md:text-xs leading-relaxed text-zinc-200 overflow-x-auto scrollbar-thin max-h-[460px]">
@@ -1462,7 +1462,7 @@ def lambda_handler(event, context):
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   lambda_function.py
                 </span>
-                <span className="text-zinc-500 text-[11px]">Python 3.x</span>
+                <span className="text-zinc-400 text-[11px]">Python 3.x</span>
               </div>
 
               <pre className="font-mono text-[11px] md:text-xs leading-relaxed text-zinc-200 overflow-x-auto scrollbar-thin max-h-[440px]">
@@ -1645,7 +1645,7 @@ export default function ArabicCloudEngineeringPage() {
         {/* رابط العودة */}
         <Link
           href="/ar"
-          className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors mb-10"
         >
           <span>→</span>
           <span>العودة إلى الرئيسية</span>
@@ -1715,7 +1715,7 @@ export default function ArabicCloudEngineeringPage() {
                 أبرز مشاريع البنية السحابية على AWS
               </h2>
             </div>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-zinc-400">
               اضغط على أي مشروع لاستعراض التوثيق التقني الكامل ومراحل التنفيذ ↖
             </p>
           </motion.div>
@@ -1794,7 +1794,7 @@ export default function ArabicCloudEngineeringPage() {
 
                 {/* التقنيات المستخدمة */}
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-850">
-                  <span className="text-xs text-zinc-500 ml-2">التقنيات المستخدمة:</span>
+                  <span className="text-xs text-zinc-400 ml-2">التقنيات المستخدمة:</span>
                   {project.techStack.map((tech, tIdx) => (
                     <span
                       key={tIdx}

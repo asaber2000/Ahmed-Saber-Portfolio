@@ -23,7 +23,7 @@ const leftColumnItems: EducationItem[] = [
     title: 'بكالوريوس التجارة (Bachelor of Commerce)',
     issuer: 'جامعة عين شمس — Ain Shams University',
     year: '2022',
-    badge: 'درجة أكاديمية',
+    badge: 'شهادة جامعية',
   },
   {
     title: 'AI Search: Understanding and tracking visibility with SE Ranking’s toolkit',
@@ -124,7 +124,7 @@ export default function ArabicEducationSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.55, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-        className="group pb-6 border-b border-zinc-900/80 last:border-b-0 last:pb-0 flex items-start justify-between gap-4 text-right"
+        className="group pb-5 border-b border-zinc-900/80 last:border-b-0 last:pb-0 flex items-start justify-between gap-4 text-right"
       >
         <div className="flex-1 min-w-0">
           {hasSingleLink ? (
@@ -134,25 +134,25 @@ export default function ArabicEducationSection() {
               rel="noopener noreferrer"
               className="block"
             >
-              <div dir="auto" className="text-base md:text-[17px] font-bold text-white group-hover:text-zinc-200 transition-colors leading-snug text-right">
+              <div dir="auto" className="text-[15px] sm:text-base md:text-[17px] font-medium tracking-normal text-white/95 group-hover:text-white transition-colors leading-snug text-right">
                 {item.title}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-sm text-zinc-500">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-[13px] text-zinc-400 tracking-normal">
                 <span dir="auto">{item.issuer}</span>
                 <span>•</span>
-                <span className="text-xs text-zinc-400 group-hover:text-white underline underline-offset-4 decoration-zinc-700 group-hover:decoration-white transition-colors">
+                <span className="text-zinc-300 group-hover:text-white underline underline-offset-4 decoration-zinc-700 group-hover:decoration-white transition-colors">
                   عرض الشهادة ↖
                 </span>
               </div>
             </a>
           ) : (
             <div>
-              <div dir="auto" className="text-base md:text-[17px] font-bold text-white leading-snug text-right">
+              <div dir="auto" className="text-[15px] sm:text-base md:text-[17px] font-medium tracking-normal text-white/95 leading-snug text-right">
                 {item.title}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-sm text-zinc-500">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-[13px] text-zinc-400 tracking-normal">
                 <span dir="auto">{item.issuer}</span>
 
                 {hasMultipleLinks &&
@@ -164,7 +164,7 @@ export default function ArabicEducationSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         dir="ltr"
-                        className="font-mono text-xs text-zinc-400 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-white transition-colors"
+                        className="text-zinc-300 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-white transition-colors"
                       >
                         {cred.label} ↗
                       </a>
@@ -174,7 +174,7 @@ export default function ArabicEducationSection() {
                 {!hasMultipleLinks && item.badge && (
                   <>
                     <span>•</span>
-                    <span className="text-xs text-zinc-500">{item.badge}</span>
+                    <span className="text-zinc-300">{item.badge}</span>
                   </>
                 )}
               </div>
@@ -182,7 +182,7 @@ export default function ArabicEducationSection() {
           )}
         </div>
 
-        <div className="text-xs md:text-sm font-mono text-zinc-500 group-hover:text-zinc-300 transition-colors shrink-0 pt-0.5">
+        <div className="text-xs md:text-[13px] text-zinc-400 group-hover:text-zinc-300 tracking-normal transition-colors shrink-0 pt-0.5">
           {item.year}
         </div>
       </motion.div>
@@ -203,44 +203,51 @@ export default function ArabicEducationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16 text-right"
+          className="mb-12 md:mb-16 text-right"
         >
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white/95">
             التعليم والشهادات المعتمدة<span className="text-[#4f46e5]">.</span>
           </h2>
-          <p className="text-sm md:text-base text-zinc-400 mt-3 font-normal leading-relaxed">
+          <p className="text-[13px] md:text-sm text-zinc-400 mt-2 tracking-normal leading-relaxed">
             التأهيل الأكاديمي، والشهادات المعتمدة في الحوسبة السحابية من AWS و Google Cloud، وتحسين محركات البحث.
           </p>
         </motion.div>
+
         {/* شبكة العمودين */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
           
           {/* العمود 01: التأهيل الأكاديمي والسيو و GEO */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-medium text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between"
+              className="text-[11px] sm:text-xs font-medium tracking-normal text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between gap-3"
             >
-              <span>01 / التأهيل الأكاديمي، السيو و GEO</span>
-              <span className="text-zinc-500 font-normal">7 شهادات</span>
+              <span>01 / الدراسة الجامعية، السيو و GEO</span>
+              <span className="text-zinc-400 shrink-0">7 شهادات</span>
             </motion.div>
             
-            <div className="space-y-6">
+            <div className="space-y-5">
               {leftColumnItems.map((item, idx) => renderCredentialRow(item, idx))}
             </div>
           </div>
 
           {/* العمود 02: الحوسبة السحابية والأتمتة */}
-          <div className="space-y-6">
-            <div className="text-xs font-medium text-zinc-300 pb-3 border-b border-zinc-800 flex items-center justify-between">
-              <span>02 / الحوسبة السحابية والأتمتة البرمجية</span>
-              <span className="text-zinc-500 font-normal">6 شهادات</span>
-            </div>
+          <div className="space-y-5">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[11px] sm:text-xs font-medium tracking-normal text-zinc-300 pb-3 border-b border-zinc-800 flex items-center justify-between gap-3"
+            >
+              <span>02 / الحوسبة السحابية والأتمتة</span>
+              <span className="text-zinc-400 shrink-0">6 شهادات</span>
+            </motion.div>
             
-            <div className="space-y-6">
+            <div className="space-y-5">
               {rightColumnItems.map((item, idx) => renderCredentialRow(item, idx))}
             </div>
           </div>

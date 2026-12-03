@@ -3,63 +3,107 @@
 import React, { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
-export default function ArabicFooter() {
-  // حالة لعبة X-O التفاعلية
-  const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
-  const [isXNext, setIsXNext] = useState<boolean>(true);
-  const [winner, setWinner] = useState<string | null>(null);
+// غيّر الدومين هنا فقط عندما تستقر على الدومين النهائي
+const SITE_DOMAIN = 'ahmedsaber.dev/';
 
-  // حساب الفائز
-  const checkWinner = (squares: (string | null)[]) => {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6],
-    ];
-    for (let i = 0; i < lines.length; i++) {
-      const [a, b, c] = lines[i];
-      if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-        return squares[a];
+// خوارزمية Minimax لجعل اللعبة ذكية وصعبة الهزيمة
+function evaluateWinner(squares: (string | null)[]): string | null {
+  const lines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ];
+  for (const [a, b, c] of lines) {
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a];
+    }
+  }
+  return squares.includes(null) ? null : 'Tie';
+}
+
+function minimax(board: (string | null)[], depth: number, isMaximizing: boolean): number {
+  const result = evaluateWinner(board);
+  if (result === 'O') return 10 - depth;
+  if (result === 'X') return depth - 10;
+  if (result === 'Tie') return 0;
+
+  if (isMaximizing) {
+    let bestScore = -Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === null) {
+        board[i] = 'O';
+        const score = minimax(board, depth + 1, false);
+        board[i] = null;
+        bestScore = Math.max(score, bestScore);
       }
     }
-    return squares.includes(null) ? null : 'Tie';
-  };
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === null) {
+        board[i] = 'X';
+        const score = minimax(board, depth + 1, true);
+        board[i] = null;
+        bestScore = Math.min(score, bestScore);
+      }
+    }
+    return bestScore;
+  }
+}
+
+function getBestMove(board: (string | null)[]): number {
+  let bestScore = -Infinity;
+  let move = -1;
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === null) {
+      board[i] = 'O';
+      const score = minimax(board, 0, false);
+      board[i] = null;
+      if (score > bestScore) {
+        bestScore = score;
+        move = i;
+      }
+    }
+  }
+  return move;
+}
+
+export default function ArabicFooter() {
+  const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
+  const [isThinking, setIsThinking] = useState<boolean>(false);
+  const [winner, setWinner] = useState<string | null>(null);
 
   const handleClick = (index: number) => {
-    if (board[index] || winner) return;
+    if (board[index] || winner || isThinking) return;
 
     const newBoard = [...board];
     newBoard[index] = 'X';
     setBoard(newBoard);
 
-    const win = checkWinner(newBoard);
+    const win = evaluateWinner(newBoard);
     if (win) {
       setWinner(win);
       return;
     }
 
-    // حركة الذكاء الاصطناعي التلقائية السريعة (O)
-    setIsXNext(false);
+    setIsThinking(true);
     setTimeout(() => {
-      const emptyIndices = newBoard
-        .map((val, idx) => (val === null ? idx : null))
-        .filter((val): val is number => val !== null);
-
-      if (emptyIndices.length > 0) {
-        const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-        newBoard[randomIndex] = 'O';
+      const bestMove = getBestMove([...newBoard]);
+      if (bestMove !== -1) {
+        newBoard[bestMove] = 'O';
         setBoard([...newBoard]);
-        const nextWin = checkWinner(newBoard);
+        const nextWin = evaluateWinner(newBoard);
         if (nextWin) setWinner(nextWin);
       }
-      setIsXNext(true);
-    }, 350);
+      setIsThinking(false);
+    }, 300);
   };
 
   const resetGame = () => {
     setBoard(Array(9).fill(null));
     setWinner(null);
-    setIsXNext(true);
+    setIsThinking(false);
   };
 
   const scrollToTop = () => {
@@ -69,36 +113,36 @@ export default function ArabicFooter() {
   return (
     <footer
       dir="rtl"
-      className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#4f46e5] selection:text-white"
+      className="relative w-full bg-black text-white border-t border-zinc-900 pt-16 md:pt-20 pb-24 selection:bg-[#4f46e5] selection:text-white"
     >
-      <div className="max-w-5xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-start gap-12">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-12">
         
-        {/* العمود الأيمن: الهوية، روابط التواصل، وعداد الزوار */}
-        <div className="flex-1 space-y-6 text-right">
+        {/* العمود الأيمن: الهوية، روابط التواصل، وعداد الزوار (متوسّط على الموبايل) */}
+        <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-right space-y-5">
           
-          {/* الشعار */}
-          <div dir="ltr" className="flex items-center justify-end gap-2">
-            <div className="relative w-4 h-4">
-              <span className="absolute top-0 left-0 w-3 h-3 bg-zinc-600 rounded-sm"></span>
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#4f46e5] rounded-sm"></span>
+          {/* الشعار والدومين */}
+          <div dir="ltr" className="flex items-center justify-center md:justify-end gap-2.5">
+            <div className="relative w-4 h-4 shrink-0">
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-[2px]" />
+              <span className="absolute top-0 left-0 w-3 h-3 bg-[#4f46e5] rounded-[2px]" />
             </div>
-            <span className="text-lg md:text-xl font-bold tracking-tight text-white font-mono">
-              ahmedsaber.dev/
+            <span className="text-lg md:text-xl font-medium tracking-normal text-white">
+              {SITE_DOMAIN}
             </span>
           </div>
 
-          <p className="text-xs md:text-sm text-zinc-400 max-w-sm leading-relaxed">
+          <p className="text-[13px] md:text-sm text-zinc-400 tracking-normal max-w-sm leading-relaxed">
             تحسين محركات البحث التقني (SEO)، والظهور في محركات الذكاء الاصطناعي (GEO)، وهندسة تطبيقات الويب الحديثة — بواسطة أحمد صابر.
           </p>
 
           {/* أيقونات التواصل الاجتماعي */}
-          <div className="flex items-center gap-5 text-zinc-400">
+          <div className="flex items-center justify-center md:justify-start gap-5 text-zinc-400 pt-1">
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ahmedsaber-seo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="حساب LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -111,7 +155,7 @@ export default function ArabicFooter() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="حساب GitHub"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -124,7 +168,7 @@ export default function ArabicFooter() {
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="حساب X"
             >
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -135,7 +179,7 @@ export default function ArabicFooter() {
             {/* Email */}
             <a
               href="mailto:contact@ahmedsaber.dev"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="البريد الإلكتروني"
             >
               <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -145,23 +189,22 @@ export default function ArabicFooter() {
             </a>
           </div>
 
-          {/* عداد الزوار */}
-          <div className="pt-4 text-xs md:text-sm text-zinc-400">
-            أنت الزائر رقم{' '}
-            <span dir="ltr" className="font-mono font-bold text-white tracking-wide inline-block">
-              248,190
-            </span>
+          {/* التقنيات وحقوق الملكية */}
+          <div className="pt-2 text-xs md:text-[13px] text-zinc-500 tracking-normal">
+            مبني بـ <span className="text-zinc-300">Next.js</span> و{' '}
+            <span className="text-zinc-300">TypeScript</span> • © 2026 أحمد صابر
           </div>
-        </div>
+          </div>
 
-        {/* العمود الأيسر: لعبة X-O التفاعلية */}
-        <div className="flex flex-col items-start md:items-end w-full md:w-auto">
-          <div className="text-xs md:text-sm text-zinc-400 mb-4 flex items-center gap-2">
+        {/* العمود الأيسر: لعبة X-O التفاعلية (متوسّطة على الموبايل) */}
+        <div className="flex flex-col items-center md:items-end w-full md:w-auto">
+          <div className="text-[13px] md:text-sm text-zinc-400 mb-4 tracking-normal flex items-center gap-2">
             <span>بالمناسبة، هل يمكنك الفوز عليّ؟ :)</span>
             {winner && (
               <button
+                type="button"
                 onClick={resetGame}
-                className="text-xs text-[#4f46e5] underline underline-offset-2 mr-1 hover:text-white transition-colors"
+                className="text-xs font-medium text-[#4f46e5] hover:text-white underline underline-offset-4 transition-colors mr-1"
               >
                 إعادة اللعب
               </button>
@@ -169,19 +212,19 @@ export default function ArabicFooter() {
           </div>
 
           {/* شبكة لعبة X-O */}
-          <div dir="ltr" className="relative w-44 h-44 grid grid-cols-3 grid-rows-3 border-collapse">
-            {/* خطوط الشبكة */}
-            <div className="absolute left-1/3 top-0 bottom-0 w-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute right-1/3 top-0 bottom-0 w-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute top-1/3 left-0 right-0 h-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute bottom-1/3 left-0 right-0 h-[1px] bg-zinc-800 pointer-events-none" />
+          <div dir="ltr" className="relative w-44 h-44 grid grid-cols-3 grid-rows-3">
+            <div className="absolute left-1/3 top-0 bottom-0 w-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute right-1/3 top-0 bottom-0 w-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute top-1/3 left-0 right-0 h-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute bottom-1/3 left-0 right-0 h-px bg-zinc-800 pointer-events-none" />
 
             {board.map((cell, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleClick(idx)}
                 aria-label={`خانة ${idx + 1}`}
-                className="w-full h-full flex items-center justify-center font-mono text-xl font-bold transition-colors hover:bg-zinc-950/40"
+                className="w-full h-full flex items-center justify-center text-xl font-medium tracking-normal transition-colors hover:bg-zinc-950/60"
               >
                 {cell === 'X' && <span className="text-[#4f46e5]">X</span>}
                 {cell === 'O' && <span className="text-zinc-200">O</span>}
@@ -190,12 +233,12 @@ export default function ArabicFooter() {
           </div>
 
           {winner && (
-            <div className="mt-2.5 text-xs font-medium text-[#4f46e5]">
+            <div className="mt-3 text-xs font-medium tracking-normal text-zinc-300">
               {winner === 'Tie'
                 ? 'تعادل! جولة متكافئة 🤝'
-                : winner === 'X'
-                ? 'مبروك! لقد فزت (X) 🎉'
-                : 'فاز الذكاء الاصطناعي (O) 🤖'}
+                : winner === 'O'
+                ? 'فزت أنا هذه المرة! جولة أخرى؟'
+                : 'مذهل، لقد فزت عليّ!'}
             </div>
           )}
         </div>
@@ -204,8 +247,9 @@ export default function ArabicFooter() {
 
       {/* زر الصعود لأعلى الصفحة */}
       <button
+        type="button"
         onClick={scrollToTop}
-        className="fixed bottom-8 left-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+        className="fixed bottom-8 left-8 z-50 w-10 h-10 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
         aria-label="العودة إلى الأعلى"
       >
         <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#4f46e5] transition-colors" />

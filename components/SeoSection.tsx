@@ -59,7 +59,7 @@ export default function SeoSection() {
                   <span className="font-sans font-medium text-sm text-white">{item.keyword}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="hidden sm:inline text-zinc-500 text-[11px]">{item.intent}</span>
+                  <span className="hidden sm:inline text-zinc-400 text-[11px]">{item.intent}</span>
                   <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
                     {item.rank}
                   </span>

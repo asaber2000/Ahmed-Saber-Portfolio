@@ -2,95 +2,143 @@
 
 import React, { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
-export default function Footer() {
-  // حالة لعبة Tic-Tac-Toe التفاعلية
 
-  const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
-  const [isXNext, setIsXNext] = useState<boolean>(true);
-  const [winner, setWinner] = useState<string | null>(null);
-  // حساب الفائز
-  const checkWinner = (squares: (string | null)[]) => {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6]
-    ];
-    for (let i = 0; i < lines.length; i++) {
-      const [a, b, c] = lines[i];
-      if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-        return squares[a];
+// غيّر الدومين هنا فقط عندما تستقر على الدومين النهائي
+const SITE_DOMAIN = 'ahmedsaber.dev/';
+
+// خوارزمية Minimax لجعل اللعبة ذكية وصعبة الهزيمة
+function evaluateWinner(squares: (string | null)[]): string | null {
+  const lines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ];
+  for (const [a, b, c] of lines) {
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a];
+    }
+  }
+  return squares.includes(null) ? null : 'Tie';
+}
+
+function minimax(board: (string | null)[], depth: number, isMaximizing: boolean): number {
+  const result = evaluateWinner(board);
+  if (result === 'O') return 10 - depth;
+  if (result === 'X') return depth - 10;
+  if (result === 'Tie') return 0;
+
+  if (isMaximizing) {
+    let bestScore = -Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === null) {
+        board[i] = 'O';
+        const score = minimax(board, depth + 1, false);
+        board[i] = null;
+        bestScore = Math.max(score, bestScore);
       }
     }
-    return squares.includes(null) ? null : 'Tie';
-  };
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === null) {
+        board[i] = 'X';
+        const score = minimax(board, depth + 1, true);
+        board[i] = null;
+        bestScore = Math.min(score, bestScore);
+      }
+    }
+    return bestScore;
+  }
+}
+
+function getBestMove(board: (string | null)[]): number {
+  let bestScore = -Infinity;
+  let move = -1;
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === null) {
+      board[i] = 'O';
+      const score = minimax(board, 0, false);
+      board[i] = null;
+      if (score > bestScore) {
+        bestScore = score;
+        move = i;
+      }
+    }
+  }
+  return move;
+}
+
+export default function Footer() {
+  const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
+  const [isThinking, setIsThinking] = useState<boolean>(false);
+  const [winner, setWinner] = useState<string | null>(null);
 
   const handleClick = (index: number) => {
-    if (board[index] || winner) return;
+    if (board[index] || winner || isThinking) return;
 
     const newBoard = [...board];
     newBoard[index] = 'X';
     setBoard(newBoard);
-    const win = checkWinner(newBoard);
+
+    const win = evaluateWinner(newBoard);
     if (win) {
       setWinner(win);
       return;
     }
-    // حركة الذكاء الاصطناعي التلقائية السريعة (O)
-    setIsXNext(false);
+
+    setIsThinking(true);
     setTimeout(() => {
-
-      const emptyIndices = newBoard
-        .map((val, idx) => (val === null ? idx : null))
-        .filter((val): val is number => val !== null);
-
-      if (emptyIndices.length > 0) {
-        const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-        newBoard[randomIndex] = 'O';
+      const bestMove = getBestMove([...newBoard]);
+      if (bestMove !== -1) {
+        newBoard[bestMove] = 'O';
         setBoard([...newBoard]);
-        const nextWin = checkWinner(newBoard);
+        const nextWin = evaluateWinner(newBoard);
         if (nextWin) setWinner(nextWin);
       }
-      setIsXNext(true);
-    }, 350);
+      setIsThinking(false);
+    }, 300);
   };
 
   const resetGame = () => {
     setBoard(Array(9).fill(null));
     setWinner(null);
-    setIsXNext(true);
-
+    setIsThinking(false);
   };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
   };
+
   return (
-    <footer className="relative w-full bg-black text-white border-t border-zinc-900 pt-20 pb-28 selection:bg-[#4f46e5] selection:text-white">
-      <div className="max-w-5xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-start gap-12">
-        {/* Left Column: Brand, Socials, Visitor Counter */}
-        <div className="flex-1 space-y-6">
-          {/* Logo with Pink Overlay Icon */}
-          <div className="flex items-center gap-2">
-            <div className="relative w-4 h-4">
-              <span className="absolute top-0 left-0 w-3 h-3 bg-zinc-600 rounded-sm"></span>
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#4f46e5] rounded-sm"></span>
+    <footer className="relative w-full bg-black text-white border-t border-zinc-900 pt-16 md:pt-20 pb-24 selection:bg-[#4f46e5] selection:text-white">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-12">
+        
+        {/* Left Column: Brand, Socials, Visitor Counter (Centered on Mobile like Reference) */}
+        <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-5">
+          {/* Logo Mark + Domain */}
+          <div className="flex items-center gap-2.5">
+            <div className="relative w-4 h-4 shrink-0">
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-[2px]" />
+              <span className="absolute top-0 left-0 w-3 h-3 bg-[#4f46e5] rounded-[2px]" />
             </div>
-            <span className="text-lg md:text-xl font-bold tracking-tight text-white font-mono">
-              ahmedsaber.dev/
+            <span className="text-lg md:text-xl font-medium tracking-normal text-white">
+              {SITE_DOMAIN}
             </span>
           </div>
-          <p className="text-xs md:text-sm text-zinc-400 font-sans max-w-sm leading-relaxed">
+
+          <p className="text-[13px] md:text-sm text-zinc-400 tracking-normal max-w-sm leading-relaxed">
             Technical SEO, generative search optimization & modern web engineering by Ahmed Saber.
           </p>
-          {/* Social Icons (Inline Clean SVGs) */}
-          <div className="flex items-center gap-5 text-zinc-400">
+
+          {/* Social Icons */}
+          <div className="flex items-center justify-center md:justify-start gap-5 text-zinc-400 pt-1">
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ahmedsaber-seo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -102,20 +150,19 @@ export default function Footer() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="GitHub"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
             </a>
-
             {/* X / Twitter */}
             <a
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="X (Twitter)"
             >
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -125,7 +172,7 @@ export default function Footer() {
             {/* Email */}
             <a
               href="mailto:contact@ahmedsaber.dev"
-              className="hover:text-[#4f46e5] transition-colors"
+              className="hover:text-white transition-colors"
               aria-label="Email"
             >
               <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -134,56 +181,57 @@ export default function Footer() {
               </svg>
             </a>
           </div>
-          {/* Visitor Counter */}
-          <div className="pt-4 text-xs md:text-sm font-sans text-zinc-400">
 
-            You were visitor number{' '}
-            <span className="font-mono font-bold text-white tracking-wide">
-              248,190
-            </span>
+          {/* Tech Stack & Copyright */}
+          <div className="pt-2 text-xs md:text-[13px] text-zinc-500 tracking-normal">
+            Built with <span className="text-zinc-300">Next.js</span> &{' '}
+            <span className="text-zinc-300">TypeScript</span> • © 2026 Ahmed Saber
           </div>
-        </div>
+          </div>
 
-        {/* Right Column: Interactive Tic-Tac-Toe Widget */}
-        <div className="flex flex-col items-start md:items-end w-full md:w-auto">
-          <div className="text-xs md:text-sm text-zinc-400 mb-4 font-sans flex items-center gap-2">
-
+        {/* Right Column: Interactive Tic-Tac-Toe Widget (Centered on Mobile like Reference) */}
+        <div className="flex flex-col items-center md:items-end w-full md:w-auto">
+          <div className="text-[13px] md:text-sm text-zinc-400 mb-4 tracking-normal flex items-center gap-2">
             <span>By the way, can you beat me? :)</span>
             {winner && (
               <button
+                type="button"
                 onClick={resetGame}
-                className="text-[11px] font-mono text-[#4f46e5] underline underline-offset-2 ml-1"
+                className="text-xs font-medium text-[#4f46e5] hover:text-white underline underline-offset-4 transition-colors ml-1"
               >
                 Reset
-
               </button>
             )}
-
           </div>
+
           {/* Tic-Tac-Toe Grid */}
-          <div className="relative w-44 h-44 grid grid-cols-3 grid-rows-3 border-collapse">
-            {/* Grid Lines */}
-            <div className="absolute left-1/3 top-0 bottom-0 w-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute right-1/3 top-0 bottom-0 w-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute top-1/3 left-0 right-0 h-[1px] bg-zinc-800 pointer-events-none" />
-            <div className="absolute bottom-1/3 left-0 right-0 h-[1px] bg-zinc-800 pointer-events-none" />
+          <div className="relative w-44 h-44 grid grid-cols-3 grid-rows-3">
+            <div className="absolute left-1/3 top-0 bottom-0 w-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute right-1/3 top-0 bottom-0 w-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute top-1/3 left-0 right-0 h-px bg-zinc-800 pointer-events-none" />
+            <div className="absolute bottom-1/3 left-0 right-0 h-px bg-zinc-800 pointer-events-none" />
+
             {board.map((cell, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleClick(idx)}
-                className="w-full h-full flex items-center justify-center font-mono text-xl font-bold transition-colors hover:bg-zinc-950/40"
+                aria-label={`Cell ${idx + 1}`}
+                className="w-full h-full flex items-center justify-center text-xl font-medium tracking-normal transition-colors hover:bg-zinc-950/60"
               >
                 {cell === 'X' && <span className="text-[#4f46e5]">X</span>}
                 {cell === 'O' && <span className="text-zinc-200">O</span>}
-
               </button>
             ))}
           </div>
+
           {winner && (
-            <div className="mt-2 text-[11px] font-mono text-[#4f46e5]">
-
-              {winner === 'Tie' ? "It's a tie!" : `Winner: ${winner}!`}
-
+            <div className="mt-3 text-xs font-medium tracking-normal text-zinc-300">
+              {winner === 'Tie'
+                ? "It's a tie — good game!"
+                : winner === 'O'
+                ? 'I win! Want a rematch?'
+                : 'Impressive, you beat me!'}
             </div>
           )}
         </div>
@@ -192,12 +240,13 @@ export default function Footer() {
 
       {/* Scroll to Top Floating Button */}
       <button
+        type="button"
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 z-50 w-11 h-11 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+        className="fixed bottom-8 right-8 z-50 w-10 h-10 rounded-full bg-zinc-950 border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group"
         aria-label="Scroll to top"
       >
         <ArrowUp className="w-4 h-4 text-zinc-400 group-hover:text-[#4f46e5] transition-colors" />
       </button>
     </footer>
   );
-} 
+}

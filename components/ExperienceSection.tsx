@@ -90,33 +90,33 @@ export default function ExperienceSection() {
       className="w-full py-24 border-t border-zinc-900 bg-black text-white selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        
+
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-20"
+          className="mb-16 md:mb-20"
         >
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white/95">
             Experience<span className="text-[#4f46e5]">.</span>
           </h2>
         </motion.div>
 
         {/* Central Interactive Timeline Container */}
         <div ref={containerRef} className="relative">
-          
-          {/* Background Static Vertical Line (Fixed visible color) */}
-          <div className="absolute left-5 md:left-1/2 top-2 bottom-2 w-[1px] bg-zinc-800 md:-translate-x-1/2" />
 
-          {/* Animated Scroll Progress Beam on Timeline */}
+          {/* Background Static Vertical Line */}
+          <div className="absolute left-7 md:left-1/2 top-4 bottom-4 w-px bg-zinc-800/80 md:-translate-x-1/2" />
+
+          {/* Clean Solid White Scroll Progress Beam */}
           <motion.div
             style={{ height: lineHeight }}
-            className="absolute left-5 md:left-1/2 top-2 w-[1.5px] bg-gradient-to-b from-[#4f46e5] via-white to-[#4f46e5] md:-translate-x-1/2 origin-top z-10"
+            className="absolute left-7 md:left-1/2 top-4 w-[1.5px] bg-white md:-translate-x-1/2 origin-top z-10"
           />
 
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-14 md:space-y-24">
             {experiences.map((exp, idx) => {
               const isEven = idx % 2 === 0;
 
@@ -127,36 +127,47 @@ export default function ExperienceSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.65, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className={`relative flex flex-col md:flex-row items-start ${
-                    isEven ? 'md:flex-row' : 'md:flex-row-reverse'
-                  }`}
+                  className={`relative flex flex-col md:flex-row items-start ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'
+                    }`}
                 >
-                  {/* Timeline Center Node */}
-                  <div className="absolute left-5 md:left-1/2 -translate-x-1/2 top-6 z-20 flex items-center justify-center">
-                    <div className="w-3.5 h-3.5 rounded-full bg-black border-2 border-[#4f46e5] shadow-[0_0_12px_rgba(255,46,126,0.75)]" />
+                  {/* Company Square Logo Directly on the Timeline Axis */}
+                  <div className="absolute left-7 md:left-1/2 -translate-x-1/2 top-[66px] md:top-4 z-20">
+                    <div
+                      className={`w-11 h-11 md:w-12 md:h-12 rounded-xl border border-zinc-800 overflow-hidden flex items-center justify-center text-xs font-medium shadow-md ${exp.logo ? 'bg-white p-1.5' : exp.badgeColor
+                        }`}
+                    >
+                      {exp.logo ? (
+                        <img
+                          src={exp.logo}
+                          alt={`${exp.company} logo`}
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        exp.badgeText
+                      )}
+                    </div>
                   </div>
 
-                  {/* Role & Responsibilities Card (Framed like Diego's sleek card) */}
+                  {/* Role & Responsibilities Card */}
                   <div
-                    className={`pl-14 md:pl-0 w-full md:w-1/2 ${
-                      isEven ? 'md:pr-12' : 'md:pl-12'
-                    }`}
+                    className={`order-2 md:order-1 pl-14 md:pl-0 w-full md:w-1/2 mt-3.5 md:mt-0 ${isEven ? 'md:pr-12' : 'md:pl-12'
+                      }`}
                   >
-                    <div className="group p-6 md:p-7 rounded-2xl bg-[#09090b] border border-zinc-900 hover:border-zinc-800 transition-all duration-300 shadow-lg">
-                      <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-zinc-100">
+                    <div className="group p-6 md:p-7 rounded-xl bg-[#050506] border border-zinc-900 hover:border-zinc-800 transition-all duration-300">
+                      <h3 className="text-base sm:text-lg md:text-xl font-medium tracking-normal text-white leading-snug">
                         {exp.role}
                       </h3>
 
-                      <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-zinc-400 leading-relaxed font-sans list-none">
+                      <ul className="mt-4 space-y-3 text-sm text-zinc-200/90 leading-relaxed tracking-normal list-none">
                         {exp.highlights.map((point, pIdx) => (
-                          <li key={pIdx} className="flex items-start gap-2.5">
-                            <span className="text-[#4f46e5] mt-1.5 text-[10px] shrink-0">●</span>
+                          <li key={pIdx} className="flex items-start gap-3">
+                            <span className="w-1.5 h-1.5 rounded-[1px] bg-zinc-400 mt-2 shrink-0" />
                             <span>{point}</span>
                           </li>
                         ))}
                       </ul>
 
-                      {/* Action / Proof Links (Matching Diego's Apple Store / Case Study links) */}
+                      {/* Action / Proof Links */}
                       {exp.links && exp.links.length > 0 && (
                         <div className="mt-5 pt-4 border-t border-zinc-900/90 flex flex-wrap items-center gap-4">
                           {exp.links.map((item, lIdx) =>
@@ -166,7 +177,7 @@ export default function ExperienceSection() {
                                 href={item.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-white transition-colors underline underline-offset-4"
+                                className="inline-flex items-center gap-1 text-xs font-medium tracking-normal text-zinc-300 hover:text-white transition-colors underline underline-offset-4"
                               >
                                 <span>{item.label}</span>
                                 <span>↗</span>
@@ -175,7 +186,7 @@ export default function ExperienceSection() {
                               <Link
                                 key={lIdx}
                                 href={item.href}
-                                className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-[#4f46e5] transition-colors underline underline-offset-4"
+                                className="inline-flex items-center gap-1 text-xs font-medium tracking-normal text-zinc-300 hover:text-[#4f46e5] transition-colors underline underline-offset-4"
                               >
                                 <span>{item.label}</span>
                                 <span>↗</span>
@@ -187,44 +198,20 @@ export default function ExperienceSection() {
                     </div>
                   </div>
 
-                  {/* Company Emblem, Name, Period & Location */}
+                  {/* Company Name, Period & Location (Above Card on Mobile, Beside Line on Desktop) */}
                   <div
-                    className={`pl-14 md:pl-0 w-full md:w-1/2 mt-4 md:mt-3 ${
-                      isEven ? 'md:pl-12 md:text-left' : 'md:pr-12 md:text-right'
-                    }`}
-                  >
-                    <div
-                      className={`inline-flex items-center gap-3.5 ${
-                        !isEven ? 'md:flex-row-reverse' : 'flex-row'
+                    className={`order-1 md:order-2 pl-14 md:pl-0 w-full md:w-1/2 md:mt-3.5 ${isEven ? 'md:pl-12 md:text-left' : 'md:pr-12 md:text-right'
                       }`}
-                    >
-                      {/* Square Company Logo / Monogram Badge */}
-                      <div
-                        className={`w-12 h-12 rounded-xl border overflow-hidden flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
-                          exp.logo ? 'bg-zinc-950 border-zinc-800 p-1.5' : exp.badgeColor
-                        }`}
-                      >
-                        {exp.logo ? (
-                          <img
-                            src={exp.logo}
-                            alt={`${exp.company} logo`}
-                            className="w-full h-full object-contain rounded-lg"
-                          />
-                        ) : (
-                          exp.badgeText
-                        )}
+                  >
+                    <div className={`flex flex-col ${!isEven ? 'md:items-end' : 'md:items-start'}`}>
+                      <div className="text-base sm:text-lg font-medium tracking-normal text-white">
+                        {exp.company}
                       </div>
-
-                      <div className={`flex flex-col ${!isEven ? 'md:items-end' : 'md:items-start'}`}>
-                        <div className="text-lg md:text-xl font-bold text-white tracking-tight">
-                          {exp.company}
-                        </div>
-                        <div className="text-xs font-mono text-zinc-400 mt-0.5">
-                          {exp.period}
-                        </div>
-                        <div className="text-[11px] font-mono text-zinc-600 mt-0.5">
-                          {exp.location}
-                        </div>
+                      <div className="text-xs text-zinc-400 tracking-normal mt-0.5">
+                        {exp.period}
+                      </div>
+                      <div className="text-xs text-zinc-500 tracking-normal mt-0.5">
+                        {exp.location}
                       </div>
                     </div>
                   </div>

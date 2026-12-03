@@ -139,7 +139,7 @@ export default function SeoCaseStudies() {
         {/* Back Button */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-white transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-8"
         >
           ← BACK TO HOME
         </Link>
@@ -174,7 +174,7 @@ export default function SeoCaseStudies() {
             className={`py-3.5 px-5 rounded-xl text-xs font-mono font-medium transition-all ${
               activeTab === 'nokhada'
                 ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-500 hover:text-zinc-300'
+                : 'text-zinc-400 hover:text-zinc-300'
             }`}
           >
             01. Bait Al Nokhada (UAE & KSA)
@@ -185,7 +185,7 @@ export default function SeoCaseStudies() {
             className={`py-3.5 px-5 rounded-xl text-xs font-mono font-medium transition-all ${
               activeTab === 'lloyds'
                 ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-500 hover:text-zinc-300'
+                : 'text-zinc-400 hover:text-zinc-300'
             }`}
           >
             02. Lloyds British (Egypt)
@@ -223,49 +223,49 @@ export default function SeoCaseStudies() {
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-emerald-400">4.9s → 889ms</div>
                   <div className="text-xs text-zinc-300 mt-1.5">LCP Speed (-82% Faster)</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">Grade E (36%) → Grade A (93%)</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Grade E (36%) → Grade A (93%)</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-white">+595%</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Monthly Impressions</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">17.3K → 103K / Month</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">17.3K → 103K / Month</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">Pos 21 → 8.5</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Page 3 to Page 1</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">GSC Verified Avg Rank</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">GSC Verified Avg Rank</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-amber-400">Grade D → A</div>
                   <div className="text-xs text-zinc-300 mt-1.5">HTTP Security Headers</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">All 6 Headers Hardened</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">All 6 Headers Hardened</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-emerald-400">+239%</div>
                   <div className="text-xs text-zinc-300 mt-1.5">GA4 Active Users</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">9.3K Users • Beat Median</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">9.3K Users • Beat Median</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-white">+374.6%</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Backlinks Growth</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">503 Active • Mangools Verified</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">503 Active • Mangools Verified</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-amber-400">Rank #1</div>
                   <div className="text-xs text-zinc-300 mt-1.5">UAE Commercial SERPs</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">Google.ae & Bing Sitelinks</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Google.ae & Bing Sitelinks</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
                   <div className="text-2xl md:text-3xl font-mono font-bold text-[#4f46e5]">#1 Cited</div>
                   <div className="text-xs text-zinc-300 mt-1.5">Google AI Overviews</div>
-                  <div className="text-[11px] text-zinc-500 font-mono mt-1">Arabic & English GEO</div>
+                  <div className="text-[11px] text-zinc-400 font-mono mt-1">Arabic & English GEO</div>
                 </div>
               </div>
             </div>
@@ -817,7 +817,7 @@ export default function SeoCaseStudies() {
 
               {/* SECTION 4: APPLIED MODULES TAGS */}
               <div className="space-y-4 pb-12 border-b border-zinc-900">
-                <div className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-xs font-mono uppercase tracking-widest text-zinc-400">
                   04 / Technical Stack & Frameworks
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -862,7 +862,7 @@ export default function SeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div className="text-4xl font-mono font-bold text-white">+108.3%</div>
                     <div className="text-xs text-zinc-400 font-mono mt-2">6-Month Impressions Surge</div>
-                    <p className="text-[11px] text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
                       Expanded search impressions from 108K to 225K while improving average position from 22.3 to 17.9.
                     </p>
                   </div>
@@ -870,7 +870,7 @@ export default function SeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div className="text-4xl font-mono font-bold text-emerald-400">+413.9%</div>
                     <div className="text-xs text-zinc-400 font-mono mt-2">Performance Index Growth</div>
-                    <p className="text-[11px] text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
                       Verified climb in Mangools Performance Index (17.83/100) and Visibility Index (+232.4%) across B2B inspection terms.
                     </p>
                   </div>
@@ -878,7 +878,7 @@ export default function SeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div className="text-4xl font-mono font-bold text-[#4f46e5]">+85.9%</div>
                     <div className="text-xs text-zinc-400 font-mono mt-2">Organic Clicks Expansion</div>
-                    <p className="text-[11px] text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-[11px] text-zinc-400 mt-3 leading-relaxed">
                       Nearly doubled qualified organic clicks from 2.62K to 4.87K within a 6-month comparison window.
                     </p>
                   </div>

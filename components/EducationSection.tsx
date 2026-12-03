@@ -123,7 +123,7 @@ export default function EducationSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.55, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-        className="group pb-6 border-b border-zinc-900/80 last:border-b-0 last:pb-0 flex items-start justify-between gap-4"
+        className="group pb-5 border-b border-zinc-900/80 last:border-b-0 last:pb-0 flex items-start justify-between gap-4"
       >
         <div className="flex-1 min-w-0">
           {hasSingleLink ? (
@@ -133,25 +133,25 @@ export default function EducationSection() {
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="text-base md:text-[17px] font-bold text-white group-hover:text-zinc-200 transition-colors leading-snug">
+              <div className="text-[15px] sm:text-base md:text-[17px] font-medium tracking-normal text-white/95 group-hover:text-white transition-colors leading-snug">
                 {item.title}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-sm text-zinc-500 font-sans">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-[13px] text-zinc-400 tracking-normal">
                 <span>{item.issuer}</span>
                 <span>•</span>
-                <span className="font-mono text-xs text-zinc-400 group-hover:text-white underline underline-offset-4 decoration-zinc-700 group-hover:decoration-white transition-colors">
+                <span className="text-zinc-300 group-hover:text-white underline underline-offset-4 decoration-zinc-700 group-hover:decoration-white transition-colors">
                   Credential ↗
                 </span>
               </div>
             </a>
           ) : (
             <div>
-              <div className="text-base md:text-[17px] font-bold text-white leading-snug">
+              <div className="text-[15px] sm:text-base md:text-[17px] font-medium tracking-normal text-white/95 leading-snug">
                 {item.title}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-sm text-zinc-500 font-sans">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs md:text-[13px] text-zinc-400 tracking-normal">
                 <span>{item.issuer}</span>
 
                 {hasMultipleLinks &&
@@ -162,7 +162,7 @@ export default function EducationSection() {
                         href={cred.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs text-zinc-400 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-white transition-colors"
+                        className="text-zinc-300 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-white transition-colors"
                       >
                         {cred.label} ↗
                       </a>
@@ -172,7 +172,7 @@ export default function EducationSection() {
                 {!hasMultipleLinks && item.badge && (
                   <>
                     <span>•</span>
-                    <span className="text-xs text-zinc-500">{item.badge}</span>
+                    <span className="text-zinc-300">{item.badge}</span>
                   </>
                 )}
               </div>
@@ -180,7 +180,7 @@ export default function EducationSection() {
           )}
         </div>
 
-        <div className="text-xs md:text-sm font-mono text-zinc-500 group-hover:text-zinc-300 transition-colors shrink-0 pt-0.5">
+        <div className="text-xs md:text-[13px] text-zinc-400 group-hover:text-zinc-300 tracking-normal transition-colors shrink-0 pt-0.5">
           {item.year}
         </div>
       </motion.div>
@@ -200,12 +200,12 @@ export default function EducationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16"
+          className="mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white/95">
             Education<span className="text-[#4f46e5]">.</span>
           </h2>
-          <p className="text-sm md:text-base text-zinc-400 mt-2 font-normal">
+          <p className="text-[13px] md:text-sm text-zinc-400 mt-2 tracking-normal leading-relaxed">
             Academic foundation, AWS & Google Cloud credentials, and search intelligence certifications.
           </p>
         </motion.div>
@@ -214,37 +214,37 @@ export default function EducationSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
           
           {/* Column 01: Academic, SEO & GEO */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-mono uppercase tracking-widest text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between"
+              className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-[#4f46e5] pb-3 border-b border-zinc-800 flex items-center justify-between gap-3"
             >
-              <span>01 / ACADEMIC, SEO & GEO INTELLIGENCE</span>
-              <span className="text-zinc-500 font-normal">7 Credentials</span>
+              <span>01 / ACADEMIC, SEO & GEO</span>
+              <span className="text-zinc-400 shrink-0">7 Credentials</span>
             </motion.div>
             
-            <div className="space-y-6">
+            <div className="space-y-5">
               {leftColumnItems.map((item, idx) => renderCredentialRow(item, idx))}
             </div>
           </div>
 
           {/* Column 02: Cloud Architecture & Scripting */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-mono uppercase tracking-widest text-zinc-300 pb-3 border-b border-zinc-800 flex items-center justify-between"
+              className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-zinc-300 pb-3 border-b border-zinc-800 flex items-center justify-between gap-3"
             >
-              <span>02 / CLOUD ARCHITECTURE & SCRIPTING</span>
-              <span className="text-zinc-500 font-normal">6 Credentials</span>
+              <span>02 / CLOUD & AUTOMATION</span>
+              <span className="text-zinc-400 shrink-0">6 Credentials</span>
             </motion.div>
             
-            <div className="space-y-6">
+            <div className="space-y-5">
               {rightColumnItems.map((item, idx) => renderCredentialRow(item, idx))}
             </div>
           </div>

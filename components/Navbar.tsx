@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <header className="w-full bg-black/80 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-900">
-      <div className="max-w-5xl mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 h-16 flex items-center justify-between gap-2">
         
         {/* Minimalist Overlapping Squares Mark (No Text) */}
         <Link
@@ -25,28 +25,28 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation Links + Language Switcher */}
-        <nav className="flex items-center gap-5 md:gap-6 text-xs font-mono text-zinc-400">
+        <nav className="flex items-center gap-4 sm:gap-5 md:gap-6 text-xs md:text-sm font-medium tracking-normal text-zinc-400">
           <Link
             href="/"
-            className={`transition-colors ${pathname === '/' ? 'text-white font-semibold' : 'hover:text-white'}`}
+            className={`whitespace-nowrap transition-colors ${pathname === '/' ? 'text-white' : 'hover:text-white'}`}
           >
             HOME
           </Link>
           <Link
             href="/seo"
-            className={`transition-colors ${pathname === '/seo' ? 'text-white font-semibold' : 'hover:text-white'}`}
+            className={`whitespace-nowrap transition-colors ${pathname === '/seo' ? 'text-white' : 'hover:text-white'}`}
           >
             SEO & GEO
           </Link>
           <Link
             href="/web"
-            className={`transition-colors ${pathname === '/web' ? 'text-white font-semibold' : 'hover:text-white'}`}
+            className={`whitespace-nowrap transition-colors ${pathname === '/web' ? 'text-white' : 'hover:text-white'}`}
           >
             WEB
           </Link>
           <Link
             href="/cloud"
-            className={`transition-colors ${pathname === '/cloud' ? 'text-white font-semibold' : 'hover:text-white'}`}
+            className={`whitespace-nowrap transition-colors ${pathname === '/cloud' ? 'text-white' : 'hover:text-white'}`}
           >
             CLOUD
           </Link>
@@ -58,7 +58,7 @@ export default function Navbar() {
           <Link
             href={arabicPath}
             aria-label="التبديل إلى اللغة العربية"
-            className="px-2.5 py-1 rounded-md bg-zinc-900/90 hover:bg-[#4f46e5] border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white font-sans text-xs font-semibold transition-all"
+            className="px-2.5 py-1 rounded-md bg-zinc-900/90 hover:bg-[#4f46e5] border border-zinc-800 hover:border-[#4f46e5] text-zinc-300 hover:text-white text-xs font-medium tracking-normal transition-all shrink-0"
           >
             عربي
           </Link>

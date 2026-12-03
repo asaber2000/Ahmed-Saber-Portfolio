@@ -71,20 +71,20 @@ export default function HeroSection() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.75, ease: luxuryEase }}
-        className="w-full flex justify-between items-center z-20 text-xs md:text-sm text-zinc-400 font-mono tracking-tight"
+        className="w-full flex justify-between items-center z-20 text-[11px] sm:text-xs md:text-sm text-zinc-400 tracking-normal"
       >
-        <div>
+        <div className="hidden sm:block">
           <span className="text-zinc-600">portfolio /</span> ahmedsaber.dev
         </div>
-        <div className="flex items-center gap-2">
+        <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
           <span>Based in Dubai, UAE</span>
-          <span className="text-zinc-600">•</span>
+          <span className="hidden sm:inline text-zinc-600">•</span>
           <span className="text-zinc-200">{time || '11:21 AM'}</span>
         </div>
       </motion.div>
 
       {/* Center Stage */}
-      <div className="relative my-auto w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center select-none pt-16 pb-8">
+      <div className="relative my-auto w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center select-none pt-8 sm:pt-16 pb-6 sm:pb-8">
         
         {/* Free-Floating Cursor Badge (Smooth Arc Around Right Side of Portrait) */}
         <motion.div
@@ -124,7 +124,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.65, ease: luxuryEase }}
-          className="sm:hidden absolute top-4 right-6 z-30"
+          className="sm:hidden absolute top-10 right-8 z-30"
         >
           <motion.div
             animate={{ x: [0, 8, 0], y: [0, -8, 0] }}
@@ -173,7 +173,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 45 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.2, ease: luxuryEase }}
-              className="text-6xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 drop-shadow-2xl"
+              className="text-[44px] sm:text-7xl md:text-9xl font-bold tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 drop-shadow-2xl"
             >
               Hi there
             </motion.h1>
@@ -184,7 +184,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.38, ease: luxuryEase }}
-              className="text-6xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-none text-white drop-shadow-2xl"
+              className="text-[44px] sm:text-7xl md:text-9xl font-bold tracking-tight leading-none text-white drop-shadow-2xl"
             >
               I am Ahmed
               <motion.span
@@ -195,7 +195,7 @@ export default function HeroSection() {
               >
                 .
               </motion.span>
-            </motion.h1>
+            </motion.h1>  
           </div>
         </div>
 
@@ -206,29 +206,31 @@ export default function HeroSection() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.82, ease: luxuryEase }}
-        className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 z-20 pt-8 border-t border-zinc-900/80 text-xs md:text-sm text-zinc-400 font-sans"
+        className="w-full flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 z-20 pt-6 sm:pt-8 pb-4 sm:pb-0 border-t border-zinc-900/80 text-xs md:text-sm text-zinc-400 tracking-normal text-center sm:text-left"
       >
         <div>
           Scaling search visibility & systems since <span className="text-zinc-200 font-mono">2023</span>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-2.5">
           <span>Technical SEO, Web & Cloud Engineer</span>
-          <span className="text-zinc-700">•</span>
-          <a
-            href="https://www.linkedin.com/in/ahmedsaber-seo/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
-          >
-            LinkedIn ↗
-          </a>
-          <span className="text-zinc-700">•</span>
-          <a
-            href="#seo"
-            className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
-          >
-            Explore Proof ↓
-          </a>
+          <span className="hidden sm:inline text-zinc-700">•</span>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.linkedin.com/in/ahmedsaber-seo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
+            >
+              LinkedIn ↗
+            </a>
+            <span className="text-zinc-700">•</span>
+            <a
+              href="#seo"
+              className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
+            >
+              Explore Proof ↓
+            </a>
+          </div>
         </div>
       </motion.div>
 

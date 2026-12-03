@@ -1,75 +1,84 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
+
+const getImgSrc = (name: string) => encodeURI(`/${name}`);
 
 export default function ArabicProjectsSection() {
   return (
     <section id="seo" dir="rtl" className="w-full py-16 border-t border-zinc-900 scroll-mt-10">
       
-      {/* عنوان القسم */}
+      {/* عنوان القسم — تصميم هادئ مع نقطة اللون المؤسسي فقط */}
       <FadeIn>
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-right">
           <div>
-            <span className="text-xs font-semibold text-[#4f46e5]">
+            <span className="text-xs font-medium text-zinc-400 tracking-normal">
               مسارات التخصص • اضغط على أي بطاقة لاستعراض التفاصيل
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mt-1">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-normal text-white/95 mt-1">
               تخصصاتي وأعمالي<span className="text-[#4f46e5]">.</span>
             </h2>
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-400 tracking-normal">
             اختر المجال للاطلاع على النتائج الموثقة والبنية التقنية
           </p>
         </div>
       </FadeIn>
 
-      <div className="space-y-6">
+      <div className="space-y-5">
         
         {/* 1. البطاقة الرئيسية: السيو التقني وتحسين محركات الذكاء الاصطناعي */}
         <FadeIn delay={0.08}>
           <Link
             href="/ar/seo"
-            className="group relative flex flex-col md:flex-row items-start md:items-center justify-between p-6 md:p-8 rounded-2xl bg-[#0a0a0a] border border-zinc-800/90 hover:border-[#4f46e5]/60 hover:bg-[#0e0e11] transition-all duration-300 shadow-lg"
+            className="group relative flex flex-col md:flex-row items-stretch justify-between gap-6 p-6 md:p-7 rounded-xl bg-[#070708] border border-zinc-900 hover:border-zinc-700 hover:bg-[#0b0b0d] transition-all duration-300"
           >
-            {/* المصغرة البصرية */}
-            <div className="w-full md:w-44 h-36 rounded-xl bg-gradient-to-br from-zinc-900 to-[#121214] border border-zinc-800 group-hover:border-[#4f46e5]/40 flex flex-col items-center justify-center p-4 shrink-0 text-center mb-5 md:mb-0 transition-colors">
-              <div dir="ltr" className="flex items-center gap-1.5 text-sm font-mono text-[#4f46e5] font-bold">
-                <span>SEO</span>
-                <span className="text-zinc-600">+</span>
-                <span>GEO</span>
-              </div>
-              <span className="text-xs text-zinc-200 mt-2 font-medium">دراستا حالة موثقتان</span>
-              <span className="text-[11px] text-emerald-400 mt-1">نتائج وأرقام حقيقية</span>
+            {/* صورة المعاينة الحقيقية (على اليمين في الديسكتوب وأسفل النص في الموبايل) */}
+            <div className="order-2 md:order-1 w-full md:w-72 lg:w-80 self-center rounded-lg overflow-hidden border border-zinc-800/80 bg-[#0d0d10] shrink-0 relative">
+              <img
+                src={getImgSrc('GSC-last28-baitalnokhada.jpg')}
+                alt="إثبات نمو الظهور +595% في Google Search Console"
+                className="w-full h-auto object-contain brightness-95 contrast-105 group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+              <span dir="ltr" className="absolute bottom-1.5 right-2.5 text-[10px] font-mono text-zinc-200">
+                +595% GSC Impressions
+              </span>
             </div>
 
-            {/* التفاصيل */}
-            <div className="flex-1 md:px-8 text-right w-full">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-[11px] font-semibold text-[#4f46e5] px-2.5 py-0.5 rounded bg-[#4f46e5]/10 border border-[#4f46e5]/20">
-                  دراسات حالة ونتائج موثقة
-                </span>
-              </div>
-              <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#4f46e5] transition-colors">
-                تحسين محركات البحث التقني (SEO) والظهور في الذكاء الاصطناعي (GEO)
-              </h3>
-              <p className="text-xs md:text-sm text-zinc-400 mt-2 leading-relaxed">
-                نتائج حقيقية لعملاء فعليين: تصدّر المركز الأول في الإمارات لشركة بيت النوخذة (+595% نمو الظهور وتقييم Grade A للسرعة والأمان)، ومضاعفة الزيارات بنسبة +108% لشركة Lloyds British في مصر.
-              </p>
-              
-              {/* شارات الشركات + زر دخول واضح */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mt-5 pt-4 border-t border-zinc-900">
-                <div className="flex flex-wrap gap-2 text-xs text-zinc-300">
-                  <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">
-                    بيت النوخذة (الإمارات)
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">
-                    Lloyds British (مصر)
+            {/* المحتوى النصي */}
+            <div className="order-1 md:order-2 flex-1 flex flex-col justify-between text-right">
+              <div>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-medium text-zinc-400 block mb-1.5 tracking-normal">
+                      دراسات حالة ونتائج موثقة
+                    </span>
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-medium tracking-normal text-white/95 leading-snug">
+                      تحسين محركات البحث التقني (SEO) والظهور في الذكاء الاصطناعي (GEO)
+                    </h3>
+                  </div>
+
+                  {/* سهم الدخول الرفيع والواضح */}
+                  <span className="text-2xl font-light text-zinc-400 group-hover:text-white transform group-hover:-translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0 leading-none pt-1">
+                    ↖
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 group-hover:bg-[#4f46e5] border border-zinc-700 group-hover:border-[#4f46e5] text-xs font-bold text-white transition-all">
-                  <span>استعرض دراسات الحالة</span>
-                  <span>↖</span>
+                <p className="text-[13px] md:text-sm text-zinc-400 mt-2 leading-relaxed tracking-normal max-w-2xl">
+                  نتائج حقيقية لعملاء فعليين: تصدّر المركز الأول في الإمارات لشركة بيت النوخذة (+595% نمو الظهور وتقييم Grade A للسرعة والأمان)، ومضاعفة الزيارات بنسبة +108% لشركة Lloyds British في مصر.
+                </p>
+              </div>
+              
+              {/* شارات الشركات */}
+              <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-zinc-900/90 text-xs text-zinc-300 tracking-normal">
+                <span className="px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800/80 text-zinc-300">
+                  بيت النوخذة (الإمارات)
+                </span>
+                <span className="px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800/80 text-zinc-300">
+                  Lloyds British (مصر)
                 </span>
               </div>
             </div>
@@ -77,40 +86,54 @@ export default function ArabicProjectsSection() {
         </FadeIn>
 
         {/* 2. شبكة هندسة الويب والحوسبة السحابية */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           
           {/* بطاقة: هندسة وتطوير المواقع */}
           <FadeIn delay={0.14} className="flex">
             <Link
               href="/ar/web"
-              className="w-full group relative flex flex-col justify-between p-6 md:p-7 rounded-2xl bg-[#0a0a0a] border border-zinc-800/90 hover:border-[#4f46e5]/60 hover:bg-[#0e0e11] transition-all duration-300 text-right shadow-lg"
+              className="w-full group relative flex flex-col justify-between p-6 md:p-7 rounded-xl bg-[#070708] border border-zinc-900 hover:border-zinc-700 hover:bg-[#0b0b0d] transition-all duration-300 text-right"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-medium text-zinc-300 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">
-                    بناء مواقع متكاملة
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 group-hover:bg-[#4f46e5] border border-zinc-800 group-hover:border-[#4f46e5] text-xs font-bold text-zinc-200 group-hover:text-white transition-all">
-                    <span>افتح الصفحة</span>
-                    <span>↖</span>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-medium text-zinc-400 block mb-1.5 tracking-normal">
+                      بناء مواقع متكاملة
+                    </span>
+                    <h3 className="text-base sm:text-lg md:text-xl font-medium tracking-normal text-white/95 leading-snug">
+                      هندسة المواقع وأنظمة إدارة المحتوى (Web & CMS)
+                    </h3>
+                  </div>
+
+                  {/* سهم الدخول الرفيع والواضح */}
+                  <span className="text-2xl font-light text-zinc-400 group-hover:text-white transform group-hover:-translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0 leading-none pt-1">
+                    ↖
                   </span>
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-[#4f46e5] transition-colors">
-                  هندسة المواقع وأنظمة إدارة المحتوى (Web & CMS)
-                </h3>
-                <p className="text-xs md:text-sm text-zinc-400 mt-2 leading-relaxed">
+
+                <p className="text-[13px] md:text-sm text-zinc-400 mt-2 leading-relaxed tracking-normal">
                   تنفيذ المواقع بالكامل عبر مسارين: التطوير البرمجي الحديث باستخدام Next.js و TypeScript و Sanity CMS، وبناء مواقع WordPress الاحترافية (مثل مشروع Mirage Heights) المهيأة للسرعة والسيو.
                 </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div dir="ltr" className="flex items-center gap-2 font-mono text-zinc-400">
-                  <span>Next.js</span>
-                  <span>•</span>
-                  <span>Sanity CMS</span>
-                  <span>•</span>
-                  <span>WordPress</span>
+
+                {/* صورة معاينة الموقع */}
+                <div className="mt-5 aspect-[16/9] w-full rounded-lg overflow-hidden border border-zinc-800/80 bg-black relative">
+                  <img
+                    src={getImgSrc('ahmed/baitalnokhada-site.jpeg')}
+                    alt="منصة بيت النوخذة المبنية بتقنيات Next.js و Sanity CMS"
+                    className="w-full h-full object-cover object-top brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
-                <span className="text-[#4f46e5] font-bold group-hover:underline">استعرض التطبيقات ←</span>
+              </div>
+
+              <div dir="ltr" className="mt-5 pt-4 border-t border-zinc-900/90 flex flex-wrap items-center justify-end gap-2.5 text-xs font-mono text-zinc-300">
+                <span>Next.js</span>
+                <span>•</span>
+                <span>TypeScript</span>
+                <span>•</span>
+                <span>Sanity CMS</span>
+                <span>•</span>
+                <span>WordPress</span>
               </div>
             </Link>
           </FadeIn>
@@ -119,34 +142,46 @@ export default function ArabicProjectsSection() {
           <FadeIn delay={0.22} className="flex">
             <Link
               href="/ar/cloud"
-              className="w-full group relative flex flex-col justify-between p-6 md:p-7 rounded-2xl bg-[#0a0a0a] border border-zinc-800/90 hover:border-[#4f46e5]/60 hover:bg-[#0e0e11] transition-all duration-300 text-right shadow-lg"
+              className="w-full group relative flex flex-col justify-between p-6 md:p-7 rounded-xl bg-[#070708] border border-zinc-900 hover:border-zinc-700 hover:bg-[#0b0b0d] transition-all duration-300 text-right"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-medium text-zinc-300 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">
-                    أنظمة سحابية وأتمتة
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 group-hover:bg-[#4f46e5] border border-zinc-800 group-hover:border-[#4f46e5] text-xs font-bold text-zinc-200 group-hover:text-white transition-all">
-                    <span>افتح الصفحة</span>
-                    <span>↖</span>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-medium text-zinc-400 block mb-1.5 tracking-normal">
+                      أنظمة سحابية وأتمتة
+                    </span>
+                    <h3 className="text-base sm:text-lg md:text-xl font-medium tracking-normal text-white/95 leading-snug">
+                      هندسة الحوسبة السحابية والأتمتة (Cloud)
+                    </h3>
+                  </div>
+
+                  {/* سهم الدخول الرفيع والواضح */}
+                  <span className="text-2xl font-light text-zinc-400 group-hover:text-white transform group-hover:-translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0 leading-none pt-1">
+                    ↖
                   </span>
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-[#4f46e5] transition-colors">
-                  هندسة الحوسبة السحابية والأتمتة (Cloud)
-                </h3>
-                <p className="text-xs md:text-sm text-zinc-400 mt-2 leading-relaxed">
+
+                <p className="text-[13px] md:text-sm text-zinc-400 mt-2 leading-relaxed tracking-normal">
                   نشر وإدارة البنية السحابية على AWS (خوادم EC2، تخزين S3، شبكة CloudFront، وفصل قواعد بيانات RDS) وبناء أدوات الأرشفة الآلية عبر Python و Google Indexing API.
                 </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div dir="ltr" className="flex items-center gap-2 font-mono text-zinc-400">
-                  <span>AWS Cloud</span>
-                  <span>•</span>
-                  <span>Python APIs</span>
-                  <span>•</span>
-                  <span>Automation</span>
+
+                {/* صورة معاينة البنية السحابية */}
+                <div className="mt-5 aspect-[16/9] w-full rounded-lg overflow-hidden border border-zinc-800/80 bg-black relative">
+                  <img
+                    src={getImgSrc('AWS Serverless Architecture The Zero-Touch Data Pipeline/STREAMLIT8.webp')}
+                    alt="لوحة بيانات خط الأنابيب السحابي على AWS"
+                    className="w-full h-full object-cover object-top brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
-                <span className="text-[#4f46e5] font-bold group-hover:underline">استعرض البنية والأدوات ←</span>
+              </div>
+
+              <div dir="ltr" className="mt-5 pt-4 border-t border-zinc-900/90 flex flex-wrap items-center justify-end gap-2.5 text-xs font-mono text-zinc-300">
+                <span>AWS Cloud</span>
+                <span>•</span>
+                <span>Python APIs</span>
+                <span>•</span>  
+                <span>Automation</span>
               </div>
             </Link>
           </FadeIn>

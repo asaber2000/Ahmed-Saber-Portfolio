@@ -93,7 +93,7 @@ export default function EvidenceShowcase() {
                     <span className="text-sm font-sans font-medium text-white">{item.keyword}</span>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className="hidden md:inline-block text-zinc-500 text-[11px]">{item.intent}</span>
+                    <span className="hidden md:inline-block text-zinc-400 text-[11px]">{item.intent}</span>
                     <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
                       {item.rank}
                     </span>

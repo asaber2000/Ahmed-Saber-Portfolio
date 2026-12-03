@@ -145,7 +145,7 @@ export default function ArabicSeoCaseStudies() {
         {/* رابط العودة */}
         <Link
           href="/ar"
-          className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-white transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors mb-8"
         >
           <span>→</span>
           <span>العودة إلى الرئيسية</span>
@@ -181,7 +181,7 @@ export default function ArabicSeoCaseStudies() {
             className={`py-3.5 px-5 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'nokhada'
                 ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-500 hover:text-zinc-300'
+                : 'text-zinc-400 hover:text-zinc-300'
             }`}
           >
             01. مصنع بيت النوخذة للخيام (الإمارات والسعودية)
@@ -192,7 +192,7 @@ export default function ArabicSeoCaseStudies() {
             className={`py-3.5 px-5 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'lloyds'
                 ? 'bg-zinc-800 text-white font-bold border border-zinc-700 shadow-lg'
-                : 'text-zinc-500 hover:text-zinc-300'
+                : 'text-zinc-400 hover:text-zinc-300'
             }`}
           >
             02. لويدز بريتش للفحوصات الهندسية (مصر)
@@ -230,7 +230,7 @@ export default function ArabicSeoCaseStudies() {
                     4.9s → 889ms
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">تسريع التحميل بنسبة 82%</div>
-                  <div dir="ltr" className="text-[11px] text-zinc-500 font-mono mt-1 text-right">
+                  <div dir="ltr" className="text-[11px] text-zinc-400 font-mono mt-1 text-right">
                     Grade E (36%) → Grade A (93%)
                   </div>
                 </div>
@@ -240,7 +240,7 @@ export default function ArabicSeoCaseStudies() {
                     +595%
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">نمو مرات الظهور الشهرية</div>
-                  <div dir="ltr" className="text-[11px] text-zinc-500 font-mono mt-1 text-right">
+                  <div dir="ltr" className="text-[11px] text-zinc-400 font-mono mt-1 text-right">
                     17.3K → 103K / Month
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export default function ArabicSeoCaseStudies() {
                     Pos 21 → 8.5
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">من الصفحة 3 إلى الصفحة 1</div>
-                  <div className="text-[11px] text-zinc-500 mt-1">موثق في Search Console</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">موثق في Search Console</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
@@ -258,7 +258,7 @@ export default function ArabicSeoCaseStudies() {
                     Grade D → A
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">تحصين ترويسات الأمان</div>
-                  <div dir="ltr" className="text-[11px] text-zinc-500 font-mono mt-1 text-right">
+                  <div dir="ltr" className="text-[11px] text-zinc-400 font-mono mt-1 text-right">
                     All 6 Headers Hardened
                   </div>
                 </div>
@@ -268,7 +268,7 @@ export default function ArabicSeoCaseStudies() {
                     +239%
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">المستخدمون النشطون (GA4)</div>
-                  <div className="text-[11px] text-zinc-500 mt-1">9.3 آلاف مستخدم نشط</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">9.3 آلاف مستخدم نشط</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
@@ -276,7 +276,7 @@ export default function ArabicSeoCaseStudies() {
                     +374.6%
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">نمو الروابط الخلفية</div>
-                  <div className="text-[11px] text-zinc-500 mt-1">503 رابط • Mangools</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">503 رابط • Mangools</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
@@ -284,7 +284,7 @@ export default function ArabicSeoCaseStudies() {
                     Rank #1
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">صدارة الكلمات التجارية</div>
-                  <div className="text-[11px] text-zinc-500 mt-1">Google.ae و Bing Sitelinks</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">Google.ae و Bing Sitelinks</div>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-black/70 border border-zinc-800">
@@ -292,7 +292,7 @@ export default function ArabicSeoCaseStudies() {
                     #1 Cited
                   </div>
                   <div className="text-xs text-zinc-300 mt-1.5">Google AI Overviews</div>
-                  <div className="text-[11px] text-zinc-500 mt-1">مرجع أول بالعربي والإنجليزي</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">مرجع أول بالعربي والإنجليزي</div>
                 </div>
               </div>
             </div>
@@ -819,7 +819,7 @@ export default function ArabicSeoCaseStudies() {
 
               {/* القسم 4: المنهجيات والأدوات المطبقة */}
               <div className="space-y-4 pb-12 border-b border-zinc-900">
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-zinc-400">
                   04 / المنهجيات والأدوات التقنية المطبقة
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -861,7 +861,7 @@ export default function ArabicSeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div dir="ltr" className="text-4xl font-mono font-bold text-white text-right">+108.3%</div>
                     <div className="text-xs text-zinc-400 mt-2">نمو مرات الظهور في Search Console</div>
-                    <p className="text-xs text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
                       ارتفاع مرات الظهور من 108K إلى 225K خلال 6 أشهر، مع تقدم متوسط ترتيب الموقع من المركز 22.3 إلى 17.9.
                     </p>
                   </div>
@@ -869,7 +869,7 @@ export default function ArabicSeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div dir="ltr" className="text-4xl font-mono font-bold text-emerald-400 text-right">+413.9%</div>
                     <div className="text-xs text-zinc-400 mt-2">قفزة مؤشر الأداء العام (Mangools)</div>
-                    <p className="text-xs text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
                       صعود مستمر في مؤشر الأداء (17.83/100) ومؤشر الظهور في نتائج البحث (+232.4%) للكلمات التجارية الخاصة بالقطاع.
                     </p>
                   </div>
@@ -877,7 +877,7 @@ export default function ArabicSeoCaseStudies() {
                   <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
                     <div dir="ltr" className="text-4xl font-mono font-bold text-[#4f46e5] text-right">+85.9%</div>
                     <div className="text-xs text-zinc-400 mt-2">نمو النقرات العضوية المستهدفة</div>
-                    <p className="text-xs text-zinc-500 mt-3 leading-relaxed">
+                    <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
                       تضاعف الزيارات المجانية من 2.62K إلى 4.87K نقرة خلال 6 أشهر من شركات المقاولات والمصانع الباحثة عن خدمات الفحص.
                     </p>
                   </div>

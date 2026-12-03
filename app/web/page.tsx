@@ -161,7 +161,7 @@ export default function WebEngineeringPage() {
         {/* Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-10"
         >
           ← BACK TO HOME
         </Link>
@@ -230,7 +230,7 @@ export default function WebEngineeringPage() {
 
             {/* Quick Tech Stack Strip */}
             <div className="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400 border-t border-zinc-850">
-              <span className="text-zinc-500">Core Stack:</span>
+              <span className="text-zinc-400">Core Stack:</span>
               {['React & Next.js', 'Node.js', 'Sanity Headless CMS', 'Vercel', 'WordPress & Template Kits', 'Rank Math SEO', 'Multi-Language (AR/EN)'].map(
                 (item, i) => (
                   <span
