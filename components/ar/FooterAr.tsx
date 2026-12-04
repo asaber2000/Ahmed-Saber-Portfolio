@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 // غيّر الدومين هنا فقط عندما تستقر على الدومين النهائي
-const SITE_DOMAIN = 'ahmedsaber.dev/';
+const SITE_DOMAIN = 'ahmed-saber.dev';
 
 // خوارزمية Minimax لجعل اللعبة ذكية وصعبة الهزيمة
 function evaluateWinner(squares: (string | null)[]): string | null {
@@ -116,10 +116,10 @@ export default function ArabicFooter() {
       className="relative w-full bg-black text-white border-t border-zinc-900 pt-16 md:pt-20 pb-24 selection:bg-[#4f46e5] selection:text-white"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-12">
-        
+
         {/* العمود الأيمن: الهوية، روابط التواصل، وعداد الزوار (متوسّط على الموبايل) */}
         <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-right space-y-5">
-          
+
           {/* الشعار والدومين */}
           <div dir="ltr" className="flex items-center justify-center md:justify-end gap-2.5">
             <div className="relative w-4 h-4 shrink-0">
@@ -191,10 +191,11 @@ export default function ArabicFooter() {
 
           {/* التقنيات وحقوق الملكية */}
           <div className="pt-2 text-xs md:text-[13px] text-zinc-500 tracking-normal">
-            مبني بـ <span className="text-zinc-300">Next.js</span> و{' '}
-            <span className="text-zinc-300">TypeScript</span> • © 2026 أحمد صابر
+            <p className="text-xs text-zinc-400">
+              © 2026 أحمد صابر. جميع الحقوق محفوظة.
+            </p>
           </div>
-          </div>
+        </div>
 
         {/* العمود الأيسر: لعبة X-O التفاعلية (متوسّطة على الموبايل) */}
         <div className="flex flex-col items-center md:items-end w-full md:w-auto">
@@ -237,8 +238,8 @@ export default function ArabicFooter() {
               {winner === 'Tie'
                 ? 'تعادل! جولة متكافئة 🤝'
                 : winner === 'O'
-                ? 'فزت أنا هذه المرة! جولة أخرى؟'
-                : 'مذهل، لقد فزت عليّ!'}
+                  ? 'فزت أنا هذه المرة! جولة أخرى؟'
+                  : 'مذهل، لقد فزت عليّ!'}
             </div>
           )}
         </div>

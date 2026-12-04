@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 // غيّر الدومين هنا فقط عندما تستقر على الدومين النهائي
-const SITE_DOMAIN = 'ahmedsaber.dev/';
+const SITE_DOMAIN = 'ahmed-saber.dev';
 
 // خوارزمية Minimax لجعل اللعبة ذكية وصعبة الهزيمة
 function evaluateWinner(squares: (string | null)[]): string | null {
@@ -113,7 +113,7 @@ export default function Footer() {
   return (
     <footer className="relative w-full bg-black text-white border-t border-zinc-900 pt-16 md:pt-20 pb-24 selection:bg-[#4f46e5] selection:text-white">
       <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-12">
-        
+
         {/* Left Column: Brand, Socials, Visitor Counter (Centered on Mobile like Reference) */}
         <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-5">
           {/* Logo Mark + Domain */}
@@ -184,10 +184,11 @@ export default function Footer() {
 
           {/* Tech Stack & Copyright */}
           <div className="pt-2 text-xs md:text-[13px] text-zinc-500 tracking-normal">
-            Built with <span className="text-zinc-300">Next.js</span> &{' '}
-            <span className="text-zinc-300">TypeScript</span> • © 2026 Ahmed Saber
+            <p className="text-xs text-zinc-400">
+              © 2026 Ahmed Saber. All Rights Reserved.
+            </p>
           </div>
-          </div>
+        </div>
 
         {/* Right Column: Interactive Tic-Tac-Toe Widget (Centered on Mobile like Reference) */}
         <div className="flex flex-col items-center md:items-end w-full md:w-auto">
@@ -230,8 +231,8 @@ export default function Footer() {
               {winner === 'Tie'
                 ? "It's a tie — good game!"
                 : winner === 'O'
-                ? 'I win! Want a rematch?'
-                : 'Impressive, you beat me!'}
+                  ? 'I win! Want a rematch?'
+                  : 'Impressive, you beat me!'}
             </div>
           )}
         </div>
