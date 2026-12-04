@@ -126,7 +126,7 @@ export default function ArabicFooter() {
               <span className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-[2px]" />
               <span className="absolute top-0 left-0 w-3 h-3 bg-[#4f46e5] rounded-[2px]" />
             </div>
-            <span className="text-lg md:text-xl font-medium tracking-normal text-white">
+            <span className="text-[15px] md:text-[15px] font-medium tracking-normal text-white">
               {SITE_DOMAIN}
             </span>
           </div>
