@@ -141,26 +141,32 @@ export default function ArabicHeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* حاوية الصورة الشخصية مع الذوبان الدائري في العتمة */}
-        <div className="relative w-72 sm:w-80 md:w-96 h-80 sm:h-96 md:h-[420px] -mb-32 sm:-mb-36 md:-mb-44 z-0 flex items-center justify-center">
-          <div className="absolute inset-4 rounded-full bg-zinc-900/25 blur-3xl pointer-events-none" />
-
+        {/* حاوية الصورة الشخصية: خلفية سوداء صافية + وجه واضح + تلاشي هادئ للقميص */}
+        <div className="relative w-80 sm:w-[420px] md:w-[500px] h-[380px] sm:h-[480px] md:h-[580px] -mb-44 sm:-mb-56 md:-mb-72 z-0 flex items-center justify-center">
           <motion.div
             style={{ x: imageX, y: imageY }}
             initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 0.95, scale: 1, y: 0 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.05, ease: luxuryEase }}
-            className="w-full h-full filter grayscale contrast-[1.28] brightness-[0.95]"
+            className="relative w-full h-full mix-blend-lighten filter grayscale contrast-[1.35] brightness-[0.92]"
           >
             <img
               src="/ahmed/Ahmed-Saber-Engineer.png"
               alt="أحمد صابر - مهندس السيو التقني وتطوير الويب والحوسبة السحابية"
-              className="w-full h-full object-cover object-top pointer-events-none"
+              className="w-full h-full object-contain object-top pointer-events-none"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 56% 58% at 50% 42%, black 42%, rgba(0,0,0,0.65) 64%, transparent 86%)',
+                  'radial-gradient(ellipse 68% 78% at 50% 44%, black 42%, rgba(0,0,0,0.42) 66%, transparent 88%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 56% 58% at 50% 42%, black 42%, rgba(0,0,0,0.65) 64%, transparent 86%)',
+                  'radial-gradient(ellipse 68% 78% at 50% 44%, black 42%, rgba(0,0,0,0.42) 66%, transparent 88%)',
+              }}
+            />
+
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'linear-gradient(to bottom, transparent 48%, rgba(0,0,0,0.35) 68%, rgba(0,0,0,0.75) 90%, #000000 100%)',
               }}
             />
           </motion.div>
@@ -173,7 +179,7 @@ export default function ArabicHeroSection() {
               initial={{ opacity: 0, y: 45 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.2, ease: luxuryEase }}
-              className="text-[40px] sm:text-7xl md:text-8xl font-bold tracking-normal leading-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 drop-shadow-2xl"
+              className="text-[19.5vw] sm:text-[104px] md:text-[144px] lg:text-[168px] font-bold tracking-normal leading-[1.1] whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white from-45% via-zinc-300 via-72% to-zinc-600 drop-shadow-2xl"
             >
               أهلاً بك،
             </motion.h1>
@@ -184,7 +190,7 @@ export default function ArabicHeroSection() {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.38, ease: luxuryEase }}
-              className="text-[40px] sm:text-7xl md:text-8xl font-bold tracking-normal leading-tight text-white drop-shadow-2xl"
+              className="text-[15.2vw] sm:text-[88px] md:text-[124px] lg:text-[148px] font-bold tracking-normal leading-[1.1] whitespace-nowrap text-zinc-100 drop-shadow-2xl"
             >
               أنا أحمد صابر
               <motion.span

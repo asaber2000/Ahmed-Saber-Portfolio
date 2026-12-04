@@ -33,7 +33,7 @@ export default function ProjectsSection() {
             {/* Preview Image (Left on Desktop like reference, Bottom on Mobile) */}
             <div className="order-2 md:order-1 w-full md:w-72 lg:w-80 self-center rounded-lg overflow-hidden border border-zinc-800/80 bg-[#0d0d10] shrink-0 relative">
               <img
-                src={getImgSrc('GSC-last28-baitalnokhada.jpg')}
+                src={getImgSrc('seo/GSC-last28-baitalnokhada.webp')}
                 alt="Google Search Console +595% Growth Proof"
                 className="w-full h-auto object-contain brightness-95 contrast-105 group-hover:scale-[1.03] transition-transform duration-500"
               />
@@ -113,7 +113,7 @@ export default function ProjectsSection() {
                 {/* Preview Image */}
                 <div className="mt-5 aspect-[16/9] w-full rounded-lg overflow-hidden border border-zinc-800/80 bg-black relative">
                   <img
-                    src={getImgSrc('ahmed/baitalnokhada-site.jpeg')}
+                    src={getImgSrc('ahmed-webp/Bait-al-nokhada-site-en.webp')}
                     alt="Bait Al Nokhada Next.js & Sanity CMS Platform"
                     className="w-full h-full object-cover object-top brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-500"
                   />
