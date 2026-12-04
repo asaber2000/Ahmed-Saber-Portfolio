@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowUpRight, Download, MapPin, CheckCircle2, UserPlus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, MapPin, CheckCircle2, UserPlus, Mail, Phone } from 'lucide-react';
 
 export default function DigitalIdPage() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -16,8 +16,11 @@ export default function DigitalIdPage() {
       'N:Saber;Ahmed;;;',
       'FN:Ahmed Saber',
       'TITLE:Technical SEO, Web & Cloud Engineer',
+      'TEL;TYPE=CELL,VOICE:+971543474869',
+      'EMAIL;TYPE=PREF,INTERNET:ahmedssaabber22@gmail.com',
       'URL:https://ahmed-saber.dev',
       'URL;type=LINKEDIN:https://www.linkedin.com/in/ahmedsaber-seo/',
+      'URL;type=GITHUB:https://github.com/asaber2000',
       'ADR;TYPE=WORK:;;Dubai;;UAE',
       'END:VCARD',
     ].join('\n');
@@ -132,8 +135,27 @@ export default function DigitalIdPage() {
           </p>
         </div>
 
-        {/* Action Buttons */}
+        {/* Action Buttons & Direct Contact */}
         <div className="px-6 pb-6 flex flex-col gap-2.5">
+          {/* Quick Direct Contact Links */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-zinc-400 pb-1">
+            <a
+              href="tel:+971543474869"
+              className="inline-flex items-center gap-1 hover:text-white transition-colors shrink-0"
+            >
+              <Phone className="w-3 h-3 text-[#4f46e5]" />
+              <span dir="ltr">+971 54 347 4869</span>
+            </a>
+            <span className="text-zinc-700">•</span>
+            <a
+              href="mailto:ahmedssaabber22@gmail.com"
+              className="inline-flex items-center gap-1 hover:text-white transition-colors"
+            >
+              <Mail className="w-3 h-3 text-[#4f46e5] shrink-0" />
+              <span>ahmedssaabber22@gmail.com</span>
+            </a>
+          </div>
+
           <button
             onClick={handleDownloadVCard}
             className="w-full py-2.5 px-4 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -142,10 +164,10 @@ export default function DigitalIdPage() {
             <span>Save Contact (.vcf)</span>
           </button>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <Link
               href="/"
-              className="py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+              className="py-2 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
             >
               <span>Portfolio</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -154,15 +176,23 @@ export default function DigitalIdPage() {
               href="https://www.linkedin.com/in/ahmedsaber-seo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+              className="py-2 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
             >
               <span>LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://github.com/asaber2000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+            >
+              <span>GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
       </div>
-      
 
       {/* Helper Hint */}
       <p className="relative z-10 text-[11px] text-zinc-500 mt-5 text-center max-w-xs leading-relaxed">
