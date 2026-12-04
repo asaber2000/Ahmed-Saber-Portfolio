@@ -3,12 +3,12 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowUpRight, MapPin, CheckCircle2, UserPlus, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin, CheckCircle2, UserPlus, MessageCircle, Mail } from 'lucide-react';
 
 export default function DigitalIdPage() {
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // تحميل ملف جهة الاتصال (.vcf) ليحفظه الـ HR في موبايله بضغطة واحدة
+  // تحميل ملف جهة الاتصال (.vcf) ليحفظه الزائر في موبايله بضغطة واحدة
   const handleDownloadVCard = () => {
     const vcard = [
       'BEGIN:VCARD',
@@ -36,6 +36,10 @@ export default function DigitalIdPage() {
     URL.revokeObjectURL(url);
   };
 
+  const whatsappUrl =
+    'https://wa.me/971543474869?text=' +
+    encodeURIComponent('Hi Ahmed, I scanned your digital ID and would love to connect!');
+
   return (
     <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 py-10 selection:bg-[#4f46e5] selection:text-white">
       {/* Ambient Glow */}
@@ -48,30 +52,27 @@ export default function DigitalIdPage() {
         ref={cardRef}
         className="relative z-10 w-full max-w-[360px] rounded-[28px] bg-zinc-950/90 border border-zinc-800/90 shadow-[0_24px_80px_rgba(0,0,0,0.95),inset_0_1px_0_0_rgba(255,255,255,0.1)] overflow-hidden"
       >
-        {/* Top Lanyard Slot & Header */}
+        {/* Top Lanyard Slot & Centered Logo */}
         <div className="pt-5 pb-4 px-6 border-b border-zinc-900 flex flex-col items-center">
           {/* Lanyard Hole */}
-          <div className="w-12 h-1.5 rounded-full bg-zinc-800 mb-5 shadow-inner" />
+          <div className="w-12 h-1.5 rounded-full bg-zinc-800 mb-4 shadow-inner" />
 
-          <div className="w-full flex items-center justify-between">
-            {/* Overlapping Squares Logo */}
-            <div className="relative w-6 h-6 flex items-center justify-center">
-              <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-white rounded-[3px]" />
-              <span className="absolute top-0.5 left-0.5 w-3.5 h-3.5 bg-[#4f46e5] rounded-[3px]" />
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Open to Opportunities
-            </span>
-          </div>
+          {/* Centered Overlapping Squares Logo */}
+          <Link
+            href="/"
+            aria-label="Ahmed Saber Portfolio Home"
+            className="relative w-6 h-6 flex items-center justify-center"
+          >
+            <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-white rounded-[3px]" />
+            <span className="absolute top-0.5 left-0.5 w-3.5 h-3.5 bg-[#4f46e5] rounded-[3px]" />
+          </Link>
         </div>
 
         {/* Profile Info */}
         <div className="px-6 pt-6 pb-5 flex flex-col items-center text-center">
           <div className="relative w-24 h-24 rounded-full p-0.5 bg-gradient-to-b from-[#4f46e5] to-zinc-800 mb-4 shadow-lg">
             <img
-              src="/ahmed/Ahmed-Saber-Engineer.png"
+              src="/ahmed-webp/Ahmed-Saber-Engineer.webp"
               alt="Ahmed Saber"
               className="w-full h-full object-cover object-top rounded-full bg-black grayscale contrast-125"
             />
@@ -135,27 +136,9 @@ export default function DigitalIdPage() {
           </p>
         </div>
 
-        {/* Action Buttons & Direct Contact */}
-        <div className="px-6 pb-6 flex flex-col gap-2.5">
-          {/* Quick Direct Contact Links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-zinc-400 pb-1">
-            <a
-              href="tel:+971543474869"
-              className="inline-flex items-center gap-1 hover:text-white transition-colors shrink-0"
-            >
-              <Phone className="w-3 h-3 text-[#4f46e5]" />
-              <span dir="ltr">+971 54 347 4869</span>
-            </a>
-            <span className="text-zinc-700">•</span>
-            <a
-              href="mailto:ahmedssaabber22@gmail.com"
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
-            >
-              <Mail className="w-3 h-3 text-[#4f46e5] shrink-0" />
-              <span>ahmedssaabber22@gmail.com</span>
-            </a>
-          </div>
-
+        {/* Call to Action Buttons */}
+        <div className="px-6 pb-6 flex flex-col gap-2">
+          {/* Primary CTA: Save Contact */}
           <button
             onClick={handleDownloadVCard}
             className="w-full py-2.5 px-4 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -164,6 +147,27 @@ export default function DigitalIdPage() {
             <span>Save Contact (.vcf)</span>
           </button>
 
+          {/* Direct Communication CTAs: WhatsApp & Email */}
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="mailto:ahmedssaabber22@gmail.com"
+              className="py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Email</span>
+            </a>
+          </div>
+
+          {/* Profile & Work Links */}
           <div className="grid grid-cols-3 gap-2">
             <Link
               href="/"
@@ -173,7 +177,7 @@ export default function DigitalIdPage() {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
             <a
-              href="https://www.linkedin.com/in/ahmedsaber-seo/"
+              href="https://www.linkedin.com/in/ahmed-saber909/"
               target="_blank"
               rel="noopener noreferrer"
               className="py-2 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 transition-colors"

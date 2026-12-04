@@ -151,7 +151,7 @@ export default function ArabicHeroSection() {
             className="relative w-full h-full mix-blend-lighten filter grayscale contrast-[1.35] brightness-[0.92]"
           >
             <img
-              src="/ahmed/Ahmed-Saber-Engineer.png"
+              src="/ahmed-webp/Ahmed-Saber-Engineer.webp"
               alt="أحمد صابر - مهندس السيو التقني وتطوير الويب والحوسبة السحابية"
               className="w-full h-full object-contain object-top pointer-events-none"
               style={{
@@ -223,12 +223,12 @@ export default function ArabicHeroSection() {
           <span className="hidden sm:inline text-zinc-700">•</span>
           <div className="flex items-center gap-3">
             <a
-              href="https://www.linkedin.com/in/ahmedsaber-seo/"
+              href="https://www.linkedin.com/in/ahmed-saber909/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-[#4f46e5] transition-colors underline underline-offset-4 font-medium"
             >
-              LinkedIn ↗
+              لينكد ان ↗
             </a>
             <span className="text-zinc-700">•</span>
             <a
